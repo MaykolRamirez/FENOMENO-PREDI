@@ -70,10 +70,10 @@
    },
    "cultivo_ha": 3,
    "vias_km": {
-    "Terciaria": 1.1,
+    "Terciaria": 0.9,
     "Primaria": 0.6
    },
-   "vias_km_total": 1.7,
+   "vias_km_total": 1.5,
    "puentes": 0,
    "puentes_nombres": []
   },

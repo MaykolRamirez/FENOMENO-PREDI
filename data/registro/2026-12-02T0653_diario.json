@@ -1,0 +1,108 @@
+{
+ "perfil": "diario",
+ "inicio": "2026-12-02T06:53-05:00",
+ "fin": "2026-12-02T06:53-05:00",
+ "pasos": [
+  {
+   "paso": "descargar_mar.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 10.4,
+   "salida_final": [
+    "Último día disponible: 2026-11-30. Faltan 2 de los últimos 20 días.",
+    "  coastwatch.p ncdcOisst21NrtAgg_LonPM180 -> HTTP 403: 'Error {\\n    code=403;\\n    message=\"Forbidden: Access Forbidden -- Your IP address is on this ERDDAP\\'s request blacklist.'",
+    "  upwell.pfeg. ncdcOisst21NrtAgg_LonPM180 -> HTTP 403: 'Error {\\n    code=403;\\n    message=\"Forbidden: Access Forbidden -- Your IP address is on this ERDDAP\\'s request blacklist.'",
+    "  coastwatch.p ncdcOisst21Agg_LonPM180 -> HTTP 403: 'Error {\\n    code=403;\\n    message=\"Forbidden: Access Forbidden -- Your IP address is on this ERDDAP\\'s request blacklist.'",
+    "  upwell.pfeg. ncdcOisst21Agg_LonPM180 -> HTTP 403: 'Error {\\n    code=403;\\n    message=\"Forbidden: Access Forbidden -- Your IP address is on this ERDDAP\\'s request blacklist.'",
+    "Histórico: 46 días guardados."
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "descargar_indicadores.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 1.7,
+   "salida_final": [
+    "noaa_semanal: 2361 filas",
+    "  icen: 921 filas"
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "descargar_zonas.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 2.5,
+   "salida_final": [
+    "Lluvia: 1036 filas",
+    "Caudal: 756 filas",
+    "  normal de caudal para 27 de 27 ríos",
+    "  normal de lluvia con 30 de 30 años"
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "construir.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 0.6,
+   "salida_final": [
+    "Histórico del mar: 46 días",
+    "  indices.json: 28 KB",
+    "  regiones.json: 16 KB",
+    "  mar.json: 134 KB",
+    "  resumen.json: 0 KB",
+    "  zonas.json: 50 KB"
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "aviso_lluvia.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 1.5,
+   "salida_final": [
+    "aviso: {'extremo': 3, 'fuerte': 41, 'normal': 34} · solo lluvia: {'extremo': 3, 'fuerte': 28, 'normal': 47} · motivo: {'lluvia': 19, 'caudal': 13, 'lluvia y caudal': 12} · caudal: ok {'Chira': ('normal', 1311.2, 1387.7), 'Piura': ('fuerte', 679.8, 305.9), 'Tumbes': ('fuerte', 925.8, 764.2)}"
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "noticias.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 1.7,
+   "salida_final": [
+    "RSS: 200 titulares",
+    "41 eventos (13 verificados); radar: {'detectado': 8, 'no detectado': 9, 'fuera de alcance': 14, 'sin pasada': 0, 'sin radar': 10}"
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "metadatos.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 0.2,
+   "salida_final": [
+    "  rezagado       mar                último dato 2026-11-28",
+    "  vigente        nino12             último dato 2026-11-25",
+    "  rezagado       icen               último dato 2026-09",
+    "  estimado       lluvia             último dato 2026-12-01",
+    "  estimado       caudal             último dato 2026-12-01",
+    "  estimado       indice_provincial  último dato 2026-12-01",
+    "  vigente        vulnerabilidad     último dato 2019-12-31",
+    "Resumen: {'vigente': 8, 'rezagado': 2, 'no disponible': 0, 'estimado': 6}"
+   ],
+   "error_final": []
+  }
+ ],
+ "ok": true,
+ "fallidos": []
+}

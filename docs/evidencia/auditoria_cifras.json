@@ -1,5 +1,5 @@
 {
- "calculado": "2026-12-01T00:06-05:00",
+ "calculado": "2026-12-04T03:48-05:00",
  "1_anillos_rp100": {
   "recalculado": {
    "colegios": {
@@ -47,11 +47,11 @@
     "personas_suma_departamentos": 57
    },
    "vivo": {
-    "edificaciones_total": 13,
-    "edificaciones_suma_departamentos": 13,
+    "edificaciones_total": 12,
+    "edificaciones_suma_departamentos": 12,
     "edificaciones_sin_distrito": 0,
-    "personas_total": 25,
-    "personas_suma_departamentos": 26
+    "personas_total": 19,
+    "personas_suma_departamentos": 20
    },
    "rp10": {
     "edificaciones_total": 108231,
@@ -175,47 +175,47 @@
    "fraccion_bruta_en_poligonos_distritales": 0.183
   },
   "vivo": {
-   "km2_mancha": 109.4,
-   "edificaciones": 13,
-   "personas": 25,
+   "km2_mancha": 107.8,
+   "edificaciones": 12,
+   "personas": 19,
    "qa": {
-    "km2_deteccion_bruta_caja": 790.3,
+    "km2_deteccion_bruta_caja": 938.9,
     "km2_agua_permanente_tierra": 99.5,
-    "km2_tras_mascara_tierra_y_limpieza": 109.4,
-    "fraccion_retenida": 0.138,
+    "km2_tras_mascara_tierra_y_limpieza": 107.8,
+    "fraccion_retenida": 0.115,
     "umbral_db": -17.0,
     "caida_db": 3.0,
     "compuesto_evento": "minimo",
     "referencia": [
      "2026-08-01",
-     "2026-11-05"
+     "2026-11-09"
     ],
     "referencia_solapa_evento": false
    },
-   "imagenes": 12,
+   "imagenes": 9,
    "primera_y_ultima_imagen": [
-    "2026-11-06",
+    "2026-11-11",
     "2026-11-24"
    ],
    "top5_distritos_por_km2": [
     {
-     "Sechura": 85.0
+     "Sechura": 83.89
     },
     {
-     "La Brea": 12.01
+     "La Brea": 11.97
     },
     {
-     "Vichayal": 8.94
+     "Vichayal": 9.02
     },
     {
-     "Tumbes": 0.81
+     "Tumbes": 0.73
     },
     {
-     "Zarumilla": 0.63
+     "Zarumilla": 0.47
     }
    ],
-   "fraccion_en_sechura": 0.777,
-   "fraccion_bruta_en_poligonos_distritales": 0.143
+   "fraccion_en_sechura": 0.778,
+   "fraccion_bruta_en_poligonos_distritales": 0.118
   }
  },
  "5_poblacion": {

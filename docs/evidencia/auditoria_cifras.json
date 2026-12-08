@@ -1,5 +1,5 @@
 {
- "calculado": "2026-12-04T03:48-05:00",
+ "calculado": "2026-12-07T22:55-05:00",
  "1_anillos_rp100": {
   "recalculado": {
    "colegios": {
@@ -47,11 +47,11 @@
     "personas_suma_departamentos": 57
    },
    "vivo": {
-    "edificaciones_total": 12,
-    "edificaciones_suma_departamentos": 12,
+    "edificaciones_total": 21,
+    "edificaciones_suma_departamentos": 21,
     "edificaciones_sin_distrito": 0,
-    "personas_total": 19,
-    "personas_suma_departamentos": 20
+    "personas_total": 41,
+    "personas_suma_departamentos": 41
    },
    "rp10": {
     "edificaciones_total": 108231,
@@ -175,47 +175,47 @@
    "fraccion_bruta_en_poligonos_distritales": 0.183
   },
   "vivo": {
-   "km2_mancha": 107.8,
-   "edificaciones": 12,
-   "personas": 19,
+   "km2_mancha": 448.0,
+   "edificaciones": 21,
+   "personas": 41,
    "qa": {
-    "km2_deteccion_bruta_caja": 938.9,
+    "km2_deteccion_bruta_caja": 1722.5,
     "km2_agua_permanente_tierra": 99.5,
-    "km2_tras_mascara_tierra_y_limpieza": 107.8,
-    "fraccion_retenida": 0.115,
+    "km2_tras_mascara_tierra_y_limpieza": 448.0,
+    "fraccion_retenida": 0.26,
     "umbral_db": -17.0,
     "caida_db": 3.0,
     "compuesto_evento": "minimo",
     "referencia": [
      "2026-08-01",
-     "2026-11-09"
+     "2026-11-12"
     ],
     "referencia_solapa_evento": false
    },
    "imagenes": 9,
    "primera_y_ultima_imagen": [
-    "2026-11-11",
-    "2026-11-24"
+    "2026-11-14",
+    "2026-12-06"
    ],
    "top5_distritos_por_km2": [
     {
-     "Sechura": 83.89
+     "Sechura": 398.59
     },
     {
-     "La Brea": 11.97
+     "La Brea": 27.68
     },
     {
-     "Vichayal": 9.02
+     "Vichayal": 12.04
     },
     {
-     "Tumbes": 0.73
+     "Colán": 4.71
     },
     {
-     "Zarumilla": 0.47
+     "Cristo Nos Valga": 1.18
     }
    ],
-   "fraccion_en_sechura": 0.778,
-   "fraccion_bruta_en_poligonos_distritales": 0.118
+   "fraccion_en_sechura": 0.89,
+   "fraccion_bruta_en_poligonos_distritales": 0.263
   }
  },
  "5_poblacion": {

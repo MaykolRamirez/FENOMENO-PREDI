@@ -1,9 +1,9 @@
 {
- "generado": "2026-12-07T22:03-05:00",
+ "generado": "2026-12-07T22:55-05:00",
  "hoy": "2026-12-07",
  "resumen_estado": {
-  "vigente": 8,
-  "rezagado": 2,
+  "vigente": 9,
+  "rezagado": 1,
   "no disponible": 0,
   "estimado": 6
  },
@@ -179,10 +179,10 @@
    "version": "RTC (Planetary Computer)",
    "naturaleza": "observado (derivado)",
    "periodo": [
-    "2026-11-10",
-    "2026-12-04"
+    "2026-11-13",
+    "2026-12-07"
    ],
-   "dato_mas_reciente": "2026-11-24",
+   "dato_mas_reciente": "2026-12-06",
    "tolerancia_dias": 12,
    "frecuencia": "lunes y jueves",
    "metodo": "Detección de cambios VV; máscaras de agua permanente, altura > 250 m, pendiente > 5°, manchas < 5 px.",
@@ -193,21 +193,21 @@
     "Puede confundir riego por inundación (arrozales), humedales y lagunas temporales con inundación.",
     "Parte del agua nueva puede ser riego por inundación (arrozales) y humedales, sobre todo cuando no llueve; el radar no ve las calles inundadas ni las quebradas."
    ],
-   "estado": "rezagado",
+   "estado": "vigente",
    "archivo": "capa_vivo.geojson",
    "imagenes": [
-    "2026-11-11",
-    "2026-11-12",
     "2026-11-14",
     "2026-11-15",
     "2026-11-17",
     "2026-11-18",
     "2026-11-21",
     "2026-11-23",
-    "2026-11-24"
+    "2026-11-24",
+    "2026-12-05",
+    "2026-12-06"
    ],
-   "imagenes_referencia": 60,
-   "calculado": "2026-12-04T03:48-05:00"
+   "imagenes_referencia": 62,
+   "calculado": "2026-12-07T22:54-05:00"
   },
   {
    "id": "poblacion",

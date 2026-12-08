@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-06T16:22-05:00",
- "hoy": "2026-12-06",
+ "generado": "2026-12-07T22:03-05:00",
+ "hoy": "2026-12-07",
  "resumen_estado": {
   "vigente": 8,
   "rezagado": 2,
@@ -193,7 +193,7 @@
     "Puede confundir riego por inundación (arrozales), humedales y lagunas temporales con inundación.",
     "Parte del agua nueva puede ser riego por inundación (arrozales) y humedales, sobre todo cuando no llueve; el radar no ve las calles inundadas ni las quebradas."
    ],
-   "estado": "vigente",
+   "estado": "rezagado",
    "archivo": "capa_vivo.geojson",
    "imagenes": [
     "2026-11-11",
@@ -321,7 +321,7 @@
    "version": "v2.1 NRT",
    "naturaleza": "observado (satélite + boyas, interpolado)",
    "periodo": null,
-   "dato_mas_reciente": "2026-12-05",
+   "dato_mas_reciente": "2026-12-06",
    "tolerancia_dias": 3,
    "frecuencia": "diaria (rezago ~1-2 días)",
    "metodo": "Interpolación óptima (OI) de satélite AVHRR, boyas y barcos.",
@@ -345,12 +345,12 @@
    "version": "OISST v2.1",
    "naturaleza": "observado",
    "periodo": null,
-   "dato_mas_reciente": "2026-11-25",
+   "dato_mas_reciente": "2026-12-02",
    "tolerancia_dias": 10,
    "frecuencia": "semanal (miércoles)",
    "metodo": "Promedio areal de OISST.",
    "advertencias": [],
-   "estado": "rezagado",
+   "estado": "vigente",
    "archivo": "indices.json"
   },
   {
@@ -389,13 +389,13 @@
    "version": "API v1",
    "naturaleza": "modelado",
    "periodo": null,
-   "dato_mas_reciente": "2026-12-05",
+   "dato_mas_reciente": "2026-12-06",
    "tolerancia_dias": 2,
    "frecuencia": "diaria",
    "metodo": "Mejor combinación de modelos numéricos para días pasados; pronóstico de 7 días.",
    "advertencias": [
     "No son lecturas de pluviómetros del SENAMHI.",
-    "Incluye pronóstico hasta 2026-12-13: el pronóstico no es observación.",
+    "Incluye pronóstico hasta 2026-12-14: el pronóstico no es observación.",
     "Los avisos oficiales los emite SENAMHI."
    ],
    "estado": "estimado",
@@ -414,7 +414,7 @@
    "version": "GloFAS v4",
    "naturaleza": "modelado",
    "periodo": null,
-   "dato_mas_reciente": "2026-12-05",
+   "dato_mas_reciente": "2026-12-06",
    "tolerancia_dias": 3,
    "frecuencia": "diaria",
    "metodo": "Modelo hidrológico LISFLOOD forzado con meteorología.",
@@ -437,7 +437,7 @@
    "version": "2026-11",
    "naturaleza": "modelado",
    "periodo": null,
-   "dato_mas_reciente": "2026-12-05",
+   "dato_mas_reciente": "2026-12-06",
    "tolerancia_dias": 2,
    "frecuencia": "diaria",
    "metodo": "Suma ponderada con topes; pesos fijados por el equipo, sin calibrar.",

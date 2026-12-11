@@ -58,24 +58,24 @@
   },
   "vivo": {
    "nombre": "Últimos 24 días",
-   "ninos_0a4": 4,
+   "ninos_0a4": 7,
    "ninos_0a4_por_departamento": {
-    "Piura": 4,
+    "Piura": 7,
     "Tumbes": 0
    },
-   "mayores_65": 3,
+   "mayores_65": 7,
    "mayores_65_por_departamento": {
-    "Piura": 3,
+    "Piura": 7,
     "Tumbes": 0
    },
-   "cultivo_ha": 61,
+   "cultivo_ha": 86,
    "vias_km": {
-    "Terciaria": 6.9,
-    "Primaria": 2.7,
-    "Secundaria": 0.5
+    "Terciaria": 7.0,
+    "Primaria": 2.9,
+    "Secundaria": 0.6
    },
-   "vias_km_total": 10.1,
-   "puentes": 1,
+   "vias_km_total": 10.5,
+   "puentes": 2,
    "puentes_nombres": [
     "Antigua Carretera Panamericana Norte"
    ]

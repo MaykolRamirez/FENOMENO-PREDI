@@ -13,8 +13,6 @@ Proyecto integrador del Programa de Extensión Universitaria: Ciencia del Dato (
 
 - **Tablero 3D:** https://maykolramirez.github.io/FENOMENO-PREDI/
 - **Mapa 2D (sin aceleración gráfica), panel por distrito y metadatos:** https://maykolramirez.github.io/FENOMENO-PREDI/mapa2d.html
-- **Repositorio de origen:** este proyecto se sincronizó el 14/12/2026 con [MarciaShapiama/iapn-inei](https://github.com/MarciaShapiama/iapn-inei), del mismo equipo.
-
 > «Expuesto» significa que está dentro o cerca de una zona inundable o de agua detectada por satélite. **No equivale a afectados ni damnificados**: esas cifras las registra INDECI/COEN. Un escenario de 1 en 100 años **no anuncia una inundación este año**. Los avisos del tablero **no son oficiales**: los oficiales son de SENAMHI, ENFEN e INDECI.
 
 ## Qué tiene el tablero

@@ -103,8 +103,7 @@ def registrar_version(archivos: list[Path], manifiesto: Path, etiqueta: str) -> 
         for linea in manifiesto.read_text(encoding="utf-8").splitlines()[1:]:
             partes = linea.split(",")
             if len(partes) >= 5:
-                # Las filas antiguas guardaban la ruta con el prefijo de la carpeta del repositorio ("iapn-inei/")
-                previas[partes[2].removeprefix("iapn-inei/")] = partes[4]
+                previas[partes[2]] = partes[4]
     filas = []
     with open(manifiesto, "a", encoding="utf-8") as f:
         if nuevo:

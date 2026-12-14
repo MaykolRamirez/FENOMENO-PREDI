@@ -203,6 +203,9 @@ body[data-vista=satelite] #selector,body[data-vista=mar] #selector,body[data-vis
 .fase.alerta{background:#f9dcd5;color:#8e2414}
 @media (max-width:640px){.plazos4{grid-template-columns:1fr 1fr}.edades .f{grid-template-columns:84px minmax(0,1fr) 92px;gap:6px;font-size:12.5px}}
 #r-censo{overflow-x:auto}.fase.atencion{background:#fdf0cf;color:#7a5300}.fase.normal{background:#eef2ec;color:#3e5a3a}
+/* orden relativo (cuando el mar está fuera de lo que conoció el modelo) y plazos orientativos */
+.fase.alta{background:#eadcf0;color:#4b1d5e}.fase.media{background:#f3edf6;color:#6d4a7a}.fase.baja{background:#f4f2f5;color:#666}.fase.orient{background:#eceae6;color:#6b6b6b}
+.plazos4 div.orient{opacity:.72}
 
 .g3c{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media (max-width:900px){.g3c{grid-template-columns:1fr}}
@@ -229,7 +232,7 @@ body[data-vista=satelite] #selector,body[data-vista=mar] #selector,body[data-vis
   <div class="fila">
     <div>
       <h1>Inundaciones por <span>El Niño</span> · Tumbes y Piura</h1>
-      <div class="sub">Quiénes viven donde el agua puede llegar, qué colegios y centros de salud están cerca, y qué distritos están en alerta esta semana · Proyecto integrador PEU-CD · INEI</div>
+      <div class="sub">Quiénes viven donde el agua puede llegar, qué colegios y centros de salud están cerca, y qué distritos atender primero esta semana · Proyecto integrador PEU-CD · INEI</div>
     </div>
     <div class="estado" id="estado">Cargando datos…</div>
   </div>
@@ -237,8 +240,8 @@ body[data-vista=satelite] #selector,body[data-vista=mar] #selector,body[data-vis
     <button class="tab" role="tab" data-v="resumen">Resumen</button>
     <button class="tab" role="tab" data-v="inundaciones">Mapa de inundación</button>
     <button class="tab" role="tab" data-v="satelite">Antes y después</button>
-    <button class="tab" role="tab" data-v="alerta">Alerta por distrito</button>
-    <button class="tab" role="tab" data-v="prioridad">¿Dónde actuar primero?</button>
+    <button class="tab" role="tab" data-v="prioridad">Prioridad de la semana</button>
+    <button class="tab" role="tab" data-v="alerta">Aviso y probabilidad</button>
     <button class="tab" role="tab" data-v="zonas">Lluvia y ríos</button>
     <button class="tab" role="tab" data-v="mar">El mar y El Niño</button>
     <button class="tab" role="tab" data-v="metodo">Método y fuentes</button>
@@ -320,8 +323,8 @@ body[data-vista=satelite] #selector,body[data-vista=mar] #selector,body[data-vis
       <svg id="p-disp" style="width:100%;display:block"></svg>
       <p class="nota" id="p-disp-nota" style="margin-top:6px"></p></div>
   </div>
-  <div class="panel" style="margin-top:16px"><h2>Colegios y centros de salud en la zona inundable de los distritos en alerta</h2>
-    <p class="nota">Locales escolares (ESCALE, Censo Educativo 2025) y establecimientos de salud (RENIPRESS) dentro de la zona inundable de 1 en 100 años, en los distritos en fase de alerta en la semana del pronóstico.</p>
+  <div class="panel" style="margin-top:16px"><h2 id="p-t-serv">Colegios y centros de salud en la zona inundable de los distritos en alerta</h2>
+    <p class="nota" id="p-n-serv">Locales escolares (ESCALE, Censo Educativo 2025) y establecimientos de salud (RENIPRESS) dentro de la zona inundable de 1 en 100 años, en los distritos en fase de alerta en la semana del pronóstico.</p>
     <div class="grid g4" id="p-serv-kpis" style="margin:8px 0 12px"></div>
     <div style="overflow-x:auto" id="p-serv"></div></div>
   <div class="panel" style="margin-top:16px"><h2>Cómo se calcula</h2><div id="p-metodo" class="nota" style="font-size:13.5px"></div></div>
@@ -483,9 +486,10 @@ body[data-vista=satelite] #selector,body[data-vista=mar] #selector,body[data-vis
     <li><b>Variables:</b> lluvia de 7 y 30 días y días de lluvia extrema (NASA POWER), caudal del río más cercano (GloFAS), temperatura del mar (Niño 1+2), época del año, historia de emergencias del distrito, y porcentaje del distrito, viviendas y personas en zona inundable (Censo 2025). Todas se conocen al cerrar la semana.</li>
     <li><b>Modelo:</b> regresión logística. Se comparó con LightGBM y con reglas simples; LightGBM ordena un poco mejor, pero la logística permite explicar cada predicción.</li>
     <li><b>Prueba:</b> año por año de 2008 a 2025, entrenando solo con los años anteriores. Las probabilidades se calibran con los cinco años previos (método de Platt) para que coincidan con la frecuencia real.</li>
-    <li><b>Fases:</b> atención desde 5 % y alerta desde 15 %, elegidas con lo que habría pasado en esos 18 años.</li>
+    <li><b>Fases:</b> atención desde 5 % y alerta desde 15 %, elegidas con lo que habría pasado en esos 18 años. Cuando el mar (Niño 1+2) supera el máximo que el modelo conoció al entrenar, las probabilidades salen altas en todos los distritos y las fases dejan de distinguir: el tablero muestra entonces el <b>orden relativo</b> en tercios (probabilidad más alta, media y más baja).</li>
+    <li><b>Plazos:</b> la prioridad y los colores usan 1 y 2 semanas, donde el modelo supera a la historia del distrito; 3 y 4 semanas se muestran como orientativas.</li>
     <li><b>Lluvia reciente:</b> NASA POWER publica con unos cuatro días de retraso; esos días se completan con Open-Meteo y se reemplazan cuando llega el dato.</li>
-    <li><b>¿Dónde actuar primero?:</b> las personas en riesgo esperado son la probabilidad por las personas en zona inundable. La vulnerabilidad es un índice de 0 a 100 que compara a los distritos entre sí en cuatro indicadores: niños de 0 a 4 años y adultos de 65 o más, paredes frágiles, piso de tierra y pobreza.</li>
+    <li><b>Prioridad de la semana:</b> las personas en riesgo esperado son la probabilidad por las personas en zona inundable. La vulnerabilidad es un índice de 0 a 100 que compara a los distritos entre sí en cuatro indicadores: niños de 0 a 4 años y adultos de 65 o más, paredes frágiles, piso de tierra y pobreza.</li>
     <li><b>Límites:</b> a 3 y 4 semanas no supera a la historia del distrito; la cantidad de viviendas afectadas se queda corta en años extremos; el SINPAD recoge lo registrado, no todo lo ocurrido.</li>
   </ul>
 
@@ -595,10 +599,15 @@ function estado(){const R=D.R;if(!R)return;
 
 
 
-function semanaModelo(){const P=D.P,e=document.getElementById("r-modelo");if(!P||!e)return;
-  const F=(P.fases&&P.fases.umbrales)||{alerta:.15}, n=P.distritos.filter(d=>d.prob_h1>=F.alerta).length, top=P.distritos.slice().sort((a,b)=>b.prob_h1-a.prob_h1)[0];
-  document.getElementById("r-modelo-eti").textContent=`Distritos en alerta según el modelo (semana del ${fechaTxt(P.semana_objetivo.h1)})`;
-  e.textContent=`${n} de ${P.distritos.length}`+(top?` · el más alto: ${top.distrito} (${Math.round(100*top.prob_h1)} %)`:"");
+function semanaModelo(){const P=D.P,e=document.getElementById("r-modelo"),N=NIV();if(!P||!e||!N)return;
+  const V=D.VC&&D.VC.escenarios&&D.VC.escenarios.rp100, per={}; if(V)V.distritos.forEach(d=>per[d.ubigeo]=d.personas||0);
+  const prim=P.distritos.map(d=>({...d,esp:d.prob_h1*(per[d.ubigeo]||0)})).filter(d=>d.esp>0).sort((a,b)=>b.esp-a.esp).slice(0,3);
+  if(N.rel){
+    document.getElementById("r-modelo-eti").textContent=`Prioridad del modelo (semana del ${fechaTxt(P.semana_objetivo.h1)})`;
+    e.innerHTML=prim.length?`primero ${prim.map(d=>d.distrito).join(", ")} · <a href="#prioridad" style="color:var(--ink)">ver el orden</a>`:`<a href="#prioridad" style="color:var(--ink)">ver el orden</a>`;
+  }else{const n=P.distritos.filter(d=>N.fase(d.prob_h1)==="alerta").length, top=P.distritos.slice().sort((a,b)=>b.prob_h1-a.prob_h1)[0];
+    document.getElementById("r-modelo-eti").textContent=`Distritos en alerta según el modelo (semana del ${fechaTxt(P.semana_objetivo.h1)})`;
+    e.textContent=`${n} de ${P.distritos.length}`+(top?` · el más alto: ${top.distrito} (${Math.round(100*top.prob_h1)} %)`:"");}
   const es=document.getElementById("estado");if(es&&!document.getElementById("estado-modelo"))es.insertAdjacentHTML("beforeend",`<br><span id="estado-modelo">Estimación del modelo: semana del <b>${fechaTxt(P.semana_objetivo.h1)}</b> (se recalcula cada lunes)</span>`)}
 
 /* ---------- etiquetas de semana (relativas a hoy) ---------- */
@@ -610,7 +619,32 @@ function etqSem(h,mayus){ // "esta semana", "la próxima semana", "la semana del
   else if(dias<=-7)t=`la semana del ${fechaTxt(P.semana_objetivo["h"+h])} (ya pasó)`; else t=`la semana del ${fechaTxt(P.semana_objetivo["h"+h])}`;
   return mayus?t[0].toUpperCase()+t.slice(1):t;
 }
-/* ---------- ¿DÓNDE ACTUAR PRIMERO? ---------- */
+/* ---------- NIVEL DE CADA DISTRITO ----------
+   Normal: fases absolutas (atención 5 %, alerta 15 %), validadas con 2008-2025.
+   Si el mar (Niño 1+2) supera lo que el modelo conoció al entrenar, las probabilidades absolutas no son confiables
+   (todas salen altas): se muestra el ORDEN relativo, en tercios, que es lo que sirve para decidir.
+   A 3 y 4 semanas el modelo no supera a la historia del distrito (doc 2.2): esos plazos son solo orientativos. */
+function NIV(){
+  if(D.NIV)return D.NIV; const P=D.P; if(!P||!P.distritos)return null;
+  const F=(P.fases&&P.fases.umbrales)||{atencion:.05,alerta:.15}, RE=P.rango_entrenamiento;
+  const mar=((P.distritos.find(d=>d.senales&&d.senales.nino12!=null)||{}).senales||{}).nino12;
+  const rel=!!(RE&&mar!=null&&mar>RE.nino12_max);
+  const cortes={}; [1,2].forEach(h=>{const v=P.distritos.map(d=>d["prob_h"+h]).filter(x=>x!=null).sort(d3.ascending);
+    cortes[h]=v.length?[d3.quantileSorted(v,1/3),d3.quantileSorted(v,2/3)]:[F.atencion,F.alerta]});
+  const fase=(x,h=1)=>{if(x==null)return null; if(h>2)return "orient";
+    if(rel){const c=cortes[h];return x>=c[1]?"alta":x>=c[0]?"media":"baja"}
+    return x>=F.alerta?"alerta":x>=F.atencion?"atencion":"normal"};
+  const COL=rel?{alta:"#6d2f86",media:"#b48cc4",baja:"#ece4ef"}:{alerta:"#d4472c",atencion:"#f2bf4a",normal:"#e3e8df"};
+  const NOM={alta:"Más alta",media:"Media",baja:"Más baja",alerta:"Alerta",atencion:"Atención",normal:"Normal",orient:"Orientativo"};
+  const ORDEN=rel?["alta","media","baja"]:["alerta","atencion","normal"];
+  return D.NIV={rel,mar,max:RE&&RE.nino12_max,maxAnio:RE&&RE.nino12_max_anio,F,cortes,fase,COL,NOM,ORDEN,TOP:ORDEN[0],
+    corte:h=>rel?cortes[h][1]:F.alerta, // desde dónde empieza el nivel más alto
+    nomTop:rel?"en el tercio de probabilidad más alta":"en alerta"};
+}
+function avisoFueraDeRango(){const N=NIV(); if(!N||!N.rel)return "";
+  return `El mar frente a la costa norte está <b>${fmtN(N.mar,1)} °C</b> sobre lo normal y el modelo aprendió con valores de hasta <b>${fmtN(N.max,1)} °C</b> (${N.maxAnio}). Fuera de ese rango las probabilidades salen altas en todos los distritos y su valor exacto no es confiable; lo que sí sirve es el <b>orden</b>. Por eso los colores muestran tercios: probabilidad <b>más alta</b>, <b>media</b> y <b>más baja</b> entre los ${D.P.distritos.length} distritos.`}
+
+/* ---------- PRIORIDAD DE LA SEMANA ---------- */
 const pctR=x=>x==null?"—":x<.0095?"<1 %":Math.round(100*x)+" %";
 function rangoPct(vals){ // percentil (0-1) de cada valor dentro de la lista, con empates promediados
   const v=vals.filter(x=>x!=null).sort((a,b)=>a-b);
@@ -629,31 +663,36 @@ function vulnerabilidad(){
 }
 function prioridadVista(){
   const P=D.P, V=D.VC&&D.VC.escenarios&&D.VC.escenarios.rp100, PR=D.PR; if(!P||!V||!PR)return;
-  const F=(P.fases&&P.fases.umbrales)||{atencion:.05,alerta:.15}, VUL=vulnerabilidad();
-  const fase=x=>x>=F.alerta?"alerta":x>=F.atencion?"atencion":"normal", COL={normal:"#c9d3c4",atencion:"#f2bf4a",alerta:"#d4472c"};
+  const N=NIV(), VUL=vulnerabilidad(); if(!N)return;
+  const fase=x=>N.fase(x,1), COL=N.COL, corte=N.corte(1);
   const C={}; V.distritos.forEach(d=>C[d.ubigeo]=d);
   const ubs=new Set(selFeatures().map(f=>f.properties.ubigeo));
   const filas=P.distritos.filter(d=>ubs.has(d.ubigeo)).map(d=>{const c=C[d.ubigeo]||{};const per=c.personas||0;
     return {...d,per,c,esp:d.prob_h1*per,vul:(VUL[d.ubigeo]||{}).indice,sv:PR.distritos[d.ubigeo]||{}}});
   const zona=SEL.dist?filas[0]&&filas[0].distrito:SEL.prov?`la provincia de ${SEL.prov}`:SEL.dep?SEL.dep:"Tumbes y Piura";
-  const al=filas.filter(d=>fase(d.prob_h1)==="alerta"), perAl=d3.sum(al,d=>d.per), esp=d3.sum(filas,d=>d.esp);
+  const al=filas.filter(d=>fase(d.prob_h1)===N.TOP), perAl=d3.sum(al,d=>d.per), esp=d3.sum(filas,d=>d.esp);
   const ord=filas.slice().sort((a,b)=>b.esp-a.esp), top10=d3.sum(ord.slice(0,10),d=>d.esp);
-  document.getElementById("p-titular").textContent=`¿Dónde actuar primero? ${zona[0].toUpperCase()+zona.slice(1)}, semana del ${fechaTxt(P.semana_objetivo.h1)}`;
-  document.getElementById("p-bajada").innerHTML=`No todos los distritos en alerta pesan igual: importa también <b>cuánta gente</b> vive donde llega el agua y <b>qué tan vulnerable</b> es. Esta vista cruza la probabilidad del modelo con los Censos Nacionales 2025 del INEI, la pobreza 2018 y los colegios y centros de salud de la zona inundable.`;
+  document.getElementById("p-titular").textContent=`Prioridad de la semana · ${zona[0].toUpperCase()+zona.slice(1)}, semana del ${fechaTxt(P.semana_objetivo.h1)}`;
+  document.getElementById("p-bajada").innerHTML=`Dónde actuar primero: no todos los distritos pesan igual. Importa la <b>probabilidad</b> de emergencia en la semana del pronóstico (el plazo donde el modelo sí supera a la historia del distrito), <b>cuánta gente</b> vive donde llega el agua y <b>qué tan vulnerable</b> es. Cruza el modelo con los Censos Nacionales 2025 del INEI, la pobreza 2018 y los colegios y centros de salud de la zona inundable.`+
+    (N.rel?`<span class="panel" style="display:block;margin-top:10px;border-left:4px solid #6d2f86;font-size:14px">${avisoFueraDeRango()} El orden de esta lista no cambia aunque el valor exacto sea incierto.</span>`:"");
   document.getElementById("p-kpis").innerHTML=`
-    <div class="kpi"><div class="eti">Distritos en alerta</div><div class="r-cifra" style="font-size:34px;color:#b3261e">${al.length} <span style="font-size:18px;color:var(--ink-3)">de ${filas.length}</span></div><div class="det">probabilidad de ${pctR(F.alerta)} o más ${etqSem(1)}</div></div>
+    <div class="kpi"><div class="eti">Distritos ${N.rel?"con probabilidad más alta":"en alerta"}</div><div class="r-cifra" style="font-size:34px;color:${N.rel?"#4b1d5e":"#b3261e"}">${al.length} <span style="font-size:18px;color:var(--ink-3)">de ${filas.length}</span></div><div class="det">${N.rel?`el tercio más alto de los ${P.distritos.length} distritos`:`probabilidad de ${pctR(N.F.alerta)} o más`} ${etqSem(1)}</div></div>
     <div class="kpi"><div class="eti">Personas en zona inundable de esos distritos</div><div class="r-cifra" style="font-size:34px">${nf(perAl)}</div><div class="det">${nf(d3.sum(al,d=>d.c.edad_0_4||0))} niños de 0 a 4 años y ${nf(d3.sum(al,d=>d.c.edad_65_mas||0))} de 65 o más (Censo 2025)</div></div>
-    <div class="kpi"><div class="eti">Personas en riesgo esperado</div><div class="r-cifra" style="font-size:34px">${nf(esp)}</div><div class="det">suma de probabilidad × personas expuestas; sirve para comparar distritos, no es un pronóstico de afectados</div></div>
+    ${N.rel?`<div class="kpi"><div class="eti">Personas en los 10 primeros</div><div class="r-cifra" style="font-size:34px">${nf(d3.sum(ord.slice(0,10),d=>d.per))}</div><div class="det">viven en la zona inundable de los 10 distritos que encabezan la lista</div></div>`
+      :`<div class="kpi"><div class="eti">Personas en riesgo esperado</div><div class="r-cifra" style="font-size:34px">${nf(esp)}</div><div class="det">suma de probabilidad × personas expuestas; sirve para comparar distritos, no es un pronóstico de afectados</div></div>`}
     ${ord.length>10?`<div class="kpi"><div class="eti">Concentración</div><div class="r-cifra" style="font-size:34px">${esp?Math.round(100*top10/esp):0} %</div><div class="det">del riesgo esperado está en los 10 primeros distritos de la lista</div></div>`
       :`<div class="kpi"><div class="eti">Distritos en esta selección</div><div class="r-cifra" style="font-size:34px">${ord.length}</div><div class="det">${ord.length===1?"elige «Ver todo» para compararlo con los demás distritos":"ordenados abajo por personas en riesgo esperado"}</div></div>`}`;
   // ranking
   const mxE=d3.max(ord,d=>d.esp)||1;
   const cel=x=>x==null?"<10":nf(x);
-  document.getElementById("p-t-rank").textContent=`Distritos por personas en riesgo esperado · ${zona}`;
-  document.getElementById("p-rank").innerHTML=`<table class="tabla"><tr><th>#</th><th>Distrito</th><th style="text-align:right">Probabilidad</th><th style="text-align:right">Personas en zona inundable</th><th>Riesgo esperado</th><th style="text-align:right">0-4 años</th><th style="text-align:right">65 o más</th><th style="text-align:right">Vulnerabilidad</th></tr>`+
+  const valE=d=>N.rel?Math.round(100*d.esp/mxE):nf(d.esp);
+  document.getElementById("p-t-rank").textContent=`${N.rel?"Distritos por prioridad":"Distritos por personas en riesgo esperado"} · ${zona}`;
+  const notaR=document.querySelector("#p-rank").previousElementSibling;
+  if(notaR&&N.rel)notaR.innerHTML=`<b>Índice de prioridad</b> (0-100) = probabilidad de emergencia en la semana del pronóstico × personas que viven en la zona inundable (Censo 2025), relativo al primero de la lista. Esta temporada solo indica el orden: como la probabilidad exacta es incierta, no se traduce en un número de personas. Clic en un distrito para ver su ficha.`;
+  document.getElementById("p-rank").innerHTML=`<table class="tabla"><tr><th>#</th><th>Distrito</th><th style="text-align:right">Probabilidad</th><th style="text-align:right">Personas en zona inundable</th><th>${N.rel?"Índice de prioridad":"Riesgo esperado"}</th><th style="text-align:right">0-4 años</th><th style="text-align:right">65 o más</th><th style="text-align:right">Vulnerabilidad</th></tr>`+
     ord.filter(d=>d.esp>0).slice(0,15).map((d,i)=>`<tr data-u="${d.ubigeo}" style="cursor:pointer"><td style="color:var(--ink-3)">${i+1}</td><td><b>${d.distrito}</b> <span style="color:var(--ink-3)">${d.provincia}</span></td>
       <td class="n"><span class="chip"><i style="background:${COL[fase(d.prob_h1)]}"></i>${pctR(d.prob_h1)}</span></td><td class="n">${nf(d.per)}</td>
-      <td style="white-space:nowrap"><span class="p-barra" style="width:${Math.max(2,70*d.esp/mxE)}px"></span>${nf(d.esp)}</td>
+      <td style="white-space:nowrap"><span class="p-barra" style="width:${Math.max(2,70*d.esp/mxE)}px"></span>${valE(d)}</td>
       <td class="n">${cel(d.c.edad_0_4)}</td><td class="n">${cel(d.c.edad_65_mas)}</td><td class="n">${d.vul==null?"—":d.vul}</td></tr>`).join("")+`</table>`+
     (filas.some(d=>!d.per)?`<p class="nota" style="margin-top:8px">${filas.filter(d=>!d.per).length} distritos de la selección no tienen viviendas en la zona inundable de JRC (solo modela ríos grandes) y no entran al ranking, aunque su probabilidad sea alta.</p>`:"");
   document.querySelectorAll("#p-rank tr[data-u]").forEach(tr=>tr.onclick=()=>SEL.elegir(tr.dataset.u));
@@ -661,13 +700,13 @@ function prioridadVista(){
   const el=document.getElementById("p-disp"), w=Math.max(300,el.parentNode.clientWidth-36), h=Math.min(440,w*.85), m={l:46,r:14,t:14,b:40};
   const svg=d3.select(el).attr("viewBox",`0 0 ${w} ${h}`); svg.selectAll("*").remove();
   const todos=P.distritos.map(d=>({...d,per:(C[d.ubigeo]||{}).personas||0,vul:(VUL[d.ubigeo]||{}).indice})).filter(d=>d.per>0&&d.vul!=null);
-  const x=d3.scaleLinear([0,Math.max(.3,d3.max(todos,d=>d.prob_h1)*1.08)],[m.l,w-m.r]), y=d3.scaleLinear([0,100],[h-m.b,m.t]), r=d3.scaleSqrt([0,d3.max(todos,d=>d.per)],[2.5,Math.min(24,w/28)]);
-  svg.append("rect").attr("x",x(F.alerta)).attr("y",y(100)).attr("width",x.range()[1]-x(F.alerta)).attr("height",y(50)-y(100)).attr("fill","#f9dcd5").attr("opacity",.55);
+  const x=d3.scaleLinear([N.rel?Math.max(0,d3.min(todos,d=>d.prob_h1)-.05):0,Math.max(.3,d3.max(todos,d=>d.prob_h1)*1.08)],[m.l,w-m.r]), y=d3.scaleLinear([0,100],[h-m.b,m.t]), r=d3.scaleSqrt([0,d3.max(todos,d=>d.per)],[2.5,Math.min(24,w/28)]);
+  svg.append("rect").attr("x",x(corte)).attr("y",y(100)).attr("width",Math.max(0,x.range()[1]-x(corte))).attr("height",y(50)-y(100)).attr("fill",N.rel?"#eadcf0":"#f9dcd5").attr("opacity",.55);
   svg.append("text").attr("x",w-m.r-4).attr("y",m.t+12).attr("text-anchor","end").style("font-weight","700").style("fill","#8e2414").text("Actuar primero");
   svg.append("g").attr("transform",`translate(0,${h-m.b})`).call(d3.axisBottom(x).ticks(6).tickFormat(v=>Math.round(v*100)+" %")).call(g=>g.selectAll("line,path").attr("stroke","#c9c2b6"));
   svg.append("g").attr("transform",`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5)).call(g=>g.selectAll("line,path").attr("stroke","#c9c2b6"));
-  svg.append("line").attr("x1",x(F.alerta)).attr("x2",x(F.alerta)).attr("y1",m.t).attr("y2",h-m.b).attr("stroke","#b3261e").attr("stroke-dasharray","4 3");
-  svg.append("text").attr("x",x(F.alerta)+4).attr("y",h-m.b-6).text("alerta");
+  svg.append("line").attr("x1",x(corte)).attr("x2",x(corte)).attr("y1",m.t).attr("y2",h-m.b).attr("stroke",N.rel?"#6d2f86":"#b3261e").attr("stroke-dasharray","4 3");
+  svg.append("text").attr("x",x(corte)+4).attr("y",h-m.b-6).text(N.rel?"tercio más alto":"alerta");
   svg.append("line").attr("x1",m.l).attr("x2",w-m.r).attr("y1",y(50)).attr("y2",y(50)).attr("stroke","#c9c2b6").attr("stroke-dasharray","4 3");
   svg.append("text").attr("x",(m.l+w)/2).attr("y",h-6).attr("text-anchor","middle").text(`Probabilidad de emergencia ${etqSem(1)}`);
   svg.append("text").attr("transform",`translate(12,${(h-m.b)/2}) rotate(-90)`).attr("text-anchor","middle").text("Vulnerabilidad (0-100)");
@@ -683,18 +722,20 @@ function prioridadVista(){
   document.getElementById("p-disp-nota").textContent=`${todos.length} distritos con viviendas en la zona inundable. Vulnerabilidad: promedio de cuatro posiciones relativas entre esos distritos: % de niños de 0 a 4 años y adultos de 65 o más, % de viviendas con paredes frágiles, % con piso de tierra (Censo 2025) y % de pobreza monetaria 2018 (INEI).`;
   // servicios
   const alS=al.map(d=>({...d,s:d.sv})).sort((a,b)=>(b.s.alumnos||0)-(a.s.alumnos||0));
+  document.getElementById("p-t-serv").textContent=`Colegios y centros de salud en la zona inundable de los distritos ${N.nomTop}`;
+  document.getElementById("p-n-serv").textContent=`Locales escolares (ESCALE, Censo Educativo 2025) y establecimientos de salud (RENIPRESS) dentro de la zona inundable de 1 en 100 años, en los distritos ${N.nomTop} ${etqSem(1)}.`;
   document.getElementById("p-serv-kpis").innerHTML=`
-    <div class="kpi"><div class="eti">Locales escolares</div><div class="r-cifra" style="font-size:30px">${nf(d3.sum(alS,d=>d.s.colegios||0))}</div><div class="det">dentro de la zona inundable de distritos en alerta</div></div>
+    <div class="kpi"><div class="eti">Locales escolares</div><div class="r-cifra" style="font-size:30px">${nf(d3.sum(alS,d=>d.s.colegios||0))}</div><div class="det">dentro de la zona inundable de los distritos ${N.nomTop}</div></div>
     <div class="kpi"><div class="eti">Alumnos</div><div class="r-cifra" style="font-size:30px">${nf(d3.sum(alS,d=>d.s.alumnos||0))}</div><div class="det">estudian en esos locales (matrícula 2025)</div></div>
     <div class="kpi"><div class="eti">Establecimientos de salud</div><div class="r-cifra" style="font-size:30px">${nf(d3.sum(alS,d=>d.s.salud||0))}</div><div class="det">postas, centros y hospitales en la misma zona</div></div>
-    <div class="kpi"><div class="eti">Distritos con salud en la zona</div><div class="r-cifra" style="font-size:30px">${alS.filter(d=>d.s.salud>0).length}</div><div class="det">de los ${al.length} en alerta: la atención podría quedar afectada justo cuando más se necesita</div></div>`;
+    <div class="kpi"><div class="eti">Distritos con salud en la zona</div><div class="r-cifra" style="font-size:30px">${alS.filter(d=>d.s.salud>0).length}</div><div class="det">de los ${al.length} ${N.rel?"de probabilidad más alta":"en alerta"}: la atención podría quedar afectada justo cuando más se necesita</div></div>`;
   const conS=alS.filter(d=>(d.s.colegios||0)+(d.s.salud||0)>0).slice(0,12);
   document.getElementById("p-serv").innerHTML=conS.length?`<table class="tabla"><tr><th>Distrito</th><th style="text-align:right">Probabilidad</th><th style="text-align:right">Colegios</th><th style="text-align:right">Alumnos</th><th>Locales con más alumnos</th><th style="text-align:right">Salud</th><th>Establecimientos</th></tr>`+
     conS.map(d=>`<tr data-u="${d.ubigeo}" style="cursor:pointer"><td><b>${d.distrito}</b> <span style="color:var(--ink-3)">${d.provincia}</span></td><td class="n">${pctR(d.prob_h1)}</td><td class="n">${nf(d.s.colegios||0)}</td><td class="n">${nf(d.s.alumnos||0)}</td>
       <td style="font-size:12.5px">${(d.s.colegios_mayores||[]).map(c=>`${c[0]} (${nf(c[1])})`).join("; ")||"—"}</td><td class="n">${nf(d.s.salud||0)}</td><td style="font-size:12.5px">${(d.s.salud_lista||[]).map(c=>`${c[0]}${c[1]?" ("+c[1]+")":""}`).join("; ")||"—"}</td></tr>`).join("")+`</table>`
-    :`<p class="nota">Ningún distrito en alerta de esta selección tiene colegios o establecimientos de salud dentro de la zona inundable.</p>`;
+    :`<p class="nota">Ningún distrito ${N.nomTop} de esta selección tiene colegios o establecimientos de salud dentro de la zona inundable.</p>`;
   document.querySelectorAll("#p-serv tr[data-u]").forEach(tr=>tr.onclick=()=>SEL.elegir(tr.dataset.u));
-  document.getElementById("p-metodo").innerHTML=`<p><b>Probabilidad:</b> modelo de machine learning por semanas (regresión logística calibrada), con datos hasta la semana del ${fechaTxt(P.semana_base)}. <b>Personas en zona inundable:</b> Censos Nacionales 2025 (INEI) cruzados con la zona de crecidas de 1 en 100 años (JRC); son personas expuestas, no afectadas. <b>Riesgo esperado:</b> probabilidad × personas; un distrito con 30 % y 10 000 personas suma 3 000 y queda por delante de uno con 60 % y 1 000 personas (600). <b>Vulnerabilidad:</b> índice relativo a estos distritos, no una evaluación oficial (EVAR/CENEPRED). <b>Colegios y salud:</b> ESCALE 2025 y RENIPRESS, ubicados en su distrito por coordenadas.</p>`;
+  document.getElementById("p-metodo").innerHTML=`<p><b>Probabilidad:</b> modelo de machine learning por semanas (regresión logística calibrada), con datos hasta la semana del ${fechaTxt(P.semana_base)}. <b>Personas en zona inundable:</b> Censos Nacionales 2025 (INEI) cruzados con la zona de crecidas de 1 en 100 años (JRC); son personas expuestas, no afectadas. <b>Riesgo esperado:</b> probabilidad × personas; un distrito con 30 % y 10 000 personas suma 3 000 y queda por delante de uno con 60 % y 1 000 personas (600). <b>Vulnerabilidad:</b> índice relativo a estos distritos, no una evaluación oficial (EVAR/CENEPRED). <b>Colegios y salud:</b> ESCALE 2025 y RENIPRESS, ubicados en su distrito por coordenadas. <b>Plazo:</b> la prioridad usa la semana del pronóstico (1 semana), donde el modelo supera a la historia del distrito en la validación 2008-2025; a 3 y 4 semanas no la supera y por eso no se usa para priorizar.${N.rel?` <b>Esta temporada:</b> con el mar fuera del rango del entrenamiento, el nivel de cada distrito es su tercio de probabilidad (más alta, media o más baja), no las fases de 5 % y 15 %.`:""}</p>`;
 }
 function SEL_EXTRA(){try{prioridadVista()}catch(e){console.error(e)}}
 
@@ -805,19 +846,19 @@ function fichaSel(){
   const titulo=pr?pr.distrito:SEL.prov?`Provincia de ${SEL.prov}`:`Departamento de ${SEL.dep}`;
   const ubic=pr?`Provincia de ${pr.provincia}, ${pr.departamento}`:SEL.prov?`${SEL.dep} · ${fs.length} distritos`:`${fs.length} distritos`;
   // probabilidad del modelo
-  const P=D.P, F=P&&P.fases&&P.fases.umbrales||{atencion:.05,alerta:.15};
-  const fase=x=>x>=F.alerta?"alerta":x>=F.atencion?"atencion":"normal", NOMF={alerta:"Alerta",atencion:"Atención",normal:"Normal"};
+  const P=D.P, N=NIV();
+  const fase=(x,h=1)=>N?N.fase(x,h):"normal", NOMF=N?N.NOM:{normal:"Normal"};
   const pct=x=>x==null?"—":x<.0095?"<1 %":Math.round(100*x)+" %";
   let modelo="";
   if(P&&P.distritos){
     const pd=P.distritos.filter(d=>ubs.has(d.ubigeo));
     if(pr&&pd.length){const d=pd[0];
       modelo=`<h3 style="margin:16px 0 6px">Probabilidad de emergencia por lluvia o inundación (modelo)</h3>
-      <div class="plazos4">${[1,2,3,4].map(h=>`<div>${etqSem(h,true)}<b>${pct(d["prob_h"+h])}</b><span class="fase ${fase(d["prob_h"+h])}">${NOMF[fase(d["prob_h"+h])]}</span></div>`).join("")}</div>
-      <p class="nota" style="margin-top:6px">Con datos hasta la semana del ${fechaTxt(P.semana_base)}${P.lluvia_provisional?` (la lluvia de sus últimos ${P.lluvia_provisional.dias.length} días es provisional: Open-Meteo, hasta que NASA POWER publique el dato)`:""}. En una semana cualquiera la probabilidad promedio es de 3 %. A 3 y 4 semanas es orientativa.${P.rango_entrenamiento&&d.senales&&d.senales.nino12>P.rango_entrenamiento.nino12_max?` El mar está ${fmtN(d.senales.nino12,1)} °C sobre lo normal y el modelo aprendió con valores de hasta ${fmtN(P.rango_entrenamiento.nino12_max,1)} °C: esta temporada la probabilidad es más incierta.`:""}${d.viviendas_si_ocurre!=null?` Si ocurre, el modelo estima unas ${nf(d.viviendas_si_ocurre)} viviendas afectadas${d.viviendas_rango_historico&&d.viviendas_rango_historico[0]!=null?` (en emergencias pasadas del distrito, entre ${nf(d.viviendas_rango_historico[0])} y ${nf(d.viviendas_rango_historico[1])})`:""}.`:""}</p>`}
-    else if(pd.length){const al=pd.filter(d=>fase(d.prob_h1)==="alerta"),at=pd.filter(d=>fase(d.prob_h1)==="atencion"),top=pd.slice().sort((a,b)=>b.prob_h1-a.prob_h1).slice(0,5);
+      <div class="plazos4">${[1,2,3,4].map(h=>`<div${h>2?' class="orient"':""}>${etqSem(h,true)}<b>${pct(d["prob_h"+h])}</b><span class="fase ${fase(d["prob_h"+h],h)}">${NOMF[fase(d["prob_h"+h],h)]}</span></div>`).join("")}</div>
+      <p class="nota" style="margin-top:6px">Con datos hasta la semana del ${fechaTxt(P.semana_base)}${P.lluvia_provisional?` (la lluvia de sus últimos ${P.lluvia_provisional.dias.length} días es provisional: Open-Meteo, hasta que NASA POWER publique el dato)`:""}. En una semana cualquiera la probabilidad promedio es de 3 %. A 3 y 4 semanas el modelo no supera a la historia del distrito: esos plazos son solo orientativos.${N&&N.rel?` El mar está ${fmtN(N.mar,1)} °C sobre lo normal y el modelo aprendió con valores de hasta ${fmtN(N.max,1)} °C: el porcentaje exacto no es confiable, por eso el nivel indica el tercio en que queda el distrito entre los ${P.distritos.length} (más alta, media o más baja).`:""}${d.viviendas_si_ocurre!=null?` Si ocurre, el modelo estima unas ${nf(d.viviendas_si_ocurre)} viviendas afectadas${d.viviendas_rango_historico&&d.viviendas_rango_historico[0]!=null?` (en emergencias pasadas del distrito, entre ${nf(d.viviendas_rango_historico[0])} y ${nf(d.viviendas_rango_historico[1])})`:""}.`:""}</p>`}
+    else if(pd.length){const [k1,k2]=N?N.ORDEN:["alerta","atencion"],al=pd.filter(d=>fase(d.prob_h1)===k1),at=pd.filter(d=>fase(d.prob_h1)===k2),top=pd.slice().sort((a,b)=>b.prob_h1-a.prob_h1).slice(0,5);
       modelo=`<h3 style="margin:16px 0 6px">Probabilidad de emergencia ${etqSem(1)} (modelo)</h3>
-      <p style="margin:0 0 6px"><b>${al.length}</b> de ${pd.length} distritos en <span class="fase alerta">Alerta</span> y <b>${at.length}</b> en <span class="fase atencion">Atención</span>. Los más altos: ${top.map(d=>`<a href="#" data-u="${d.ubigeo}" class="ir-dist">${d.distrito}</a> (${pct(d.prob_h1)})`).join(", ")}.</p>`}
+      <p style="margin:0 0 6px"><b>${al.length}</b> de ${pd.length} distritos en <span class="fase ${k1}">${NOMF[k1]}</span> y <b>${at.length}</b> en <span class="fase ${k2}">${NOMF[k2]}</span>${N&&N.rel?" (tercios entre los "+P.distritos.length+" distritos)":""}. Los más altos: ${top.map(d=>`<a href="#" data-u="${d.ubigeo}" class="ir-dist">${d.distrito}</a> (${pct(d.prob_h1)})`).join(", ")}.</p>`}
   }
   // censo
   let censo;
@@ -851,7 +892,7 @@ function fichaSel(){
   // versión corta para las pestañas de mapas
   const pd1=P&&P.distritos?P.distritos.filter(d=>ubs.has(d.ubigeo)):[];
   const corta=`<b>${titulo}</b>${C.length&&suma("personas")?` · <b>${cel("personas")}</b> personas en zona inundable (${cel("edad_0_4")} de 0 a 4 años y ${cel("edad_65_mas")} de 65 o más)`:" · sin viviendas en la zona inundable de JRC"}`+
-    (pr&&pd1.length?` · ${etqSem(1)}: <b>${pct(pd1[0].prob_h1)}</b> <span class="fase ${fase(pd1[0].prob_h1)}">${NOMF[fase(pd1[0].prob_h1)]}</span>`:pd1.length>1?` · <b>${pd1.filter(d=>fase(d.prob_h1)==="alerta").length}</b> de ${pd1.length} distritos en alerta`:"")+
+    (pr&&pd1.length?` · ${etqSem(1)}: <b>${pct(pd1[0].prob_h1)}</b> <span class="fase ${fase(pd1[0].prob_h1)}">${NOMF[fase(pd1[0].prob_h1)]}</span>`:pd1.length>1?` · <b>${pd1.filter(d=>fase(d.prob_h1)===(N?N.TOP:"alerta")).length}</b> de ${pd1.length} distritos ${N?N.nomTop:"en alerta"}`:"")+
     ` · <a href="#resumen">ver ficha completa</a>`;
   // historia del SINPAD (2003-2025)
   const H=D.PR&&D.PR.historia; let hist="", serie=null;
@@ -918,8 +959,8 @@ function resumenVista(){
   document.getElementById("r-pasado").innerHTML=pas.map(f=>`<div class="r-fila" style="display:block"><b style="font-size:15px">${f[0]}</b><div style="color:var(--ink-2);margin-top:2px">${f[1]}</div></div>`).join("");
   const guia=[["inundaciones","Mapa de inundación","Qué quedaría bajo el agua, en 3D: zonas, edificaciones, colegios y salud."],
     ["satelite","Antes y después","Fotos reales del satélite de 2017, 2023 y de estos días."],
-    ["alerta","Alerta por distrito","Aviso de lluvia de los próximos 3 días y probabilidad de emergencia a 1-4 semanas."],
-    ["prioridad","¿Dónde actuar primero?","Los distritos ordenados por personas en riesgo, su vulnerabilidad, colegios y salud."],
+    ["prioridad","Prioridad de la semana","Dónde actuar primero: distritos ordenados por probabilidad, personas en riesgo y vulnerabilidad, con colegios y salud."],
+    ["alerta","Aviso y probabilidad","Aviso de lluvia de los próximos 3 días y probabilidad de emergencia por distrito, con su validación."],
     ["zonas","Lluvia y ríos","Cuánto llovió y cómo van los ríos en cada provincia."],
     ["mar","El mar y El Niño","La temperatura del mar, que es donde empieza El Niño."],
     ["metodo","Método y fuentes","De dónde sale cada cifra y sus límites."]];
@@ -969,7 +1010,7 @@ function prediccionVista(P){
     <p class="nota">«Historia del distrito» es cuántas emergencias tuvo ese distrito en ese mes en años anteriores. El modelo le gana a 1 y 2 semanas; a 3 y 4 semanas dicen casi lo mismo, por eso esos plazos son solo orientativos. El margen sale de repetir la comparación 2 000 veces sorteando años completos.</p>
     <h3 style="margin:14px 0 6px">Fases de aviso</h3>
     ${fases}
-    <p class="nota">La fase de atención avisa antes de la mayoría de las emergencias, con más falsas alarmas: sirve para prepararse. La de alerta acierta más y da menos avisos: sirve para actuar. Con datos hasta la semana del ${fechaTxt(P.semana_base)}. No es una alerta oficial.</p>`;
+    <p class="nota">La fase de atención avisa antes de la mayoría de las emergencias, con más falsas alarmas: sirve para prepararse. La de alerta acierta más y da menos avisos: sirve para actuar. Con datos hasta la semana del ${fechaTxt(P.semana_base)}. No es una alerta oficial.</p>${(NIV()||{}).rel?`<p class="nota"><b>Esta temporada no se usan estas fases:</b> se calibraron con años en que el mar no pasó de ${fmtN(NIV().max,1)} °C. Con el mar fuera de ese rango, el mapa y la prioridad usan el orden relativo de los distritos.</p>`:""}`;
   el.hidden=false;
 }
 
@@ -979,26 +1020,31 @@ function alertaVista(P){
   const DIST=D.DIST; if(!P||!P.distritos||!DIST)return;
   const porU={}; P.distritos.forEach(d=>porU[d.ubigeo]=d);
   const dato=f=>porU[f.properties.ubigeo];
-  const F=(P.fases&&P.fases.umbrales)||{atencion:.05,alerta:.15};
-  const COL={normal:"#e3e8df",atencion:"#f2bf4a",alerta:"#d4472c"}, NOMF={normal:"Normal",atencion:"Atención",alerta:"Alerta"};
-  const fase=x=>x==null?null:x>=F.alerta?"alerta":x>=F.atencion?"atencion":"normal";
+  const N=NIV(), F=N.F, COL=N.COL, NOMF=N.NOM;
+  const fase=(x,h=1)=>N.fase(x,h);
   const pct=x=>x==null?"–":x<.0095?"<1 %":Math.round(100*x)+" %";
-  const chipF=x=>{const f=fase(x);return f?`<span class="chip"><i style="background:${COL[f]}"></i>${pct(x)}</span>`:"–"};
-  const n=P.distritos.filter(d=>fase(d.prob_h1)==="alerta").length, na=P.distritos.filter(d=>fase(d.prob_h1)==="atencion").length;
-  document.getElementById("a-titular").textContent=`Alerta por distrito: ${n} de ${P.distritos.length} distritos en alerta para ${etqSem(1)}`;
-  document.getElementById("a-t-mapa").textContent=`Probabilidad de emergencia en la semana del ${fechaTxt(P.semana_objetivo.h1)}`;
-  // El mar por encima de lo que el modelo conoció: se avisa y se remite al orden de prioridad
-  const RE=P.rango_entrenamiento, marHoy=((P.distritos[0]||{}).senales||{}).nino12, lim=document.getElementById("a-limite");
-  if(lim&&RE&&marHoy!=null&&marHoy>RE.nino12_max){const nn=P.distritos.length-n-na; lim.hidden=false;
-    lim.innerHTML=`<h2 style="margin:0 0 6px">Cómo leer la alerta esta temporada</h2><p style="margin:0">El mar frente a la costa norte está <b>${fmtN(marHoy,1)} °C</b> sobre lo normal. El modelo aprendió con valores de hasta <b>${fmtN(RE.nino12_max,1)} °C</b> (${RE.nino12_max_anio}), así que está calculando fuera de lo que conoció y las probabilidades de estas semanas son <b>más inciertas</b> que de costumbre. ${nn===0?"Por eso ningún distrito aparece en «normal». ":""}Con casi todos los distritos en alerta, lo que ayuda a decidir es el <b>orden</b>: la pestaña <a href="#prioridad">¿Dónde actuar primero?</a> los ordena por personas en riesgo.</p>`}
-  document.getElementById("a-ley").innerHTML=[[`Normal (menos de ${pct(F.atencion)})`,COL.normal],[`Atención (${pct(F.atencion)} a ${pct(F.alerta)}) · ${na} distritos`,COL.atencion],[`Alerta (${pct(F.alerta)} o más) · ${n} distritos`,COL.alerta]].map(x=>`<span><i style="background:${x[1]}"></i>${x[0]}</span>`).join("");
+  const chipF=(x,h=1)=>{const f=fase(x,h);return f?`<span class="chip"><i style="background:${COL[f]}"></i>${pct(x)}</span>`:"–"};
+  const [k1,k2,k3]=N.ORDEN, cnt=k=>P.distritos.filter(d=>fase(d.prob_h1)===k).length, n=cnt(k1), na=cnt(k2), nn=cnt(k3);
+  document.getElementById("a-titular").textContent=N.rel
+    ?`Probabilidad por distrito para ${etqSem(1)}: los ${n} distritos con probabilidad más alta`
+    :`Alerta por distrito: ${n} de ${P.distritos.length} distritos en alerta para ${etqSem(1)}`;
+  document.getElementById("a-t-mapa").textContent=N.rel?`Orden de probabilidad, semana del ${fechaTxt(P.semana_objetivo.h1)}`:`Probabilidad de emergencia en la semana del ${fechaTxt(P.semana_objetivo.h1)}`;
+  // El mar por encima de lo que el modelo conoció: el color pasa a ser el orden relativo
+  const lim=document.getElementById("a-limite");
+  if(lim&&N.rel){lim.hidden=false; lim.style.borderLeftColor="#6d2f86";
+    lim.innerHTML=`<h2 style="margin:0 0 6px">Cómo leer el mapa esta temporada</h2><p style="margin:0">${avisoFueraDeRango()} Para decidir dónde actuar, la pestaña <a href="#prioridad">Prioridad de la semana</a> cruza ese orden con las personas que viven en la zona inundable y su vulnerabilidad.</p>`}
+  const c=N.cortes[1];
+  document.getElementById("a-ley").innerHTML=(N.rel
+    ?[[`Más alta (${pct(c[1])} o más) · ${n} distritos`,COL.alta],[`Media (${pct(c[0])} a ${pct(c[1])}) · ${na} distritos`,COL.media],[`Más baja (menos de ${pct(c[0])}) · ${nn} distritos`,COL.baja]]
+    :[[`Normal (menos de ${pct(F.atencion)})`,COL.normal],[`Atención (${pct(F.atencion)} a ${pct(F.alerta)}) · ${na} distritos`,COL.atencion],[`Alerta (${pct(F.alerta)} o más) · ${n} distritos`,COL.alerta]])
+    .map(x=>`<span><i style="background:${x[1]}"></i>${x[0]}</span>`).join("");
   const dib=()=>{
     const el=document.getElementById("a-mapa"), w=Math.max(280,el.parentNode.clientWidth-36), h=w*1.15;
     const svg=d3.select(el).attr("viewBox",`0 0 ${w} ${h}`); svg.selectAll("*").remove();
     const p=d3.geoMercator().fitExtent([[6,6],[w-6,h-6]],DIST), path=d3.geoPath(p);
     svg.append("g").selectAll("path").data(DIST.features).join("path").attr("d",path)
       .attr("fill",f=>{const d=dato(f);return d?COL[fase(d.prob_h1)]:"#e7e9eb"}).attr("stroke","#fff").attr("stroke-width",.8).style("cursor","pointer")
-      .on("mousemove",(ev,f)=>{const d=dato(f);mostrar(ev,`<b>${f.properties.distrito}</b> · ${f.properties.provincia}<br>`+(d?`Próxima semana: <b>${pct(d.prob_h1)}</b> · ${NOMF[fase(d.prob_h1)]}<br>En 2 semanas: ${pct(d.prob_h2)} · en 4: ${pct(d.prob_h4)}`+(d.senales&&d.senales.lluvia_30d!=null?`<br>Lluvia de 30 días: ${fmtN(d.senales.lluvia_30d,0)} mm`:"")+(d.senales&&d.senales.caudal_razon!=null?`<br>Río: ${fmtN(d.senales.caudal_razon,1)} veces su caudal normal`:"")+`<br><small>Clic para ver el distrito</small>`:"sin dato"))})
+      .on("mousemove",(ev,f)=>{const d=dato(f);mostrar(ev,`<b>${f.properties.distrito}</b> · ${f.properties.provincia}<br>`+(d?`${etqSem(1,true)}: <b>${pct(d.prob_h1)}</b> · ${NOMF[fase(d.prob_h1)]}<br>${etqSem(2,true)}: ${pct(d.prob_h2)} · ${NOMF[fase(d.prob_h2,2)]}<br><small>3 y 4 semanas: solo orientativo</small>`+(d.senales&&d.senales.lluvia_30d!=null?`<br>Lluvia de 30 días: ${fmtN(d.senales.lluvia_30d,0)} mm`:"")+(d.senales&&d.senales.caudal_razon!=null?`<br>Río: ${fmtN(d.senales.caudal_razon,1)} veces su caudal normal`:"")+`<br><small>Clic para ver el distrito</small>`:"sin dato"))})
       .on("mouseleave",ocultar).on("click",(ev,f)=>{ocultar();SEL.elegir&&SEL.elegir(f.properties.ubigeo)});
     const fs=selFeatures(); if(fs.length<DIST.features.length){
       svg.append("g").selectAll("path").data(DIST.features).join("path").attr("d",path).attr("fill","#fff").attr("opacity",f=>fs.includes(f)?0:.55).attr("pointer-events","none");
@@ -1010,7 +1056,7 @@ function alertaVista(P){
     const top=P.distritos.filter(d=>ubs.has(d.ubigeo)).sort((a,b)=>b.prob_h1-a.prob_h1).slice(0,12);
     document.getElementById("a-nota-lista").textContent=`Probabilidad de emergencia ${etqSem(1)} y ${etqSem(2)}, lluvia de los últimos 30 días y caudal del río más cercano. «Río 9,0×» quiere decir nueve veces el caudal habitual de ese río en esta misma semana del año; como en noviembre lo habitual es poco caudal, un valor alto no significa desborde. El riesgo de desborde lo indica el aviso de los próximos días, que compara el pronóstico con el nivel fuerte de cada río. Clic en un distrito para ver su ficha.`;
     document.getElementById("a-lista").innerHTML=`<table class="tabla"><tr><th>Distrito</th><th style="text-align:right">1 semana</th><th style="text-align:right">2 semanas</th><th style="text-align:right">Lluvia 30 d</th><th style="text-align:right">Río</th></tr>`+
-      top.map(d=>{const s=d.senales||{};return `<tr data-u="${d.ubigeo}" style="cursor:pointer"><td><b>${d.distrito}</b> <span style="color:var(--ink-3)">${d.provincia}</span></td><td class="n">${chipF(d.prob_h1)}</td><td class="n">${chipF(d.prob_h2)}</td><td class="n">${s.lluvia_30d!=null?fmtN(s.lluvia_30d,0)+" mm":"–"}</td><td class="n">${s.caudal_razon!=null?fmtN(s.caudal_razon,1)+"×":"–"}</td></tr>`}).join("")+`</table>`;
+      top.map(d=>{const s=d.senales||{};return `<tr data-u="${d.ubigeo}" style="cursor:pointer"><td><b>${d.distrito}</b> <span style="color:var(--ink-3)">${d.provincia}</span></td><td class="n">${chipF(d.prob_h1)}</td><td class="n">${chipF(d.prob_h2,2)}</td><td class="n">${s.lluvia_30d!=null?fmtN(s.lluvia_30d,0)+" mm":"–"}</td><td class="n">${s.caudal_razon!=null?fmtN(s.caudal_razon,1)+"×":"–"}</td></tr>`}).join("")+`</table>`;
     document.querySelectorAll("#a-lista tr[data-u]").forEach(tr=>tr.onclick=()=>SEL.elegir&&SEL.elegir(tr.dataset.u));
     document.querySelector('#a-lista').closest('.panel').querySelector('h2').textContent=SEL.dep||SEL.prov?'Distritos de tu selección, por probabilidad':'Distritos con más probabilidad';};
   listaA(); SEL.alDibujar.alertaLista=listaA;

@@ -17,6 +17,8 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+_RAIZ = Path(__file__).resolve().parents[1]
+
 LIMA = ZoneInfo("America/Lima")
 
 REINTENTOS = int(os.getenv("IAPN_REINTENTOS", "4"))
@@ -101,7 +103,8 @@ def registrar_version(archivos: list[Path], manifiesto: Path, etiqueta: str) -> 
         for linea in manifiesto.read_text(encoding="utf-8").splitlines()[1:]:
             partes = linea.split(",")
             if len(partes) >= 5:
-                previas[partes[2]] = partes[4]
+                # Las filas antiguas guardaban la ruta con el prefijo de la carpeta del repositorio ("iapn-inei/")
+                previas[partes[2].removeprefix("iapn-inei/")] = partes[4]
     filas = []
     with open(manifiesto, "a", encoding="utf-8") as f:
         if nuevo:
@@ -110,7 +113,11 @@ def registrar_version(archivos: list[Path], manifiesto: Path, etiqueta: str) -> 
             if not a.exists():
                 continue
             h = sha256(a)
-            rel = a.as_posix().split("/iapn-inei/")[-1] if "/iapn-inei/" in a.as_posix() else a.name
+            # Ruta relativa a la raíz del proyecto, sea cual sea el nombre de la carpeta donde está clonado
+            try:
+                rel = a.resolve().relative_to(_RAIZ).as_posix()
+            except ValueError:
+                rel = a.name
             cambio = "nuevo" if rel not in previas else ("igual" if previas[rel] == h else "modificado")
             fila = {"fecha": ahora_lima(), "etiqueta": etiqueta, "archivo": rel, "bytes": a.stat().st_size,
                     "sha256": h, "cambio": cambio}

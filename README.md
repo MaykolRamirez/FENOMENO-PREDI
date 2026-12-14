@@ -11,8 +11,9 @@ Sistema que estima, para cada uno de los 78 distritos de Tumbes y Piura, **la pr
 Proyecto integrador del Programa de Extensión Universitaria: Ciencia del Dato (PEU-CD), INEI, 2026.
 **Autores:** Christopher Calle, Luz Ángela Mendizábal, Maykol Ramírez y Marcia Shapiama De La Cruz. **Asesor:** Prof. Alexander Quispe.
 
-- **Tablero 3D:** https://marciashapiama.github.io/iapn-inei/
-- **Mapa 2D (sin aceleración gráfica), panel por distrito y metadatos:** https://marciashapiama.github.io/iapn-inei/mapa2d.html
+- **Tablero 3D:** https://maykolramirez.github.io/FENOMENO-PREDI/
+- **Mapa 2D (sin aceleración gráfica), panel por distrito y metadatos:** https://maykolramirez.github.io/FENOMENO-PREDI/mapa2d.html
+- **Repositorio de origen:** este proyecto se sincronizó el 14/12/2026 con [MarciaShapiama/iapn-inei](https://github.com/MarciaShapiama/iapn-inei), del mismo equipo.
 
 > «Expuesto» significa que está dentro o cerca de una zona inundable o de agua detectada por satélite. **No equivale a afectados ni damnificados**: esas cifras las registra INDECI/COEN. Un escenario de 1 en 100 años **no anuncia una inundación este año**. Los avisos del tablero **no son oficiales**: los oficiales son de SENAMHI, ENFEN e INDECI.
 
@@ -33,7 +34,7 @@ Proyecto integrador del Programa de Extensión Universitaria: Ciencia del Dato (
 ## Cómo está organizado el repositorio
 
 ```
-iapn-inei/
+FENOMENO-PREDI/
 ├── dashboard/            El tablero publicado (index.html = 3D, mapa2d.html = 2D) y sus datos en dashboard/data/
 ├── src/                  Código que descarga, calcula y arma el tablero (lo corre GitHub Actions cada día)
 ├── data/                 Datos descargados y calculados (exposición, huellas de radar, normales, modelo, validación)
@@ -107,11 +108,11 @@ Las salidas de las pruebas que respaldan cada cifra están en `docs/evidencia/` 
 Requisitos: Python 3.11 o superior (probado con 3.11 en Actions y 3.14 en Windows) y git.
 
 ```bash
-git clone https://github.com/MarciaShapiama/iapn-inei.git
+git clone https://github.com/MaykolRamirez/FENOMENO-PREDI.git
 ```
 
 ```bash
-cd iapn-inei
+cd FENOMENO-PREDI
 ```
 
 ```bash
@@ -214,7 +215,7 @@ Son 87 pruebas: unitarias (anillos, Otsu, referencia del radar, reintentos, esta
 1. Ejecute `python src/etl.py local` y `python -m pytest -q`. Las pruebas deben pasar.
 2. Haga commit de `src/`, `dashboard/`, `data/`, `docs/` y `tests/`.
 3. Haga `git push` a `main`. `pages.yml` publica automáticamente. También puede lanzarlo a mano en *Actions → Publicar tablero → Run workflow*.
-4. Compruebe el sitio con `IAPN_URL_SITIO=https://marciashapiama.github.io/iapn-inei python -m pytest tests/test_sitio.py` (el workflow «Pruebas» usa automáticamente la cuenta dueña del repositorio).
+4. Compruebe el sitio con `IAPN_URL_SITIO=https://maykolramirez.github.io/FENOMENO-PREDI python -m pytest tests/test_sitio.py` (el workflow «Pruebas» usa automáticamente la cuenta dueña del repositorio).
 
 ## Solución de fallos
 

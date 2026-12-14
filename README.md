@@ -83,6 +83,8 @@ Los documentos están numerados por carpeta: el primer número es el tema y el s
 | 3.3 | [Auditoría del modelo y de los datos](docs/3_validacion/3.3_AUDITORIA_CRITICA.md) | ¿El modelo aprende?, de dónde sale cada dato, pruebas de fuga de información y mejoras identificadas |
 | 3.4 | [Validación y viabilidad](docs/3_validacion/3.4_VALIDACION_Y_VIABILIDAD_EXPANSION.md) | Validación contra INDECI y costo de expandir a otras regiones |
 | 3.5 | [Prueba del aviso de lluvia (noviembre)](docs/3_validacion/3.5_PRUEBA_AVISO_LLUVIA_NOVIEMBRE.md) | Aviso del 5/11 frente a lo que pasó |
+| 3.6 | [Test de realidad](docs/3_validacion/3.6_TEST_DE_REALIDAD.md) | El modelo funcionando cada lunes desde 2008 solo con lo que se sabía ese día: fuga de información, años reservados 2017, 2019 y 2023, e intervalos por bootstrap |
+| 3.7 | [Mejoras tras el test](docs/3_validacion/3.7_MEJORAS_TRAS_EL_TEST.md) | Qué se cambió después del test y la prueba prospectiva 2027 (predicciones registradas antes de que ocurra lo que predicen) |
 | **4 · Tablero** | | |
 | 4.1 | [Río normal frente a El Niño](docs/4_tablero/4.1_RIO_NORMAL_VS_NINO.md) | Capas, orden y vista propuesta |
 | 4.2 | [Mejora visual](docs/4_tablero/4.2_MEJORA_VISUAL.md) | Por qué el mapa se veía tosco y cómo arreglarlo |
@@ -95,7 +97,8 @@ Los documentos están numerados por carpeta: el primer número es el tema y el s
 | **6 · Presentación** | | |
 | — | [Informe final (PDF)](docs/6_presentacion/informe_final/Informe_final_proyecto_integrador.pdf) · [Word](docs/6_presentacion/informe_final/Informe_final_proyecto_integrador.docx) | Informe final del proyecto integrador, con la corrida del 16 de noviembre de 2026 |
 | — | [Presentación (PDF)](docs/6_presentacion/presentacion/Presentacion_proyecto_integrador.pdf) · [PowerPoint](docs/6_presentacion/presentacion/Presentacion_proyecto_integrador.pptx) | Presentación del proyecto, con anexos de respaldo |
-| — | `docs/6_presentacion/historico/` | *(histórico)* Informe de avance, presentaciones y guía didáctica anteriores al modelo por plazo |
+| — | `docs/6_presentacion/historico/` | *(histórico)* Informe de avance, presentaciones, guía didáctica, guion de exposición (`speech/`) y propuestas corregidas por el profesor (`propuestas/`) |
+| — | [Historia del proyecto](docs/historia_del_proyecto.md) · [Guía de GitHub](docs/guia_github.md) | Cómo evolucionó la propuesta y cómo trabajar con el repositorio |
 
 Las salidas de las pruebas que respaldan cada cifra están en `docs/evidencia/` (JSON y CSV).
 
@@ -159,6 +162,9 @@ Pasos sueltos útiles:
 | `python src/vivienda_inei.py` | Viviendas del Censo 2025 por distrito: zona inundable, materiales y radar → `viviendas_censo.json` (necesita los archivos del INEI en `datos_inei/manzana/`; no se suben) |
 | `python src/validar_radar.py` | Compara el radar y la zona inundable con el mapa oficial de Copernicus 2017 |
 | `python src/modelo_afectados.py` | Modelo de viviendas afectadas con el SINPAD (INDECI) |
+| `python src/registro_prospectivo.py` | Registra las predicciones de la semana en `data/prospectivo/predicciones.csv` con la huella SHA-256 del modelo (`--evaluar` las compara con el SINPAD cuando se publique 2027) |
+| `python herramientas/pruebas/evaluacion_realista.py` | Test de realidad del modelo de alerta (doc 3.6; `--rapido` para una versión corta) |
+| `python herramientas/documentos/md_a_docx.py entrada.md salida.docx` | Convierte un informe en Markdown a Word con formato académico |
 | `python herramientas/figuras/figuras_avance.py` | Regenera las figuras del informe LaTeX |
 | `python herramientas/pruebas/prueba_noticias_verificadas.py` | Prueba del radar con cada evento de `data/eventos/catalogo_verificado.csv` |
 | `python herramientas/pruebas/prueba_aviso_pasado.py` | Aviso de lluvia y caudal frente a eventos con noticias y emergencias de SINPAD 2003-2026 |
@@ -198,7 +204,7 @@ Son 87 pruebas: unitarias (anillos, Otsu, referencia del radar, reintentos, esta
 |---|---|---|
 | `actualizar.yml` | Diario 13:20 UTC (8:20 Lima) | `etl.py diario` → pruebas → commit |
 | `inundaciones.yml` | Lunes y jueves | `etl.py inundacion` → pruebas → commit |
-| `base_modelo.yml` | Lunes | Base distrito-semana y modelo |
+| `base_modelo.yml` | Lunes | Base distrito-semana, modelo y registro prospectivo |
 | `satelite.yml` | Miércoles | Fotos satelitales del tablero |
 | `pruebas.yml` | Push, PR y tras las actualizaciones | Estado de las capas (`::warning::` si hay datos rezagados) + pytest + smoke test del sitio publicado |
 | `pages.yml` | Push a `dashboard/` o tras cualquiera de las actualizaciones | Publica `dashboard/` en GitHub Pages |

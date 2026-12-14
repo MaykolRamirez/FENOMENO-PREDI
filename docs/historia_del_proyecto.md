@@ -3,6 +3,10 @@
 Registro de cómo evolucionó la propuesta, qué se pidió en cada revisión y qué decidimos.
 Sirve para que el asesor entienda el proyecto desde cero.
 
+> Las propuestas citadas están en `docs/6_presentacion/historico/propuestas/`. El código de la etapa IAPN
+> (`predictoras.py`, `coes.py`, `parte1.py`, `modelos.py`, `resultados/`…) se retiró al sincronizar con
+> iapn-inei el 14/12/2026; sigue en el historial de git (commit `8fd1079` y anteriores).
+
 ## Versión 1 · «Radar Macroeconómico Perú» (setiembre de 2026)
 
 - **Equipo:** cinco integrantes.
@@ -46,7 +50,7 @@ Sirve para que el asesor entienda el proyecto desde cero.
 | No quedaba claro cómo opera el sistema en el tiempo | Tabla de operación: diaria, días 12, 15 y 30, y trimestral |
 | Integrantes sin tareas en algunas semanas | Cronograma con tareas para todos cada semana |
 
-- **Archivo de la versión final:** `propuesta_final.pdf` y `presentacion.pptx`.
+- **Archivo de la versión final:** `propuesta_final.pdf` (la presentación de esa etapa quedó en el historial de git).
 
 ## Revisión en clase (noviembre de 2026)
 

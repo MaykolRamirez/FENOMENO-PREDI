@@ -3,7 +3,7 @@
 Pregunta: si el modelo hubiera funcionado de verdad cada lunes desde 2008, con solo lo que se sabía ese día,
 ¿habría avisado mejor que la climatología ("esta época del año este distrito suele tener emergencias")?
 
-Pasos (docs/3_validacion/23_TEST_DE_REALIDAD.md):
+Pasos (docs/3_validacion/3.6_TEST_DE_REALIDAD.md):
   1. Fuga de información. Dos escenarios con el mismo código y la misma validación:
        actual    las variables tal como están en la base (lluvia y caudal de la misma semana t; lluvia y caudal
                  "normales" calculados con 2001-2020, es decir, con años futuros para predecir 2008-2019)

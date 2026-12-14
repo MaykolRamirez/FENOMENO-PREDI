@@ -1,6 +1,6 @@
 """Prueba prospectiva: guarda cada semana las predicciones ANTES de que ocurra lo que predicen.
 
-Es la única prueba sin ninguna fuga de información posible (docs/3_validacion/24_MEJORAS_TRAS_EL_TEST.md): las
+Es la única prueba sin ninguna fuga de información posible (docs/3_validacion/3.7_MEJORAS_TRAS_EL_TEST.md): las
 predicciones quedan en git con su fecha y la huella (SHA-256) del código del modelo, así que nadie puede cambiarlas
 después. Cuando el SINPAD publique las emergencias de la temporada (enero-abril 2027), se comparan con lo que pasó.
 

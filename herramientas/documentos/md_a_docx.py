@@ -1,4 +1,6 @@
-"""Convierte INFORME_FINAL_PROYECTO_INTEGRADOR.md (subconjunto de Markdown) a Word (.docx) con formato académico.
+"""Convierte un informe en Markdown (subconjunto) a Word (.docx) con formato académico.
+
+El informe final vigente se publica solo en Word y PDF; para usar este script indique el .md de entrada.
 
 Soporta: títulos #..####, párrafos, **negrita**, *cursiva*, `código`, [enlaces](url), listas con - y 1.,
 tablas con |, bloques ``` y citas >. Agrega portada, índice (campo TOC: Word lo actualiza al abrir) y numeración

@@ -1,23 +1,23 @@
 {
  "perfil": "diario",
  "inicio": "2026-12-13T23:28-05:00",
- "fin": "2026-12-13T23:54-05:00",
+ "fin": "2026-12-13T23:56-05:00",
  "pasos": [
   {
    "paso": "descargar_mar.py",
    "codigo": 0,
    "ok": true,
    "parcial": false,
-   "segundos": 1553.3,
+   "segundos": 1546.5,
    "salida_final": [
-    "  upwell.pfeg. ncdcOisst21NrtAgg_LonPM180 -> HTTP 404: 'Error {\\n    code=404;\\n    message=\"Not Found: Currently unknown datasetID=ncdcOisst21NrtAgg_LonPM180\";\\n}\\n'",
-    "  ncdcOisst21Agg_LonPM180 -> HTTPSConnectionPool(host='coastwatch.pfeg.noaa.gov', port=443): Read timed out. (read timeout=120), reintento 1",
-    "  ncdcOisst21Agg_LonPM180 -> HTTPSConnectionPool(host='coastwatch.pfeg.noaa.gov', port=443): Max retries exceeded with url: /erddap/griddap/ncdcOisst21Agg_LonPM180.csv?anom%5B(2026-12-12):1:(2026-12-12)%5D%5B(0.0)%5D%5B(-19.0):2:(1.0)%5D%5B(-86.0):2:(-70.0)%5D (Caused by NewConnectionError(\"HTTPSConnection(host='coastwatch.pfeg.noaa.gov', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")), reintento 2",
+    "  ncdcOisst21NrtAgg_LonPM180 -> HTTPSConnectionPool(host='coastwatch.pfeg.noaa.gov', port=443): Max retries exceeded with url: /erddap/griddap/ncdcOisst21NrtAgg_LonPM180.csv?anom%5B(2026-12-11):1:(2026-12-12)%5D%5B(0.0)%5D%5B(-19.0):2:(1.0)%5D%5B(-86.0):2:(-70.0)%5D (Caused by NewConnectionError(\"HTTPSConnection(host='coastwatch.pfeg.noaa.gov', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")), reintento 1",
+    "  ncdcOisst21NrtAgg_LonPM180 -> HTTPSConnectionPool(host='coastwatch.pfeg.noaa.gov', port=443): Read timed out. (read timeout=120), reintento 2",
+    "  ncdcOisst21NrtAgg_LonPM180 -> HTTPSConnectionPool(host='coastwatch.pfeg.noaa.gov', port=443): Max retries exceeded with url: /erddap/griddap/ncdcOisst21NrtAgg_LonPM180.csv?anom%5B(2026-12-11):1:(2026-12-12)%5D%5B(0.0)%5D%5B(-19.0):2:(1.0)%5D%5B(-86.0):2:(-70.0)%5D (Caused by NewConnectionError(\"HTTPSConnection(host='coastwatch.pfeg.noaa.gov', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")), reintento 3",
     "  coastwatch.p ncdcOisst21Agg_LonPM180 -> HTTP 404: 'Error {\\n    code=404;\\n    message=\"Not Found: Currently unknown datasetID=ncdcOisst21Agg_LonPM180\";\\n}\\n'",
-    "  ncdcOisst21Agg_LonPM180 -> HTTPSConnectionPool(host='coastwatch.pfeg.noaa.gov', port=443): Read timed out. (read timeout=120), reintento 1",
+    "  ncdcOisst21Agg_LonPM180 -> HTTPSConnectionPool(host='coastwatch.pfeg.noaa.gov', port=443): Max retries exceeded with url: /erddap/griddap/ncdcOisst21Agg_LonPM180.csv?anom%5B(2026-12-11):1:(2026-12-12)%5D%5B(0.0)%5D%5B(-19.0):2:(1.0)%5D%5B(-86.0):2:(-70.0)%5D (Caused by NewConnectionError(\"HTTPSConnection(host='coastwatch.pfeg.noaa.gov', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\")), reintento 1",
     "  ncdcOisst21Agg_LonPM180 -> HTTPSConnectionPool(host='coastwatch.pfeg.noaa.gov', port=443): Read timed out. (read timeout=120), reintento 2",
     "  upwell.pfeg. ncdcOisst21Agg_LonPM180 -> HTTP 404: 'Error {\\n    code=404;\\n    message=\"Not Found: Currently unknown datasetID=ncdcOisst21Agg_LonPM180\";\\n}\\n'",
-    "Histórico: 59 días guardados."
+    "Histórico: 58 días guardados."
    ],
    "error_final": []
   },
@@ -26,7 +26,7 @@
    "codigo": 0,
    "ok": true,
    "parcial": false,
-   "segundos": 2.7,
+   "segundos": 2.1,
    "salida_final": [
     "noaa_semanal: 2362 filas",
     "  icen: 921 filas"
@@ -38,7 +38,7 @@
    "codigo": 0,
    "ok": true,
    "parcial": false,
-   "segundos": 3.0,
+   "segundos": 4.4,
    "salida_final": [
     "Lluvia: 1036 filas",
     "Caudal: 756 filas",
@@ -52,9 +52,9 @@
    "codigo": 0,
    "ok": true,
    "parcial": false,
-   "segundos": 0.8,
+   "segundos": 1.2,
    "salida_final": [
-    "Histórico del mar: 59 días",
+    "Histórico del mar: 58 días",
     "  indices.json: 28 KB",
     "  regiones.json: 20 KB",
     "  mar.json: 134 KB",
@@ -68,8 +68,9 @@
    "codigo": 0,
    "ok": true,
    "parcial": false,
-   "segundos": 1.4,
+   "segundos": 141.4,
    "salida_final": [
+    "api.open-meteo.com: HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read timeout=120)",
     "aviso: {'extremo': 21, 'fuerte': 3, 'normal': 54} · solo lluvia: {'extremo': 2, 'fuerte': 5, 'normal': 71} · motivo: {'lluvia': 5, 'caudal': 17, 'lluvia y caudal': 2} · caudal: ok {'Chira': ('normal', 1141.9, 1387.7), 'Piura': ('extremo', 1110.7, 305.9), 'Tumbes': ('normal', 575.8, 764.2)}"
    ],
    "error_final": []
@@ -79,10 +80,10 @@
    "codigo": 0,
    "ok": true,
    "parcial": false,
-   "segundos": 1.9,
+   "segundos": 2.4,
    "salida_final": [
-    "RSS: 168 titulares",
-    "48 eventos (13 verificados); radar: {'detectado': 8, 'no detectado': 8, 'fuera de alcance': 17, 'sin pasada': 0, 'sin radar': 15}"
+    "RSS: 167 titulares",
+    "49 eventos (13 verificados); radar: {'detectado': 8, 'no detectado': 8, 'fuera de alcance': 18, 'sin pasada': 0, 'sin radar': 15}"
    ],
    "error_final": []
   },
@@ -91,9 +92,9 @@
    "codigo": 0,
    "ok": true,
    "parcial": false,
-   "segundos": 0.2,
+   "segundos": 0.4,
    "salida_final": [
-    "  vigente        mar                último dato 2026-12-11",
+    "  vigente        mar                último dato 2026-12-10",
     "  rezagado       nino12             último dato 2026-12-02",
     "  rezagado       icen               último dato 2026-09",
     "  estimado       lluvia             último dato 2026-12-12",

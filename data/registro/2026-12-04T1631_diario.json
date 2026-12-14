@@ -21,7 +21,7 @@
    "codigo": 0,
    "ok": true,
    "parcial": false,
-   "segundos": 1.6,
+   "segundos": 1.3,
    "salida_final": [
     "noaa_semanal: 2361 filas",
     "  icen: 921 filas"
@@ -33,7 +33,7 @@
    "codigo": 0,
    "ok": true,
    "parcial": false,
-   "segundos": 3.0,
+   "segundos": 2.9,
    "salida_final": [
     "Lluvia: 1036 filas",
     "Caudal: 756 filas",
@@ -63,7 +63,7 @@
    "codigo": 0,
    "ok": true,
    "parcial": false,
-   "segundos": 1.3,
+   "segundos": 1.7,
    "salida_final": [
     "aviso: {'extremo': 63, 'fuerte': 13, 'normal': 2} · solo lluvia: {'extremo': 57, 'fuerte': 19, 'normal': 2} · motivo: {'lluvia': 37, 'caudal': 0, 'lluvia y caudal': 39} · caudal: ok {'Chira': ('extremo', 2909.7, 1387.7), 'Piura': ('extremo', 1540.7, 305.9), 'Tumbes': ('extremo', 1335.6, 764.2)}"
    ],
@@ -74,7 +74,7 @@
    "codigo": 0,
    "ok": true,
    "parcial": false,
-   "segundos": 7.6,
+   "segundos": 17.5,
    "salida_final": [
     "RSS: 200 titulares",
     "43 eventos (13 verificados); radar: {'detectado': 8, 'no detectado': 8, 'fuera de alcance': 14, 'sin pasada': 2, 'sin radar': 11}"

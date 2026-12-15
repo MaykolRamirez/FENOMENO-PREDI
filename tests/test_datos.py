@@ -23,6 +23,26 @@ def test_escenarios_presentes(inund):
     assert {"rp10", "rp100"} <= set(inund["eventos"])
 
 
+def test_puntos_edificaciones_aparte(inund):
+    """Los puntos van en edificaciones_<clave>.json (el tablero los carga solo al mostrarlos), no en inundacion.json."""
+    for k, e in inund["eventos"].items():
+        assert "edificaciones_puntos" not in e, k
+        if e.get("edificaciones_puntos_n"):
+            pts = json.load(open(DD / e["edificaciones_puntos_archivo"], encoding="utf-8"))
+            assert len(pts) == e["edificaciones_puntos_n"] and all(-82 < x < -78 and -7 < y < -3 for x, y in pts), k
+
+
+def test_area_estudio_cubre_los_distritos():
+    """El contorno que encierra los mapas tiene la misma área que la suma de los 78 distritos."""
+    import sys
+    sys.path.insert(0, str(RAIZ / "src"))
+    from area_estudio import area, poligonos
+    c = json.load(open(DD / "area_estudio.geojson", encoding="utf-8"))["features"][0]["geometry"]["coordinates"][0]
+    g = json.load(open(DD / "distritos_tumbes_piura.geojson", encoding="utf-8"))
+    total = sum(area(p[0]) - sum(area(h) for h in p[1:]) for f in g["features"] for p in poligonos(f["geometry"]))
+    assert abs(area(c) - total) / total < 0.001
+
+
 @pytest.mark.parametrize("n", ["colegios", "salud"])
 def test_acumulados_monotonos(inund, n):
     for k, e in inund["eventos"].items():

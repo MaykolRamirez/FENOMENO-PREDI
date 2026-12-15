@@ -172,8 +172,8 @@ function prioridad(P,CEN){
 function hayWebGL(){try{const c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"))}catch(e){return false}}
 
 async function inicio(){
-  const [IN,DIST,PANEL,META,EST,EVR,CEN,PRED]=await Promise.all([jget("inundacion.json"),jget("distritos_tumbes_piura.geojson"),jget("panel_distritos.json"),jget("metadatos.json"),jget("estado_actualizacion.json"),jget("eventos_reportados.json"),jget("viviendas_censo.json"),jget("prediccion_semanal.json")]);
-  D={IN,DIST,PANEL,META,EST,EVR,CEN,PRED,PRI:prioridad(PRED,CEN)};
+  const [IN,DIST,PANEL,META,EST,EVR,CEN,PRED,AREA]=await Promise.all([jget("inundacion.json"),jget("distritos_tumbes_piura.geojson"),jget("panel_distritos.json"),jget("metadatos.json"),jget("estado_actualizacion.json"),jget("eventos_reportados.json"),jget("viviendas_censo.json"),jget("prediccion_semanal.json"),jget("area_estudio.geojson")]);
+  D={IN,DIST,PANEL,META,EST,EVR,CEN,PRED,AREA,PRI:prioridad(PRED,CEN)};
   if(!D.PRI)$("#k-pri").closest("label").hidden=true;
   if(!IN||!DIST){$("#estado-global").innerHTML="<span class='chip no-disponible'>Sin datos</span> No se pudieron cargar los archivos del mapa. Revise que <code>dashboard/data/</code> exista y sirva el sitio con un servidor HTTP.";return}
   // Misma fecha y mismo formato que el tablero principal: última actualización diaria, en hora de Lima
@@ -198,8 +198,18 @@ async function inicio(){
   $("#f-cuenca").innerHTML+=Object.keys(CUENCAS).map(c=>`<option>${esc(c)}</option>`).join("");
   llenarProv();
   // mapa
-  mapa=L.map("mapa",{preferCanvas:true,zoomSnap:.5}).setView([-4.9,-80.5],8);
+  // El mapa queda encerrado en Tumbes y Piura: no se puede alejar al mundo ni desplazarse lejos del área de estudio.
+  // Se deja un margen para ver la frontera con Ecuador (río Zarumilla, Aguas Verdes) y el mar.
+  const LIM=L.latLngBounds([-7.1,-82.3],[-2.6,-78.3]);
+  mapa=L.map("mapa",{preferCanvas:true,zoomSnap:.5,minZoom:7,maxBounds:LIM,maxBoundsViscosity:1}).setView([-4.9,-80.5],8);
   L.control.scale({imperial:false,position:"bottomleft"}).addTo(mapa);
+  if(AREA&&AREA.features.length){
+    // fuera de Tumbes y Piura, el mapa se oscurece; el contorno del área de estudio queda marcado
+    const hueco=AREA.features[0].geometry.coordinates[0].map(([x,y])=>[y,x]);
+    mapa.createPane("mascara"); mapa.getPane("mascara").style.zIndex=350; mapa.getPane("mascara").style.pointerEvents="none";
+    L.polygon([[[-12,-90],[-12,-70],[3,-70],[3,-90]],hueco],{pane:"mascara",interactive:false,stroke:false,fillColor:"#0e1a22",fillOpacity:.42}).addTo(mapa);
+    L.polyline(hueco,{pane:"mascara",interactive:false,color:"#0e1a22",weight:2.5,opacity:.85}).addTo(mapa);
+  }
   mapa.on("zoomend",()=>{if(D.IN&&S.esc)dibujarPuntos()});        // agrupar o separar los puntos según el zoom
   ponerBase("osm");
   grp.dist=L.geoJSON(DIST,{style:()=>({color:"#33424d",weight:1,fill:true,fillOpacity:0,opacity:.7}),
@@ -316,6 +326,9 @@ function dibujarPuntos(){
         forma==="sal"?"✚ "+corto(c.n):null)}))};
   if($("#k-col").checked)grp.col=locales(e.colegios_lista,"col").addTo(mapa);
   if($("#k-sal").checked)grp.sal=locales(e.salud_lista,"sal").addTo(mapa);
+  // los puntos de edificaciones están en un archivo aparte: se descargan solo al activar la capa, una vez
+  if($("#k-edif").checked&&!e.edificaciones_puntos&&e.edificaciones_puntos_archivo&&!e._cargando)
+    e._cargando=jget(e.edificaciones_puntos_archivo).then(p=>{e.edificaciones_puntos=p||[];if(D.IN.eventos[S.esc]===e)dibujarPuntos()});
   if($("#k-edif").checked&&e.edificaciones_puntos){
     const pts=e.edificaciones_puntos, r=L.canvas({padding:.3}), fac=(e.edificaciones||pts.length)/pts.length;
     if(mapa.getZoom()<ZOOM_EDIF){

@@ -132,3 +132,21 @@ def escribir_json(ruta: Path, obj, **kw) -> None:
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(obj, f, ensure_ascii=False, **({"indent": 1} | kw))
     os.replace(tmp, ruta)
+
+
+def separar_puntos_edificaciones(salida: dict, carpeta: Path) -> None:
+    """Saca los puntos de edificaciones de cada escenario de inundacion.json a edificaciones_<clave>.json.
+
+    Son ~1,9 MB que el tablero solo necesita al mostrar las columnas 3D o las edificaciones del mapa 2D; así no se
+    descargan con cada visita. En el escenario queda el nombre del archivo y cuántos puntos tiene."""
+    for clave, e in salida["eventos"].items():
+        pts = e.pop("edificaciones_puntos", None)
+        ruta = carpeta / f"edificaciones_{clave}.json"
+        if pts:
+            escribir_json(ruta, pts, indent=None, separators=(",", ":"))
+            e["edificaciones_puntos_archivo"] = ruta.name
+            e["edificaciones_puntos_n"] = len(pts)
+        else:
+            e.pop("edificaciones_puntos_archivo", None)
+            e["edificaciones_puntos_n"] = 0
+            ruta.unlink(missing_ok=True)

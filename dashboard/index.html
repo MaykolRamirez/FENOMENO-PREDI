@@ -299,7 +299,8 @@ body[data-vista=satelite] #selector,body[data-vista=mar] #selector,body[data-vis
     <span class="i-botones" id="s-vista" style="display:inline-flex"><button class="btn sec" data-t="rgb" aria-pressed="true">Color real</button><button class="btn sec" data-t="agua" aria-pressed="false">Agua</button></span>
   </div>
   <div class="s-comp" id="s-comp">
-    <img id="s-img-a" alt=""><div class="s-der" id="s-der"><img id="s-img-b" alt=""></div>
+    <!-- loading="lazy": las fotos (~0,6 MB cada una) se descargan solo al abrir esta pestaña -->
+    <img id="s-img-a" alt="" loading="lazy" decoding="async"><div class="s-der" id="s-der"><img id="s-img-b" alt="" loading="lazy" decoding="async"></div>
     <div class="s-linea" id="s-linea"><span>⟷</span></div>
     <div class="s-et s-et-a" id="s-et-a"></div><div class="s-et s-et-b" id="s-et-b"></div>
     <input type="range" id="s-rango" min="0" max="100" value="50" aria-label="Comparar antes y después">
@@ -619,6 +620,7 @@ Promise.all([get("resumen"),get("regiones"),get("mar"),get("indices"),geo("depar
   document.querySelector('[data-v="prioridad"]').addEventListener("click",()=>setTimeout(()=>{try{prioridadVista()}catch(e){}},30));
   window.addEventListener("resize",debounce(()=>{if(visible("v-prioridad"))try{prioridadVista()}catch(e){}},150));
   get("acertamos").then(A=>{D.A=A;AC.listo=false;seguro(acertamosVista,"acertamos")});
+  geo("area_estudio").then(A=>{D.AREA=A;if(I3.deck)seguro(capasInund,"máscara 3D")});
   document.querySelector('[data-v="acertamos"]').addEventListener("click",()=>setTimeout(()=>seguro(acertamosVista,"acertamos"),30));
   window.addEventListener("resize",debounce(()=>{if(visible("v-acertamos"))seguro(acertamosVista,"acertamos")},150));
 });
@@ -1270,6 +1272,11 @@ function panelReportes(){
   cont.querySelectorAll("div[data-r]").forEach(d=>d.onclick=()=>{const x=lista[+d.dataset.r];mostrarReporte(x);I3.volarA(x.lon,x.lat)});
   document.getElementById("i-reporte").hidden=true;
 }
+// Los mapas 3D quedan encerrados en Tumbes y Piura: ni alejarse al mundo ni desplazarse lejos del área de estudio.
+// Se deja margen para la frontera con Ecuador (río Zarumilla, Aguas Verdes) y el mar.
+const LIM3={lon:[-82.3,-78.3],lat:[-7.1,-2.6],zoom:[6.8,17]};
+const encerrar=({viewState:v})=>({...v,longitude:Math.min(LIM3.lon[1],Math.max(LIM3.lon[0],v.longitude)),
+  latitude:Math.min(LIM3.lat[1],Math.max(LIM3.lat[0],v.latitude)),zoom:Math.min(LIM3.zoom[1],Math.max(LIM3.zoom[0],v.zoom))});
 const VISTAS={piura:{longitude:-80.68,latitude:-5.30,zoom:10.4,pitch:58,bearing:25},sullana:{longitude:-80.70,latitude:-4.90,zoom:10.6,pitch:58,bearing:20},
   tumbes:{longitude:-80.45,latitude:-3.62,zoom:10.8,pitch:58,bearing:15},todo:{longitude:-80.40,latitude:-4.85,zoom:7.9,pitch:45,bearing:10}};
 const nf=v=>v==null?"—":Math.round(v).toLocaleString("es-PE").replace(/,/g," ");
@@ -1355,7 +1362,7 @@ function inundacionesVista(){
   document.querySelectorAll(".i-ir button").forEach(b=>b.onclick=()=>volar(b.dataset.ir));
   I3.volarA=(lon,lat)=>I3.deck.setProps({initialViewState:{longitude:lon,latitude:lat,zoom:14,pitch:60,bearing:20,transitionDuration:1500,transitionInterpolator:new deck.FlyToInterpolator()}});
   const tipEstilo={background:"#0c2230",color:"#eef3f5",fontSize:"12.5px",borderRadius:"8px",maxWidth:"260px"};
-  I3.deck=new deck.Deck({parent:el,width:"100%",height:"100%",controller:{dragRotate:true,touchRotate:true},initialViewState:VISTAS.piura,
+  I3.deck=new deck.Deck({parent:el,width:"100%",height:"100%",controller:{dragRotate:true,touchRotate:true},initialViewState:VISTAS.piura,onViewStateChange:encerrar,
     onClick:({object,layer})=>{if(object&&layer&&layer.id==="eve")mostrarReporte(object);
       if(object&&layer&&layer.id==="pri"&&object.properties.ubigeo)SEL.elegir(object.properties.ubigeo)},
     getTooltip:({object,layer})=>{if(!object||!layer)return null;
@@ -1371,14 +1378,28 @@ function inundacionesVista(){
   if(innerWidth<700)document.getElementById("i-capas").open=false;   // en el celular la leyenda no tapa el mapa
   if(selFeatures().length<D.DIST.features.length)setTimeout(()=>volarSel(false),50);
 }
+// Los puntos de edificaciones viven en archivos aparte (edificaciones_<escenario>.json, hasta ~1 MB cada uno):
+// se descargan solo cuando una capa los muestra, y una sola vez.
+function puntosEdif(e,listo){
+  if(e.edificaciones_puntos||!e.edificaciones_puntos_archivo)return true;
+  if(!e._cargando)e._cargando=fetch("data/"+e.edificaciones_puntos_archivo).then(r=>r.ok?r.json():[]).catch(()=>[])
+    .then(p=>{e.edificaciones_puntos=p;listo()});
+  return false;
+}
 function capasInund(){
   const IN=D.IN,e=IN.eventos[I3.ev],T=new deck._TerrainExtension();
+  if(I3.capas.col3d||I3.capas.viv)puntosEdif(e,()=>{if(IN.eventos[I3.ev]===e)capasInund()});
   const estadoDe=x=>{const c=(e[x._t+"_lista"]||[]).find(y=>y.nombre===x.nombre&&Math.abs(y.lat-x.lat)<1e-5);return c};
   const fac=(lista,t)=>(lista||[]).map(x=>{const c=estadoDe({...x,_t:t});return {...x,estado:c?c.estado:"Fuera",dist_m:c?c.dist_m:null}});
   const COLOR={"Dentro de la mancha":[255,59,48],"0–500 m del borde":[255,149,0],"500 m–1 km del borde":[255,214,10],"Fuera":[200,210,220]};
   const capas=[new deck.TerrainLayer({id:"terreno-"+I3.modo,minZoom:0,maxZoom:15,strategy:"no-overlap",operation:"terrain+draw",
       elevationDecoder:{rScaler:256*2.5,gScaler:2.5,bScaler:2.5/256,offset:-32768*2.5},
       elevationData:"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",texture:TEX[I3.modo],color:[255,255,255]})];
+  // fuera de Tumbes y Piura el mapa se oscurece; el contorno del área de estudio queda marcado
+  if(D.AREA&&D.AREA.features.length){const hueco=D.AREA.features[0].geometry.coordinates[0];
+    capas.push(new deck.SolidPolygonLayer({id:"mascara",data:[{p:[[[-90,-12],[-70,-12],[-70,3],[-90,3],[-90,-12]],hueco]}],getPolygon:d=>d.p,
+        getFillColor:[8,16,22,120],extensions:[T]}),
+      new deck.PathLayer({id:"contorno",data:[{p:hueco}],getPath:d=>d.p,getColor:[255,255,255,170],getWidth:2,widthUnits:"pixels",extensions:[T]}));}
   const AZUL={radar:{1:[0,200,255,215]},peligro:{1:[158,202,225,175],2:[66,146,198,205],3:[33,113,181,225],4:[8,48,107,240]}};
   // Prioridad de la semana: relleno suave y borde de color por distrito, debajo del agua para que esta se siga viendo
   const PD=I3.capas.pri&&prioridadDistritos();
@@ -1485,7 +1506,7 @@ function zonasVista(){
   const sl=document.getElementById("z-dia"); sl.max=Z.fechas.length-1; sl.value=kHoy; Z3.dia=kHoy;
   document.getElementById("z-leyenda").innerHTML=`<div><i style="background:#fff;height:3px"></i>Límite de la provincia</div><div><i style="background:#3d8bfd;border-radius:50%"></i>Río principal (tamaño = caudal)</div><div><i style="background:#7fd3ff"></i>Columna = lluvia del día</div><div><i style="background:linear-gradient(90deg,${["--n0","--w1","--w2","--w3","--w4","--w5","--w6"].map(css).join(",")})"></i>Mar: anomalía del día</div>`;
   const el=document.getElementById("z-mapa");
-  Z3.deck=new deck.Deck({parent:el,width:"100%",height:"100%",controller:{dragRotate:true,touchRotate:true},
+  Z3.deck=new deck.Deck({parent:el,width:"100%",height:"100%",controller:{dragRotate:true,touchRotate:true},onViewStateChange:encerrar,
     initialViewState:{longitude:-79,latitude:-8,zoom:8,pitch:55,bearing:70},
     getTooltip:({object,layer})=>object&&layer&&layer.id==="mar"?{html:`Mar: <b>${fmt(object.v,2)} °C</b>`,style:{background:"#0c2230",color:"#eef3f5",fontSize:"12px",borderRadius:"6px"}}:object&&layer&&layer.id==="rio"?{html:`Río ${object.n}<br><b>${fmtN(object.q,1)} m³/s</b>`,style:{background:"#0c2230",color:"#eef3f5",fontSize:"12px",borderRadius:"6px"}}:null});
   document.querySelectorAll("#z-modos button").forEach(b=>b.onclick=()=>{Z3.modo=b.dataset.m;document.querySelectorAll("#z-modos button").forEach(x=>x.setAttribute("aria-pressed",x===b));capas3D()});

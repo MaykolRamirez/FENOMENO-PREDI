@@ -27,6 +27,8 @@ jobs:
       - run: pip install -q -r requirements-dev.txt
       - name: ETL de inundaciones (exposición, Sentinel-1, impacto, panel, metadatos; registra fallos)
         run: python -u src/etl.py inundacion
+      - name: Contorno de Tumbes y Piura para encerrar los mapas
+        run: python -u src/area_estudio.py
       - name: Exposición adicional (edades, cultivos, vías) e impacto adicional
         run: python -u src/exposicion_extra.py && python -u src/impacto_extra.py
         continue-on-error: true

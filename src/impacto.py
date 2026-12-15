@@ -37,7 +37,7 @@ import shutil
 import numpy as np
 import pandas as pd
 
-from comun import ahora_lima, escribir_json, registrar_version
+from comun import ahora_lima, escribir_json, registrar_version, separar_puntos_edificaciones
 from config import DASH_DATA, DATA
 from exposicion import CAJA, CARPETA as EXPO
 from huellas import CARPETA as HUELLAS, eventos
@@ -300,6 +300,7 @@ def main() -> None:
         tabla[cols].to_json(DASH_DATA / f"{n}_tumbes_piura.json", orient="records", force_ascii=False)
     for viejo in list(DASH_DATA.glob("huella_*.png")) + list(DASH_DATA.glob("capa_*.png")) + list(DASH_DATA.glob("_test*.png")):
         viejo.unlink()
+    separar_puntos_edificaciones(salida, DASH_DATA)     # edificaciones_<clave>.json, se cargan solo si se muestran
     escribir_json(DASH_DATA / "inundacion.json", salida, indent=None, separators=(",", ":"))
     csv = DESCARGAS / "exposicion_distritos.csv"
     pd.DataFrame(filas_csv).to_csv(csv, index=False, encoding="utf-8-sig")

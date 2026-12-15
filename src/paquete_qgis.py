@@ -8,8 +8,9 @@
         LEEME.txt
 
 Los nombres de capas y campos son fijos: el proyecto .qgz los busca por nombre. Si se cambian aquí, hay que volver
-a correr qgis/crear_proyecto.py. Se regenera cada lunes con «Base para el modelo» (prioridad de la semana) y con cada
-actualización de inundaciones. Necesita geopandas (requirements-inundaciones.txt; también viene con QGIS).
+a correr qgis/crear_proyecto.py. Lo corre .github/workflows/paquete_qgis.yml después de «Base para el modelo» (lunes)
+y de cada actualización de inundaciones, y publica el .zip en el release «paquete-qgis» reemplazando el anterior;
+el .zip no se versiona (.gitignore). Necesita geopandas (requirements-inundaciones.txt; también viene con QGIS).
 
 Uso: python src/paquete_qgis.py
 """

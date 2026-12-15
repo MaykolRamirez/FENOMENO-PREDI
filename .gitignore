@@ -22,3 +22,5 @@ data/modelo/sinpad/crudo/
 # Copia de trabajo del paquete QGIS (va dentro de dashboard/data/descargas/paquete_qgis_tumbes_piura.zip)
 qgis/tumbes_piura.gpkg
 qgis/guia/_registro.txt
+# Paquete para QGIS: se publica como release «paquete-qgis» (paquete_qgis.yml), no en el historial
+dashboard/data/descargas/paquete_qgis_tumbes_piura.zip

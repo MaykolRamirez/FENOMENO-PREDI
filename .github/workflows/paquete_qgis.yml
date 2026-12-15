@@ -1,0 +1,41 @@
+# Paquete para QGIS: se arma después de cada actualización del modelo (lunes) o de inundaciones, y se publica como
+# release fijo «paquete-qgis», reemplazando el archivo anterior. El .zip NO se guarda en el repositorio (así el
+# historial no crece ~5 MB por semana). Enlace permanente:
+# https://github.com/MaykolRamirez/FENOMENO-PREDI/releases/download/paquete-qgis/paquete_qgis_tumbes_piura.zip
+name: Paquete para QGIS
+
+on:
+  workflow_run:
+    workflows: ["Base para el modelo", "Inundaciones Tumbes y Piura"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paquete-qgis
+  cancel-in-progress: true
+
+jobs:
+  paquete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main                    # lo último que guardaron los otros flujos
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: pip install -q geopandas pyogrio pandas shapely
+      - run: python -u src/paquete_qgis.py
+      - name: Publicar (reemplaza el archivo de la semana anterior)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view paquete-qgis >/dev/null 2>&1 || gh release create paquete-qgis \
+            --title "Paquete para QGIS (se renueva cada lunes)" --latest=false \
+            --notes "GeoPackage con todas las capas del tablero y la probabilidad de la semana, proyecto de QGIS con estilos y Atlas por distrito, y guía de primeros pasos. Se reemplaza en cada actualización: este enlace siempre entrega la versión más reciente."
+          gh release upload paquete-qgis dashboard/data/descargas/paquete_qgis_tumbes_piura.zip --clobber
+          echo "Publicado: $(date -u +%Y-%m-%dT%H:%MZ)"

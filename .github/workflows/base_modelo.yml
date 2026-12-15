@@ -32,15 +32,12 @@ jobs:
       - run: python -u src/registro_prospectivo.py
       # Pestaña «¿Acertamos?»: predicciones guardadas y validación 2008-2025 frente al SINPAD
       - run: python -u src/acertamos.py
-      # Paquete para QGIS con la probabilidad de la semana (no detiene la actualización si falla)
-      - name: Paquete para QGIS
-        run: pip install -q geopandas pyogrio && python -u src/paquete_qgis.py
-        continue-on-error: true
+      # El paquete para QGIS lo arma y publica paquete_qgis.yml cuando este flujo termina
       - name: Guardar
         run: |
           git config user.name "Actualización automática"
           git config user.email "actions@users.noreply.github.com"
-          git add data/modelo data/prospectivo dashboard/data/riesgo.json dashboard/data/prediccion_semanal.json dashboard/data/prioridades.json dashboard/data/acertamos.json dashboard/data/descargas/paquete_qgis_tumbes_piura.zip
+          git add data/modelo data/prospectivo dashboard/data/riesgo.json dashboard/data/prediccion_semanal.json dashboard/data/prioridades.json dashboard/data/acertamos.json
           git diff --cached --quiet && echo "Sin cambios" && exit 0
           git commit -m "Base distrito-semana $(date -u +%Y-%m-%d)"
           git pull --rebase --autostash origin main

@@ -29,6 +29,9 @@ jobs:
         run: python -u src/etl.py inundacion
       - name: Contorno de Tumbes y Piura para encerrar los mapas
         run: python -u src/area_estudio.py
+      - name: Paquete para QGIS (capas nuevas de inundación)
+        run: python -u src/paquete_qgis.py
+        continue-on-error: true
       - name: Edificaciones en 3D (solo si faltan; con --forzar a mano si cambia la zona inundable)
         run: python -u src/bloques_3d.py
         continue-on-error: true

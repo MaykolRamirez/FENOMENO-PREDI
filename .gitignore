@@ -18,3 +18,7 @@ data/cache/
 
 # Crudos del SINPAD (~29 MB): se bajan con python src/etiqueta_sinpad.py --descargar; su SHA-256 queda en procedencia.json
 data/modelo/sinpad/crudo/
+
+# Copia de trabajo del paquete QGIS (va dentro de dashboard/data/descargas/paquete_qgis_tumbes_piura.zip)
+qgis/tumbes_piura.gpkg
+qgis/guia/_registro.txt

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Primeros pasos en QGIS con el paquete de Tumbes y Piura</title>
+<!-- Fuente de qgis/guia_primeros_pasos_qgis.pdf. Para regenerar el PDF:
+     msedge --headless --no-pdf-header-footer --print-to-pdf=qgis\guia_primeros_pasos_qgis.pdf qgis\guia\guia_primeros_pasos_qgis.html
+     Las capturas salen de qgis/capturas_guia.py (QGIS 4.4 en español). -->
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  body { font: 10.5pt/1.5 "Segoe UI", Arial, sans-serif; color: #1b2a33; }
+  h1 { font-size: 20pt; margin: 0 0 4px; color: #0c2230; }
+  .sub { color: #4b5a64; margin: 0 0 14px; }
+  h2 { font-size: 13.5pt; color: #0d5c73; border-bottom: 2px solid #d7e3e8; padding-bottom: 3px; margin: 20px 0 8px; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12px 0 4px; break-after: avoid; }
+  p, li { margin: 4px 0; }
+  ol, ul { padding-left: 20px; }
+  img { max-width: 100%; max-height: 105mm; width: auto; border: 1px solid #c9d3d8; border-radius: 4px; display: block; margin: 6px auto; }
+  figure { margin: 8px 0 12px; break-inside: avoid; }
+  figcaption { font-size: 9pt; color: #4b5a64; text-align: center; }
+  .caja { background: #eef5f7; border-left: 4px solid #0d5c73; padding: 7px 10px; margin: 8px 0; break-inside: avoid; }
+  .aviso { background: #fff6e0; border-left: 4px solid #e0a100; padding: 7px 10px; margin: 8px 0; break-inside: avoid; }
+  kbd { font: 9pt Consolas, monospace; background: #eef1f3; border: 1px solid #c9d3d8; border-radius: 3px; padding: 0 4px; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 6px 0; break-inside: auto; }
+  th, td { border: 1px solid #d0d9dd; padding: 3px 6px; text-align: left; vertical-align: top; }
+  th { background: #e6eef1; }
+  tr { break-inside: avoid; }
+  code { font: 9.5pt Consolas, monospace; background: #f1f4f6; padding: 0 3px; border-radius: 3px; }
+  .salto { break-before: page; }
+  .pie { font-size: 8.5pt; color: #6b7a83; margin-top: 18px; }
+</style>
+</head>
+<body>
+
+<h1>Primeros pasos en QGIS</h1>
+<p class="sub">Con el paquete de inundaciones de Tumbes y Piura · Proyecto «Del censo a la alerta» · para quien nunca usó QGIS</p>
+
+<div class="caja"><b>Qué vas a lograr:</b> abrir el mapa ya armado, moverte por él, consultar los datos de cualquier distrito, ordenar
+los 78 distritos en una tabla, medir distancias y sacar un mapa en PDF por distrito con el Atlas. Calcula una o dos horas
+de práctica.</div>
+
+<h2>1. Antes de empezar</h2>
+<ol>
+  <li><b>Instala QGIS</b> desde <code>qgis.org</code>, versión <b>LTR</b> (la estable). Si en tu oficina ya está instalado, úsalo.</li>
+  <li><b>Descarga el paquete</b> desde el tablero (sección de descargas) o desde GitHub:
+      <code>dashboard/data/descargas/paquete_qgis_tumbes_piura.zip</code>.</li>
+  <li><b>Descomprímelo completo</b> (clic derecho → «Extraer todo»). No abras los archivos desde dentro del .zip.
+      Quedará una carpeta <code>tumbes_piura</code> con cuatro archivos.</li>
+  <li><b>Haz doble clic en <code>tumbes_piura.qgz</code>.</b> Se abre QGIS con el mapa ya armado.</li>
+</ol>
+<table>
+  <tr><th>Archivo</th><th>Qué es</th></tr>
+  <tr><td><code>tumbes_piura.qgz</code></td><td>El <b>proyecto</b>: cómo se ve el mapa (colores, orden, etiquetas, diseño de impresión). Es lo que abres.</td></tr>
+  <tr><td><code>tumbes_piura.gpkg</code></td><td>El <b>GeoPackage</b>: los datos. Un solo archivo con todas las capas, como un «Excel de mapas».</td></tr>
+  <tr><td><code>LEEME.txt</code></td><td>Fecha de los datos, lista de capas y fuentes.</td></tr>
+  <tr><td>esta guía</td><td>Para tener al lado mientras practicas.</td></tr>
+</table>
+<div class="aviso"><b>Importante:</b> el <code>.qgz</code> y el <code>.gpkg</code> deben estar siempre <b>juntos en la misma carpeta</b>.
+Si mueves uno solo, las capas aparecen con un signo de advertencia y sin datos.</div>
+
+<h2>2. La pantalla de QGIS</h2>
+<figure><img src="01_proyecto_abierto.jpg" alt="QGIS con el proyecto abierto">
+<figcaption>El proyecto recién abierto: a la izquierda el panel «Capas»; al centro el mapa; abajo la escala y el sistema de coordenadas.</figcaption></figure>
+<ul>
+  <li><b>Panel «Capas»</b> (abajo a la izquierda): la lista de todo lo que se dibuja. <b>Es lo más importante.</b></li>
+  <li><b>Panel «Navegador»</b> (arriba a la izquierda): sirve para buscar archivos en tu PC. Por ahora no lo necesitas.</li>
+  <li><b>El mapa</b> (centro). El fondo de calles es de OpenStreetMap y <b>necesita internet</b>; sin conexión se ve gris, pero todo lo demás funciona.</li>
+  <li><b>Barra inferior:</b> la escala (por ejemplo 1:1 597 018) y el sistema de coordenadas <b>EPSG:32717</b> (UTM 17 Sur), que permite medir en metros.</li>
+  <li>Si aparece una franja amarilla arriba del mapa (como «DB Manager…»), es un aviso de QGIS: ciérrala con la ✕, no afecta al proyecto.</li>
+</ul>
+
+<h2>3. Moverse por el mapa</h2>
+<ul>
+  <li><b>Acercar y alejar:</b> la rueda del mouse.</li>
+  <li><b>Desplazarse:</b> mantén apretada la rueda y arrastra, o usa la herramienta de la <b>mano</b> en la barra superior.</li>
+  <li><b>Acercar a una zona:</b> la <b>lupa con «+»</b> y dibuja un rectángulo sobre el mapa.</li>
+  <li><b>Volver a ver todo:</b> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd>.</li>
+  <li><b>Ir a una capa:</b> clic derecho sobre la capa → «Zoom a la capa».</li>
+</ul>
+<figure><img src="02_acercar_piura.jpg" alt="Mapa acercado en Piura y Castilla">
+<figcaption>Acercando a Piura y Castilla: aparecen los nombres de distritos y la zona inundable por profundidad (azul más oscuro = más profundo).</figcaption></figure>
+
+<h2>4. Prender, apagar y ordenar capas</h2>
+<ul>
+  <li>La <b>casilla</b> al lado de cada capa la prende o apaga. Las capas en gris y cursiva están apagadas.</li>
+  <li>Las capas están en <b>grupos</b>: Referencia, Locales y noticias, Zona inundable, Agua vista por radar y Esta semana.
+      La flecha ▸ abre o cierra cada grupo.</li>
+  <li><b>La capa de arriba tapa a la de abajo.</b> Arrastra una capa para cambiar su orden. Por eso el agua está sobre los distritos:
+      así se sigue viendo.</li>
+  <li>Prueba a prender <b>Colegios</b> y <b>Establecimientos de salud</b>: rojo = dentro de la zona inundable, naranja = a menos de 500 m,
+      amarillo = entre 500 m y 1 km, gris = más lejos.</li>
+</ul>
+
+<h2>5. Ver los datos de un distrito</h2>
+<ol>
+  <li>En el panel «Capas», haz clic sobre <b>«Probabilidad de emergencia esta semana»</b> para que quede seleccionada.</li>
+  <li>Activa la herramienta <b>Identificar</b>: el ícono de la <b>«i»</b> con un cursor, o <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>.</li>
+  <li>Haz clic sobre un distrito. A la derecha aparece la lista de sus datos.</li>
+</ol>
+<figure><img src="04_datos_de_un_distrito.png" alt="Datos del distrito de Castilla" style="max-width:62%">
+<figcaption>Los datos de Castilla: probabilidad de esta semana, nivel, puesto en la prioridad, viviendas y personas censadas en la zona inundable…</figcaption></figure>
+
+<h3>Qué significa cada dato de los distritos</h3>
+<table>
+  <tr><th>Campo</th><th>Significado</th></tr>
+  <tr><td><code>prob_semana</code>, <code>prob_pct</code></td><td>Probabilidad de que se reporte una emergencia por lluvias en el distrito esta semana (0 a 1 y en %), según el modelo del proyecto.</td></tr>
+  <tr><td><code>nivel</code>, <code>nivel_orden</code></td><td>El nivel de esa probabilidad (1 = el más alto). Esta temporada son <b>tercios</b>: «Más alta», «Media», «Más baja», porque el mar está más caliente que en cualquier año con que se entrenó el modelo. Vale el orden entre distritos, no el número exacto. El campo <code>como_leer_nivel</code> lo explica.</td></tr>
+  <tr><td><code>puesto_prioridad</code></td><td>Puesto en la «Prioridad de la semana» del tablero: probabilidad × personas que viven en la zona inundable. Vacío si no tiene viviendas en esa zona.</td></tr>
+  <tr><td><code>viviendas_censo_100</code>, <code>personas_censo_100</code></td><td>Viviendas y personas de los <b>Censos 2025</b> dentro de la zona que se inunda en una crecida de 1 en 100 años.</td></tr>
+  <tr><td><code>edificaciones_100</code></td><td>Edificaciones vistas por satélite (Google Open Buildings) en esa zona. Incluye cualquier construcción, no solo viviendas.</td></tr>
+  <tr><td><code>colegios_dentro_100</code>, <code>salud_dentro_100</code></td><td>Colegios y establecimientos de salud dentro de la zona (y <code>_500m_</code>: a menos de 500 m).</td></tr>
+  <tr><td><code>km2_inundable_100</code></td><td>Superficie del distrito dentro de esa zona, en km².</td></tr>
+  <tr><td>terminados en <code>_10</code></td><td>Lo mismo para una crecida de 1 en 10 años (más frecuente y más pequeña).</td></tr>
+  <tr><td><code>viv_precarias_100</code>, <code>pct_ninos_mayores_100</code>, <code>pobreza_pct</code></td><td>Viviendas de material precario, % de niños menores de 5 y adultos de 65 o más, y pobreza del distrito.</td></tr>
+</table>
+
+<h2>6. La tabla de atributos: los 78 distritos como en Excel</h2>
+<ol>
+  <li>Clic derecho sobre la capa de distritos → <b>«Abrir tabla de atributos»</b> (o <kbd>F6</kbd>).</li>
+  <li><b>Ordenar:</b> clic en el título de una columna. Por ejemplo, <code>personas_censo_100</code> dos veces: de mayor a menor.</li>
+  <li><b>Ubicar en el mapa:</b> clic en el número de la fila (a la izquierda) para seleccionarla, y luego el botón de la lupa
+      «Acercar el mapa a las filas seleccionadas». El distrito se pinta de amarillo.</li>
+  <li><b>Filtrar:</b> abajo a la izquierda, «Mostrar todos los objetos espaciales» → «Filtro avanzado (expresión)». Ejemplo:
+      <code>"departamento" = 'Tumbes'</code>.</li>
+</ol>
+<figure><img src="03_tabla_de_atributos.png" alt="Tabla de atributos de los distritos" style="max-width:85%">
+<figcaption>La tabla de atributos: una fila por distrito y una columna por dato. Se desplaza hacia la derecha para ver el resto.</figcaption></figure>
+<div class="caja"><b>Mostrar solo algunos distritos en el mapa:</b> clic derecho en la capa → «Filtrar…» y escribe una condición, por ejemplo
+<code>"nivel_orden" = 1</code> (solo el nivel más alto). Para quitar el filtro, borra la condición.</div>
+
+<h2>7. Medir distancias y áreas</h2>
+<ul>
+  <li>La herramienta <b>Medir</b> (la regla en la barra superior, o <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>):
+      clic en el punto de inicio, clic en cada punto intermedio y <b>clic derecho</b> para terminar.</li>
+  <li>Junto a la regla hay una flecha para elegir «Medir área».</li>
+  <li>Ejercicio: mide cuánto hay de un establecimiento de salud al borde del agua más cercano.</li>
+</ul>
+
+<h2>8. Cambiar colores</h2>
+<ul>
+  <li>Doble clic sobre una capa → <b>«Simbología»</b>. Ahí eliges el color, el grosor del borde o la transparencia.</li>
+  <li>Prueba con «Colegios»: cambia el tamaño del punto y presiona «Aplicar» para ver el efecto sin cerrar la ventana.</li>
+  <li>Si te equivocas: cierra el proyecto <b>sin guardar</b> y vuelve a abrirlo, o descomprime de nuevo el .zip.</li>
+</ul>
+
+<h2>9. Un mapa en PDF por distrito: el Atlas</h2>
+<p>El proyecto trae un <b>diseño de impresión</b> listo: una hoja A4 horizontal con título, mapa, leyenda, escala, norte, cifras del distrito
+y fuentes. Con el <b>Atlas</b>, QGIS repite esa hoja para cada uno de los 78 distritos.</p>
+<ol>
+  <li>Menú <b>Proyecto → Diseños → «Atlas por distrito (A4 horizontal)»</b>. Se abre el diseñador.</li>
+  <li>En la barra de arriba, el botón <b>«Vista previa del atlas»</b> (un globo con una hoja) muestra un distrito; con las <b>flechas</b>
+      o la lista desplegable pasas al siguiente.</li>
+  <li><b>Un solo distrito en PDF:</b> elige el distrito en la lista y usa «Diseño → Exportar como PDF…».</li>
+  <li><b>Los 78 de una vez:</b> menú <b>Atlas → «Exportar atlas como PDF…»</b>. Puedes pedir un PDF con todas las páginas o un archivo por distrito.</li>
+</ol>
+<figure><img src="05_disenador_atlas.jpg" alt="Diseñador de impresión con el Atlas en Castilla">
+<figcaption>El diseñador de impresión con la página de Castilla. El borde amarillo marca el distrito de cada página.</figcaption></figure>
+<div class="caja"><b>Para cambiar un texto</b> (por ejemplo, agregar el nombre de tu oficina): en el panel «Elementos» de la derecha, clic en el texto y luego
+«Propiedades del elemento». Lo que va entre <code>[% … %]</code> se rellena solo con los datos de cada distrito: no lo borres.</div>
+
+<h2>10. Cuidados al publicar un mapa</h2>
+<ul>
+  <li><b>Cita las fuentes en cada mapa.</b> El diseño de impresión ya trae el recuadro. Las licencias de JRC, Google Open Buildings, Copernicus y
+      OpenStreetMap lo exigen; la de OpenStreetMap pide el texto «© colaboradores de OpenStreetMap».</li>
+  <li><b>«Expuesto» no es «afectado».</b> La zona inundable es un escenario (una crecida de 1 en 100 años), no un pronóstico de lo que va a pasar.</li>
+  <li><b>La zona inundable no considera las defensas ribereñas.</b> Algunas zonas marcadas pueden estar protegidas hoy.</li>
+  <li><b>La probabilidad de esta temporada vale para ordenar</b> (tercios), no como porcentaje exacto.</li>
+  <li><b>Los datos cambian cada lunes.</b> Descarga el paquete de nuevo para tener la semana actual y anota la fecha en el mapa.</li>
+</ul>
+
+<h2>11. Ejercicios para practicar</h2>
+<ol>
+  <li>Con la tabla de atributos, encuentra los 5 distritos con más colegios dentro de la zona inundable.</li>
+  <li>Filtra la capa de distritos para ver solo los de Tumbes y haz zoom a ellos.</li>
+  <li>Prende «Agua vista por radar: 2017» y compárala con la zona inundable de 1 en 100 años. ¿Coinciden?</li>
+  <li>Mide la distancia del hospital más cercano al río en Castilla.</li>
+  <li>Exporta a PDF la página del Atlas de tu distrito.</li>
+  <li>Ya con práctica: exporta el Atlas completo (78 páginas).</li>
+</ol>
+
+<h2>12. Si algo no funciona</h2>
+<table>
+  <tr><th>Qué pasa</th><th>Qué hacer</th></tr>
+  <tr><td>Las capas tienen un signo de advertencia y no se ven</td><td>El <code>.qgz</code> no encuentra el <code>.gpkg</code>: ponlos juntos en la misma carpeta (o descomprime el .zip completo).</td></tr>
+  <tr><td>El fondo se ve gris, sin calles</td><td>El mapa base de OpenStreetMap necesita internet. Lo demás funciona igual.</td></tr>
+  <tr><td>No veo los nombres de los distritos</td><td>Aparecen solo al acercarse, para no saturar el mapa.</td></tr>
+  <tr><td>Moví algo y no sé cómo volver</td><td>Cierra sin guardar y vuelve a abrir el proyecto.</td></tr>
+  <tr><td>La herramienta Identificar no muestra nada</td><td>Revisa que la capa correcta esté seleccionada en el panel «Capas».</td></tr>
+</table>
+
+<p class="pie">Datos: INEI (límites distritales y Censos Nacionales 2025), JRC CEMS-GloFAS, Google Open Buildings v3, Copernicus Sentinel-1,
+ESCALE (MINEDU), RENIPRESS (SUSALUD), OpenStreetMap. Capturas de QGIS 4.4. Tablero: https://maykolramirez.github.io/FENOMENO-PREDI/</p>
+</body>
+</html>

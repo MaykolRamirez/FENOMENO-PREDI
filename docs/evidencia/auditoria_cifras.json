@@ -1,5 +1,5 @@
 {
- "calculado": "2026-12-11T02:25-05:00",
+ "calculado": "2026-12-15T06:47-05:00",
  "1_anillos_rp100": {
   "recalculado": {
    "colegios": {
@@ -47,11 +47,11 @@
     "personas_suma_departamentos": 57
    },
    "vivo": {
-    "edificaciones_total": 24,
-    "edificaciones_suma_departamentos": 24,
+    "edificaciones_total": 75,
+    "edificaciones_suma_departamentos": 75,
     "edificaciones_sin_distrito": 0,
-    "personas_total": 71,
-    "personas_suma_departamentos": 70
+    "personas_total": 89,
+    "personas_suma_departamentos": 88
    },
    "rp10": {
     "edificaciones_total": 108231,
@@ -175,47 +175,47 @@
    "fraccion_bruta_en_poligonos_distritales": 0.183
   },
   "vivo": {
-   "km2_mancha": 535.0,
-   "edificaciones": 24,
-   "personas": 71,
+   "km2_mancha": 612.5,
+   "edificaciones": 75,
+   "personas": 89,
    "qa": {
-    "km2_deteccion_bruta_caja": 2096.7,
+    "km2_deteccion_bruta_caja": 1887.8,
     "km2_agua_permanente_tierra": 99.5,
-    "km2_tras_mascara_tierra_y_limpieza": 535.0,
-    "fraccion_retenida": 0.255,
+    "km2_tras_mascara_tierra_y_limpieza": 612.5,
+    "fraccion_retenida": 0.324,
     "umbral_db": -17.0,
     "caida_db": 3.0,
     "compuesto_evento": "minimo",
     "referencia": [
      "2026-08-01",
-     "2026-11-16"
+     "2026-11-20"
     ],
     "referencia_solapa_evento": false
    },
    "imagenes": 14,
    "primera_y_ultima_imagen": [
-    "2026-11-17",
-    "2026-12-09"
+    "2026-11-21",
+    "2026-12-12"
    ],
    "top5_distritos_por_km2": [
     {
-     "Sechura": 477.45
+     "Sechura": 541.4
     },
     {
-     "La Brea": 29.9
+     "La Brea": 37.15
     },
     {
-     "Vichayal": 15.07
+     "Vichayal": 18.01
     },
     {
-     "Colán": 4.97
+     "Colán": 5.82
     },
     {
-     "Cristo Nos Valga": 1.36
+     "Cristo Nos Valga": 2.41
     }
    ],
-   "fraccion_en_sechura": 0.892,
-   "fraccion_bruta_en_poligonos_distritales": 0.258
+   "fraccion_en_sechura": 0.884,
+   "fraccion_bruta_en_poligonos_distritales": 0.327
   }
  },
  "5_poblacion": {

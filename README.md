@@ -21,7 +21,7 @@ Proyecto integrador del Programa de Extensión Universitaria: Ciencia del Dato (
 |---|---|
 | Selector de distrito (arriba, en casi todas las pestañas) | Buscador por nombre y menús de departamento, provincia y distrito; enfoca todo el tablero y abre la ficha del distrito: censo por sexo, edad, material de la vivienda y zona urbana o rural; probabilidad a 1-4 semanas; emergencias del SINPAD 2003-2025 |
 | Resumen | Cifras principales (personas, viviendas del Censo 2025, edificaciones, colegios con alumnos, salud, niños, adultos mayores, cultivos y carreteras en zona inundable), estado oficial del ENFEN y lo que pasa esta semana |
-| Mapa de inundación | Vista 3D sobre el relieve: zona inundable por profundidad, agua vista por radar, edificaciones, colegios y salud |
+| Mapa de inundación | Vista 3D sobre el relieve: zona inundable por profundidad y agua vista por radar, con los distritos coloreados por la probabilidad de emergencia de esta semana (clic para abrir su ficha); edificaciones, colegios, salud y noticias como capas de detalle. El mapa 2D (`mapa2d.html`) tiene las mismas capas sin necesidad de WebGL |
 | Antes y después | Fotos Sentinel-2 de 2017, 2023 y de estos días, con comparador deslizable |
 | Prioridad de la semana | Dónde actuar primero: distritos ordenados por probabilidad a 1 semana × personas en zona inundable, riesgo frente a vulnerabilidad, y colegios y salud en la zona inundable de los distritos de nivel más alto |
 | Aviso y probabilidad | Aviso de lluvia de los próximos 3 días y probabilidad de emergencia por distrito (machine learning, doc 2.2), con su validación. Los colores usan 1 y 2 semanas; 3 y 4 semanas son orientativas |

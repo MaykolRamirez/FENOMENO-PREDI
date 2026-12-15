@@ -122,8 +122,18 @@ table.tabla td.n{text-align:right;font-variant-numeric:tabular-nums}
 .i-botones{display:flex;flex-wrap:wrap;gap:6px}
 .i-botones button{background:#13232f;border:1px solid #2a3d4c;color:#c5d2db;font:600 13px "Public Sans";padding:6px 11px;border-radius:999px;cursor:pointer}
 .i-botones button[aria-pressed=true]{background:#1e90ff;border-color:#1e90ff;color:#fff}
-.i-capas{position:absolute;top:56px;left:12px;z-index:3;background:rgba(11,22,32,.85);border:1px solid #2a3d4c;border-radius:10px;padding:8px 10px;font-size:12.5px;color:#d5e0e7}
+.i-capas{position:absolute;top:56px;left:12px;z-index:3;max-width:290px;background:rgba(11,22,32,.85);border:1px solid #2a3d4c;border-radius:10px;padding:8px 10px;font-size:12.5px;color:#d5e0e7}
 .i-capas label{display:flex;align-items:center;gap:7px;margin:3px 0;cursor:pointer}
+.i-capas summary{cursor:pointer;font-weight:700;font-size:12.5px;color:#e8eef2;list-style:none;display:flex;align-items:center;gap:6px}
+.i-capas summary::before{content:"▸";transition:transform .15s}
+.i-capas[open] summary::before{transform:rotate(90deg)}
+.i-capas[open] summary{margin-bottom:4px}
+.i-mas{font-size:11.5px;color:#8ea3b3;margin:8px 0 2px;border-top:1px solid #2a3d4c;padding-top:6px}
+.i-ley-pri{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:#c5d2db;margin:0 0 4px 22px}
+.i-ley-pri span{display:inline-flex;align-items:center;gap:5px}
+.i-ley-pri i{width:11px;height:11px;border-radius:2px;display:inline-block;border:1px solid rgba(255,255,255,.35)}
+@media (max-width:900px){#i-mapa .i-capas{max-width:min(290px,calc(100vw - 64px))}}
+@media (max-width:700px){#i-mapa .i-ir{top:54px;left:12px;right:12px;flex-wrap:wrap}#i-mapa .i-ir button{white-space:nowrap;padding:5px 9px;font-size:12px}#i-mapa .i-capas{top:128px}}
 .i-ir{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:6px}
 .i-ir button{background:rgba(11,22,32,.85);border:1px solid #2a3d4c;color:#e8eef2;font:700 12.5px "Public Sans";padding:6px 11px;border-radius:999px;cursor:pointer}
 .i-big{font-family:Archivo;font-size:30px;font-weight:800;font-stretch:86%;line-height:1}
@@ -359,21 +369,25 @@ body[data-vista=satelite] #selector,body[data-vista=mar] #selector,body[data-vis
 <!-- INUNDACIONES -->
 <section class="vista" id="v-inundaciones">
   <p class="titular" id="i-titular">Mapa de inundación: ¿qué quedaría bajo el agua?</p>
-  <p class="bajada">Dos miradas a la zona inundada: el <b>mapa de peligro</b> (lo que cubre una crecida de 1 en 10 o 1 en 100 años, con su profundidad) y lo que el <b>radar satelital Sentinel-1</b> vio inundado en 2017, 2023 y estos días. Cada una se cruza con las personas y viviendas (Censos Nacionales 2025 en los mapas de peligro; WorldPop en el radar), cada edificación (Google Open Buildings), los colegios y los establecimientos de salud. La pregunta: <b>si hoy pasara algo así, ¿cuánto quedaría expuesto?</b> «Expuesto» no significa afectado ni damnificado.</p>
+  <p class="bajada">Dos miradas a la zona inundada: el <b>mapa de peligro</b> (lo que cubre una crecida de 1 en 10 o 1 en 100 años, con su profundidad) y lo que el <b>radar satelital Sentinel-1</b> vio inundado en 2017, 2023 y estos días. Cada una se cruza con las personas y viviendas (Censos Nacionales 2025 en los mapas de peligro; WorldPop en el radar), cada edificación (Google Open Buildings), los colegios y los establecimientos de salud. La pregunta: <b>si hoy pasara algo así, ¿cuánto quedaría expuesto?</b> «Expuesto» no significa afectado ni damnificado. Los distritos se colorean con la <b>probabilidad de emergencia de esta semana</b> según el modelo, para ver juntos dónde puede llegar el agua y dónde es más probable que pase algo ahora. Las capas de detalle (cada edificación, colegios, salud y noticias) se activan en la leyenda.</p>
   <div class="z-wrap">
     <div class="z-mapa" id="i-mapa">
       <div class="z-modos" id="i-modos"><button data-m="sat" aria-pressed="true">Satélite</button><button data-m="relieve" aria-pressed="false">Relieve</button><button data-m="calles" aria-pressed="false">Ciudades</button></div>
       <div class="i-ir"><button data-ir="piura">Bajo Piura</button><button data-ir="sullana">Chira · Sullana</button><button data-ir="tumbes">Tumbes</button><button data-ir="todo">Todo</button></div>
-      <div class="i-capas" id="i-capas">
+      <details class="i-capas" id="i-capas" open>
+        <summary>Capas</summary>
+        <label><input type="checkbox" data-c="pri" checked> <b>Probabilidad de emergencia esta semana</b></label>
+        <div class="i-ley-pri" id="i-ley-pri"></div>
         <label><input type="checkbox" data-c="agua" checked> <span style="color:#2171b5">■</span> Zona inundada (azul más oscuro = más profundo)</label>
-        <label><input type="checkbox" data-c="viv" checked> <span style="color:#ff7a45">●</span> Edificaciones potencialmente expuestas</label>
         <label><input type="checkbox" data-c="col3d" checked> <span style="color:#f03b20">▮</span> Columnas: concentración de edificaciones</label>
-        <label><input type="checkbox" data-c="col" checked> <span style="color:#ffd23f">●</span> Colegios a ≤ 1 km del agua</label>
-        <label><input type="checkbox" data-c="sal" checked> <span style="color:#ff4d6d">●</span> Salud a ≤ 1 km del agua</label>
-        <label><input type="checkbox" data-c="eve" checked> <span style="color:#ff2d55">◆</span> Inundaciones reportadas (noticias)</label>
-        <div style="font-size:11.5px;color:#9fb3bf;margin-top:4px">Borde:<span style="color:#ff3b30">■</span> dentro · <span style="color:#ff9500">■</span> 0–500 m · <span style="color:#ffd60a">■</span> 500 m–1 km</div>
-        <label><input type="checkbox" data-c="dis" checked> <span>▢</span> Distritos</label>
-      </div>
+        <div class="i-mas">Más detalle (conviene acercarse):</div>
+        <label><input type="checkbox" data-c="viv"> <span style="color:#ff7a45">●</span> Cada edificación expuesta</label>
+        <label><input type="checkbox" data-c="col"> <span style="color:#ffd23f">●</span> Colegios a ≤ 1 km del agua</label>
+        <label><input type="checkbox" data-c="sal"> <span style="color:#ff4d6d">●</span> Salud a ≤ 1 km del agua</label>
+        <div style="font-size:11.5px;color:#9fb3bf;margin:0 0 2px 22px">Borde:<span style="color:#ff3b30">■</span> dentro · <span style="color:#ff9500">■</span> 0–500 m · <span style="color:#ffd60a">■</span> 500 m–1 km</div>
+        <label><input type="checkbox" data-c="eve"> <span style="color:#ff2d55">◆</span> Inundaciones reportadas (noticias)</label>
+        <label><input type="checkbox" data-c="dis"> <span>▢</span> Solo límites de distritos</label>
+      </details>
     </div>
     <div class="z-panel">
       <div class="eti">Evento</div>
@@ -597,7 +611,7 @@ Promise.all([get("resumen"),get("regiones"),get("mar"),get("indices"),geo("depar
   seguro(resumenVista,"resumen"); seguro(censoVista,"censo"); seguro(avisoVista,"aviso"); seguro(mar,"mar"); seguro(indices,"indices"); seguro(sateliteVista,"satelite");
   seguro(selectorVista,"selector");
   const prP=get("prioridades").then(PR=>{D.PR=PR;seguro(comparacionVista,"comparacion")});
-  get("prediccion_semanal").then(P=>{D.P=P;prP.then(()=>{seguro(prioridadVista,"prioridad");seguro(fichaSel,"ficha")});seguro(()=>alertaVista(P),"alerta");seguro(()=>prediccionVista(P),"prediccion");seguro(fichaSel,"ficha");seguro(semanaModelo,"semana")});
+  get("prediccion_semanal").then(P=>{D.P=P;if(I3.deck)seguro(()=>{capasInund();leyendaPri()},"prioridad 3D");prP.then(()=>{seguro(prioridadVista,"prioridad");seguro(fichaSel,"ficha")});seguro(()=>alertaVista(P),"alerta");seguro(()=>prediccionVista(P),"prediccion");seguro(fichaSel,"ficha");seguro(semanaModelo,"semana")});
   try{ const ini=()=>{if(visible("v-inundaciones")&&!I3.deck)setTimeout(inundacionesVista,30)}; ini(); window.addEventListener("hashchange",ini);
     document.querySelector('[data-v="inundaciones"]').addEventListener("click",ini); }catch(e){console.error(e)}
   try{ if(visible("v-zonas"))zonasVista(); else document.querySelector('[data-v="zonas"]').addEventListener("click",()=>{if(!Z3.deck)setTimeout(zonasVista,30)},{once:true}); window.addEventListener("hashchange",()=>{if(visible("v-zonas")&&!Z3.deck)setTimeout(zonasVista,30)}); }catch(e){console.error(e)}
@@ -1207,7 +1221,23 @@ const debounce=(f,t)=>{let h;return()=>{clearTimeout(h);h=setTimeout(f,t)}};
 
 
 /* ---------- INUNDACIONES (3D) ---------- */
-const I3={deck:null,ev:null,modo:"sat",capas:{agua:true,viv:true,col3d:true,col:true,sal:true,dis:true,eve:true},sel:null};
+// Por defecto, solo lo que se lee de un vistazo: prioridad de la semana, zona inundada y columnas. El detalle (cada
+// edificación, colegios, salud, noticias) se activa en la leyenda, mejor al acercarse.
+const I3={deck:null,ev:null,modo:"sat",capas:{pri:true,agua:true,viv:false,col3d:true,col:false,sal:false,dis:false,eve:false},sel:null};
+const hexRGB=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+/* Prioridad de la semana por distrito (modelo por plazo, 1 semana), con los mismos niveles que el resto del tablero */
+function prioridadDistritos(){const P=D.P,N=NIV(); if(!P||!N)return null;
+  const per={}; ((D.VC&&D.VC.escenarios&&D.VC.escenarios.rp100||{}).distritos||[]).forEach(d=>per[d.ubigeo]=d.personas||0);
+  const orden=P.distritos.map(d=>({u:d.ubigeo,esp:d.prob_h1*(per[d.ubigeo]||0)})).sort((a,b)=>b.esp-a.esp), pos={};
+  orden.forEach((d,i)=>{if(d.esp>0)pos[d.u]=i+1});
+  const m={}; P.distritos.forEach(d=>m[d.ubigeo]={...d,nivel:N.fase(d.prob_h1,1),puesto:pos[d.ubigeo]||null,per:per[d.ubigeo]||0});
+  return {m,N,semana:P.semana_objetivo.h1};
+}
+function leyendaPri(){const el=document.getElementById("i-ley-pri"),PD=prioridadDistritos(); if(!el)return;
+  if(!PD){el.innerHTML="<span>cargando el modelo…</span>";return}
+  el.innerHTML=PD.N.ORDEN.map(k=>`<span><i style="background:${PD.N.COL[k]}"></i>${PD.N.NOM[k]}</span>`).join("")+
+    `<span style="flex-basis:100%;color:#8ea3b3">${PD.N.rel?"tercios de probabilidad":"fases de 5 % y 15 %"}, semana del ${fechaTxt(PD.semana)}</span>`;
+}
 /* Inundaciones reportadas (src/noticias.py): TODAS las noticias ubicadas en Tumbes y Piura, se vean o no en el radar */
 const escH=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const VD_COLOR={"detectado":[0,200,120],"no detectado":[255,45,85],"fuera de alcance":[255,159,10],"sin pasada":[170,180,190],"sin radar":[170,180,190]};
@@ -1326,14 +1356,19 @@ function inundacionesVista(){
   I3.volarA=(lon,lat)=>I3.deck.setProps({initialViewState:{longitude:lon,latitude:lat,zoom:14,pitch:60,bearing:20,transitionDuration:1500,transitionInterpolator:new deck.FlyToInterpolator()}});
   const tipEstilo={background:"#0c2230",color:"#eef3f5",fontSize:"12.5px",borderRadius:"8px",maxWidth:"260px"};
   I3.deck=new deck.Deck({parent:el,width:"100%",height:"100%",controller:{dragRotate:true,touchRotate:true},initialViewState:VISTAS.piura,
-    onClick:({object,layer})=>{if(object&&layer&&layer.id==="eve")mostrarReporte(object)},
+    onClick:({object,layer})=>{if(object&&layer&&layer.id==="eve")mostrarReporte(object);
+      if(object&&layer&&layer.id==="pri"&&object.properties.ubigeo)SEL.elegir(object.properties.ubigeo)},
     getTooltip:({object,layer})=>{if(!object||!layer)return null;
+      if(layer.id==="pri"){const PD=prioridadDistritos(),d=PD&&PD.m[object.properties.ubigeo];
+        return {html:`<b>${object.properties.distrito}</b> · ${object.properties.provincia}<br>`+(d?`Probabilidad esta semana: <b>${PD.N.NOM[d.nivel]}</b> (${pctR(d.prob_h1)}${PD.N.rel?"; vale el orden, no el valor exacto":""})<br>`+
+          (d.puesto?`Puesto ${d.puesto} en «Prioridad de la semana» (probabilidad × personas en zona inundable)`:"Sin viviendas en la zona inundable de JRC: no entra a la lista de prioridad"):"Sin predicción")+`<br><small>Clic para ver su ficha</small>`,style:tipEstilo}}
       if(layer.id==="eve")return {html:`<b>${escH(object.lugar)}</b> · ${fechaCorta(object.fecha)}<br>${escH(object.titulo)}<br><i>${escH(object.tipo)}</i><br><b>Radar:</b> ${escH(object.radar.veredicto)}<br><small>Clic para ver las fuentes</small>`,style:tipEstilo};
       if(layer.id==="col"||layer.id==="sal")return {html:`<b>${object.nombre}</b><br>${object.tipo||object.nivel||""}${object.distrito?" · "+object.distrito:""}<br>${object.estado||""}${object.dist_m>0?" ("+nf(object.dist_m)+" m)":""}${object.alumnos?"<br>"+nf(object.alumnos)+" alumnos":""}`,style:tipEstilo};
       if(layer.id==="dis")return {html:`<b>${object.properties.distrito}</b><br>${object.properties.provincia}, ${object.properties.departamento}`,style:tipEstilo};
       if(layer.id==="viv")return {html:"Edificación (Open Buildings) en la mancha",style:tipEstilo};
       if(layer.id.startsWith("hex"))return {html:`<b>${nf(object.points?object.points.length:object.count)}</b> edificaciones en esta zona (hexágono de ~450 m)`,style:tipEstilo};return null}});
-  panelInund(); capasInund();
+  panelInund(); capasInund(); leyendaPri();
+  if(innerWidth<700)document.getElementById("i-capas").open=false;   // en el celular la leyenda no tapa el mapa
   if(selFeatures().length<D.DIST.features.length)setTimeout(()=>volarSel(false),50);
 }
 function capasInund(){
@@ -1345,6 +1380,15 @@ function capasInund(){
       elevationDecoder:{rScaler:256*2.5,gScaler:2.5,bScaler:2.5/256,offset:-32768*2.5},
       elevationData:"https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",texture:TEX[I3.modo],color:[255,255,255]})];
   const AZUL={radar:{1:[0,200,255,215]},peligro:{1:[158,202,225,175],2:[66,146,198,205],3:[33,113,181,225],4:[8,48,107,240]}};
+  // Prioridad de la semana: relleno suave y borde de color por distrito, debajo del agua para que esta se siga viendo
+  const PD=I3.capas.pri&&prioridadDistritos();
+  if(PD&&D.DIST){const niv=f=>{const d=PD.m[f.properties.ubigeo];return d?PD.N.ORDEN.indexOf(d.nivel):-1},   // 0 = el más alto
+      col=f=>{const d=PD.m[f.properties.ubigeo];return d&&d.nivel?hexRGB(PD.N.COL[d.nivel]):[150,160,170]},
+      claro=c=>c.map(v=>Math.round(v+(255-v)*.45));                     // borde aclarado: se ve sobre el satélite oscuro
+    capas.push(new deck.GeoJsonLayer({id:"pri",data:D.DIST,filled:true,stroked:true,pickable:true,
+      getFillColor:f=>[...col(f),[150,85,30][niv(f)]??20],getLineColor:f=>[...claro(col(f)),[255,200,120][niv(f)]??90],
+      getLineWidth:f=>[3.2,1.6,1][niv(f)]??1,lineWidthUnits:"pixels",
+      updateTriggers:{getFillColor:PD.semana,getLineColor:PD.semana,getLineWidth:PD.semana},extensions:[T]}));}
   if(I3.capas.agua&&e.capa)capas.push(new deck.GeoJsonLayer({id:"agua-"+I3.ev,data:"data/"+e.capa,filled:true,stroked:false,
       getFillColor:f=>AZUL[e.tipo][f.properties.c]||[0,200,255,200],getLineColor:[255,255,255,90],lineWidthMinPixels:.6,extensions:[T]}));
   if(I3.capas.dis&&D.DIST)capas.push(new deck.GeoJsonLayer({id:"dis",data:D.DIST,filled:false,stroked:true,pickable:true,getLineColor:[255,255,255,150],lineWidthMinPixels:1.2,extensions:[T]}));

@@ -98,13 +98,15 @@ tr[data-ub]:hover{background:color-mix(in srgb,var(--acento) 10%,transparent)}
     </div>
     <div class="caja capas">
       <h2>Capas</h2>
+      <label><input type="checkbox" id="k-pri" checked> <span><b>Probabilidad de emergencia esta semana</b> (modelo, 1 semana)</span></label>
       <label><input type="checkbox" id="k-mancha" checked> Mancha del escenario/evento</label>
       <label><input type="checkbox" id="k-dist" checked> Límites distritales</label>
       <label><input type="checkbox" id="k-pob"> Población expuesta por distrito (coropleta)</label>
-      <label><input type="checkbox" id="k-col" checked> Colegios a ≤ 1 km</label>
-      <label><input type="checkbox" id="k-sal" checked> Salud a ≤ 1 km</label>
+      <div style="font-size:12.5px;color:var(--tx2);margin:6px 0 2px">Más detalle (conviene acercarse):</div>
+      <label><input type="checkbox" id="k-col"> Colegios a ≤ 1 km</label>
+      <label><input type="checkbox" id="k-sal"> Salud a ≤ 1 km</label>
       <label><input type="checkbox" id="k-edif"> Edificaciones dentro (muestra)</label>
-      <label><input type="checkbox" id="k-eve" checked> Inundaciones reportadas (noticias), se vean o no en el radar</label>
+      <label><input type="checkbox" id="k-eve"> Inundaciones reportadas (noticias), se vean o no en el radar</label>
       <label>Mostrar locales: <select id="k-anillo"><option value="acum_1km">dentro y hasta 1 km</option><option value="acum_500m">dentro y hasta 500 m</option><option value="dentro">solo dentro</option></select></label>
       <div class="ley" id="leyenda" style="margin-top:8px"></div>
     </div>
@@ -145,11 +147,32 @@ const COL_VD={"detectado":"#00c878","no detectado":"#ff2d55","fuera de alcance":
 const S={esc:null,sel:{dep:"",prov:"",dis:"",cuenca:""},capas:{},comp:[]};
 let D={},mapa,base,grp={};
 
+const pct=x=>x==null?"s/d":(x<.01?"<1":Math.round(100*x))+" %";
+/* Prioridad de la semana: mismos niveles que el tablero (index.html, NIV). Fases de 5 % y 15 %; si el Niño 1+2 está
+   fuera del rango del entrenamiento, tercios de probabilidad (lo que vale es el orden, no el valor exacto). */
+function prioridad(P,CEN){
+  if(!P||!P.distritos||!P.distritos.length)return null;
+  const F=(P.fases&&P.fases.umbrales)||{atencion:.05,alerta:.15}, RE=P.rango_entrenamiento;
+  const mar=((P.distritos.find(d=>d.senales&&d.senales.nino12!=null)||{}).senales||{}).nino12;
+  const rel=!!(RE&&mar!=null&&mar>RE.nino12_max);
+  const v=P.distritos.map(d=>d.prob_h1).filter(x=>x!=null).sort((a,b)=>a-b);
+  const q=t=>{const i=(v.length-1)*t,lo=Math.floor(i);return lo+1<v.length?v[lo]+(v[lo+1]-v[lo])*(i-lo):v[lo]};   // igual que d3.quantileSorted
+  const c=[q(1/3),q(2/3)];
+  const nivel=x=>rel?(x>=c[1]?"alta":x>=c[0]?"media":"baja"):(x>=F.alerta?"alerta":x>=F.atencion?"atencion":"normal");
+  const COL=rel?{alta:"#6d2f86",media:"#b48cc4",baja:"#ece4ef"}:{alerta:"#d4472c",atencion:"#f2bf4a",normal:"#e3e8df"};
+  const NOM={alta:"Más alta",media:"Media",baja:"Más baja",alerta:"Alerta",atencion:"Atención",normal:"Normal"};
+  const ORDEN=rel?["alta","media","baja"]:["alerta","atencion","normal"];
+  const per={}; ((CEN&&CEN.escenarios&&CEN.escenarios.rp100||{}).distritos||[]).forEach(d=>per[d.ubigeo]=d.personas||0);
+  const pos={}; P.distritos.map(d=>({u:d.ubigeo,e:d.prob_h1*(per[d.ubigeo]||0)})).filter(d=>d.e>0).sort((a,b)=>b.e-a.e).forEach((d,i)=>pos[d.u]=i+1);
+  const m={}; P.distritos.forEach(d=>m[d.ubigeo]={prob:d.prob_h1,nivel:nivel(d.prob_h1),puesto:pos[d.ubigeo]||null});
+  return {m,rel,mar,max:RE&&RE.nino12_max,COL,NOM,ORDEN,semana:P.semana_objetivo&&P.semana_objetivo.h1};
+}
 function hayWebGL(){try{const c=document.createElement("canvas");return !!(c.getContext("webgl2")||c.getContext("webgl"))}catch(e){return false}}
 
 async function inicio(){
-  const [IN,DIST,PANEL,META,EST,EVR,CEN]=await Promise.all([jget("inundacion.json"),jget("distritos_tumbes_piura.geojson"),jget("panel_distritos.json"),jget("metadatos.json"),jget("estado_actualizacion.json"),jget("eventos_reportados.json"),jget("viviendas_censo.json")]);
-  D={IN,DIST,PANEL,META,EST,EVR,CEN};
+  const [IN,DIST,PANEL,META,EST,EVR,CEN,PRED]=await Promise.all([jget("inundacion.json"),jget("distritos_tumbes_piura.geojson"),jget("panel_distritos.json"),jget("metadatos.json"),jget("estado_actualizacion.json"),jget("eventos_reportados.json"),jget("viviendas_censo.json"),jget("prediccion_semanal.json")]);
+  D={IN,DIST,PANEL,META,EST,EVR,CEN,PRED,PRI:prioridad(PRED,CEN)};
+  if(!D.PRI)$("#k-pri").closest("label").hidden=true;
   if(!IN||!DIST){$("#estado-global").innerHTML="<span class='chip no-disponible'>Sin datos</span> No se pudieron cargar los archivos del mapa. Revise que <code>dashboard/data/</code> exista y sirva el sitio con un servidor HTTP.";return}
   // Misma fecha y mismo formato que el tablero principal: última actualización diaria, en hora de Lima
   const limaTxt=t=>{const m=/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(t||""); if(!m)return null;
@@ -177,7 +200,9 @@ async function inicio(){
   L.control.scale({imperial:false,position:"bottomleft"}).addTo(mapa);
   ponerBase("osm");
   grp.dist=L.geoJSON(DIST,{style:()=>({color:"#33424d",weight:1,fill:true,fillOpacity:0,opacity:.7}),
-    onEachFeature:(f,l)=>{l.bindTooltip(`${esc(f.properties.distrito)} · ${esc(f.properties.provincia)}`,{sticky:true});l.on("click",()=>elegirDistrito(f.properties))}}).addTo(mapa);
+    onEachFeature:(f,l)=>{l.bindTooltip(()=>{const p=f.properties,d=$("#k-pri").checked&&D.PRI&&D.PRI.m[p.ubigeo];
+      return `<b>${esc(p.distrito)}</b> · ${esc(p.provincia)}`+(d?`<br>Probabilidad esta semana: <b>${D.PRI.NOM[d.nivel]}</b> (${pct(d.prob)})<br>${d.puesto?`Puesto ${d.puesto} en «Prioridad de la semana» (probabilidad × personas en zona inundable)`:"Sin viviendas en la zona inundable de JRC: no entra a la lista de prioridad"}`:"")},{sticky:true});
+      l.on("click",()=>elegirDistrito(f.properties))}}).addTo(mapa);
   // eventos de interfaz
   $("#f-dep").onchange=e=>{S.sel={dep:e.target.value,prov:"",dis:"",cuenca:""};$("#f-cuenca").value="";llenarProv();actualizar(true)};
   $("#f-prov").onchange=e=>{S.sel.prov=e.target.value;S.sel.dis="";S.sel.cuenca="";$("#f-cuenca").value="";llenarDis();actualizar(true)};
@@ -185,7 +210,11 @@ async function inicio(){
   $("#f-cuenca").onchange=e=>{S.sel={dep:"",prov:"",dis:"",cuenca:e.target.value};$("#f-dep").value="";llenarProv();actualizar(true)};
   $("#f-esc").onchange=e=>{S.esc=e.target.value;dibujarCapa();actualizar(false)};
   $("#f-base").onchange=e=>ponerBase(e.target.value);
-  ["k-mancha","k-dist","k-pob","k-col","k-sal","k-edif","k-eve","k-anillo"].forEach(id=>$("#"+id).onchange=()=>{dibujarCapa();actualizar(false)});
+  ["k-mancha","k-dist","k-pob","k-col","k-sal","k-edif","k-eve","k-anillo","k-pri"].forEach(id=>$("#"+id).onchange=()=>{
+    // dos coropletas a la vez no se leen: prioridad y población expuesta se excluyen
+    if(id==="k-pri"&&$("#k-pri").checked)$("#k-pob").checked=false;
+    if(id==="k-pob"&&$("#k-pob").checked)$("#k-pri").checked=false;
+    dibujarCapa();actualizar(false)});
   $("#b-csv").onclick=descargarCSV; $("#b-geo").onclick=descargarGeo;
   $("#c-ver").onclick=superponer; $("#c-quitar").onclick=()=>{S.comp.forEach(l=>mapa.removeLayer(l));S.comp=[];comparador()};
   tablaPanel(); metadatos(); comparador();
@@ -224,8 +253,15 @@ const cacheGeo={};
 async function capaGeo(k){if(!cacheGeo[k]){const e=D.IN.eventos[k];cacheGeo[k]=e&&e.capa?await jget(e.capa):null}return cacheGeo[k]}
 
 async function dibujarCapa(){
-  ["mancha","pob","col","sal","edif","eve"].forEach(n=>{if(grp[n]){mapa.removeLayer(grp[n]);grp[n]=null}});
+  ["pri","mancha","pob","col","sal","edif","eve"].forEach(n=>{if(grp[n]){mapa.removeLayer(grp[n]);grp[n]=null}});
   const e=D.IN.eventos[S.esc];
+  if($("#k-pri").checked&&D.PRI){
+    // relleno por nivel (más intenso cuanto más alto) y borde grueso en el nivel más alto; debajo de la mancha de agua
+    const R=D.PRI, op={[R.ORDEN[0]]:.5,[R.ORDEN[1]]:.3,[R.ORDEN[2]]:.12};
+    grp.pri=L.geoJSON(D.DIST,{interactive:false,style:f=>{const d=R.m[f.properties.ubigeo];if(!d)return {stroke:false,fillOpacity:0};
+      const top=d.nivel===R.ORDEN[0];return {fillColor:R.COL[d.nivel],fillOpacity:op[d.nivel],color:top?R.COL[d.nivel]:"#33424d",weight:top?2.5:0,opacity:.9}}}).addTo(mapa);
+    grp.pri.bringToBack(); if(base)base.bringToBack();
+  }
   if($("#k-dist").checked){if(!mapa.hasLayer(grp.dist))grp.dist.addTo(mapa)}else mapa.removeLayer(grp.dist);
   if($("#k-mancha").checked){
     const g=await capaGeo(S.esc);
@@ -263,9 +299,13 @@ async function dibujarCapa(){
   leyenda(e);
 }
 function leyenda(e){
-  let h=e.tipo==="peligro"?`<div><b>Profundidad (JRC)</b></div>`+[["< 0,5 m",1],["0,5–1,5 m",2],["1,5–3 m",3],["> 3 m",4]].map(([t,c])=>`<div><i style="background:${COL_PEL[c]}"></i>${t}</div>`).join("")
+  let h="";
+  if($("#k-pri").checked&&D.PRI){const R=D.PRI;
+    h+=`<div><b>Probabilidad de emergencia</b> (semana del ${R.semana?R.semana.split("-").reverse().join("/"):"—"})</div>`+R.ORDEN.map(k=>`<div><i style="background:${R.COL[k]}"></i>${R.NOM[k]}</div>`).join("")+
+      `<div style="color:var(--tx2);margin-bottom:6px">${R.rel?`Tercios de probabilidad: el mar está ${nf(R.mar,1)} °C sobre lo normal y el modelo aprendió hasta ${nf(R.max,1)} °C, así que vale el orden, no el valor exacto.`:"Alerta: 15 % o más · atención: 5 % o más."} Para saber dónde actuar primero, la probabilidad se cruza con cuánta gente vive en la zona inundable: ver <a href="index.html#prioridad">Prioridad de la semana</a>.</div>`;}
+  h+=e.tipo==="peligro"?`<div><b>Profundidad (JRC)</b></div>`+[["< 0,5 m",1],["0,5–1,5 m",2],["1,5–3 m",3],["> 3 m",4]].map(([t,c])=>`<div><i style="background:${COL_PEL[c]}"></i>${t}</div>`).join("")
     :`<div><i style="background:#00a6d6"></i>Agua nueva detectada por radar (mínimo)</div>`;
-  h+=`<div style="margin-top:4px"><b>Locales (distancia al borde de la mancha)</b></div><div><i style="background:#b3261e"></i>dentro</div><div><i style="background:#e8710a"></i>0–500 m</div><div><i style="background:#f2c200"></i>500 m–1 km</div><div>Borde oscuro: colegio · borde granate y más grande: salud</div>`;
+  if($("#k-col").checked||$("#k-sal").checked)h+=`<div style="margin-top:4px"><b>Locales (distancia al borde de la mancha)</b></div><div><i style="background:#b3261e"></i>dentro</div><div><i style="background:#e8710a"></i>0–500 m</div><div><i style="background:#f2c200"></i>500 m–1 km</div><div>Borde oscuro: colegio · borde granate y más grande: salud</div>`;
   if($("#k-eve").checked)h+=`<div style="margin-top:4px"><b>Inundaciones reportadas (noticias)</b></div>`+Object.entries({"detectado":"el radar la vio","no detectado":"el radar no la vio","fuera de alcance":"sierra, calles o quebradas: el radar no puede verla"}).map(([k,t])=>`<div><i style="background:${COL_VD[k]};border-radius:50%"></i>${t}</div>`).join("");
   if($("#k-pob").checked)h+=`<div style="margin-top:4px"><b>Población expuesta (relativa al máximo distrital)</b></div><div><i style="background:#fbb4b9"></i>&gt; 0</div><div><i style="background:#f768a1"></i>&gt; 5 %</div><div><i style="background:#c51b8a"></i>&gt; 20 %</div><div><i style="background:#7a0177"></i>&gt; 50 %</div>`;
   $("#leyenda").innerHTML=h;

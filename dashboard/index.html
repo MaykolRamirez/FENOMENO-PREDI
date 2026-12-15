@@ -242,6 +242,7 @@ body[data-vista=satelite] #selector,body[data-vista=mar] #selector,body[data-vis
     <button class="tab" role="tab" data-v="satelite">Antes y después</button>
     <button class="tab" role="tab" data-v="prioridad">Prioridad de la semana</button>
     <button class="tab" role="tab" data-v="alerta">Aviso y probabilidad</button>
+    <button class="tab" role="tab" data-v="acertamos">¿Acertamos?</button>
     <button class="tab" role="tab" data-v="zonas">Lluvia y ríos</button>
     <button class="tab" role="tab" data-v="mar">El mar y El Niño</button>
     <button class="tab" role="tab" data-v="metodo">Método y fuentes</button>
@@ -328,6 +329,31 @@ body[data-vista=satelite] #selector,body[data-vista=mar] #selector,body[data-vis
     <div class="grid g4" id="p-serv-kpis" style="margin:8px 0 12px"></div>
     <div style="overflow-x:auto" id="p-serv"></div></div>
   <div class="panel" style="margin-top:16px"><h2>Cómo se calcula</h2><div id="p-metodo" class="nota" style="font-size:13.5px"></div></div>
+</section>
+
+<!-- ¿ACERTAMOS? -->
+<section class="vista" id="v-acertamos">
+  <p class="titular">¿Acertamos? Lo que dijo el modelo frente a lo que pasó</p>
+  <p class="bajada">Un pronóstico solo vale si se puede comprobar. Aquí se compara la probabilidad que dio el modelo con las emergencias que el INDECI registró después en el SINPAD, y con dos referencias: la <b>historia del distrito</b> (qué tan seguido tiene emergencias en ese mes) y elegir distritos <b>al azar</b>.</p>
+  <div class="panel" id="ac-pros"></div>
+  <div class="panel" style="margin-top:16px">
+    <h2>Con el pasado: temporadas 2008 a 2025</h2>
+    <p class="nota" id="ac-nota-retro"></p>
+    <div class="grid g4" id="ac-kpis" style="margin:10px 0 6px"></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="panel"><h2>Año por año: emergencias dentro de los 10 primeros</h2>
+      <p class="nota">Porcentaje de las emergencias de enero a abril que ocurrieron en un distrito que, esa semana, estaba entre los 10 de mayor probabilidad. Los años con pocas emergencias (círculo vacío) varían mucho por azar.</p>
+      <svg id="ac-anios" style="width:100%;display:block"></svg><div class="leyenda" id="ac-ley-anios"></div></div>
+    <div class="panel"><h2 id="ac-t-temp">Semana a semana</h2>
+      <div class="controles" id="ac-temps"></div>
+      <p class="nota">Barra gris: distritos con emergencia esa semana. Barra de color: cuántos estaban en los 10 primeros del modelo. Rombo: cuántos estaban en los 10 primeros según la historia del distrito.</p>
+      <svg id="ac-sem" style="width:100%;display:block"></svg><div class="leyenda" id="ac-ley-sem"></div></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h2>Capacidad de ordenar, año por año (PR-AUC)</h2>
+    <p class="nota">PR-AUC mide si los distritos con emergencia quedan arriba en la lista: 1 es perfecto y ordenar a ciegas da la tasa de semanas con emergencia. Se marca en verde el año en que el modelo supera a la historia del distrito.</p>
+    <div style="overflow-x:auto" id="ac-tabla"></div></div>
+  <div class="panel" style="margin-top:16px"><h2>Cómo se calcula</h2><div id="ac-metodo" class="nota" style="font-size:13.5px"></div></div>
 </section>
 
 <!-- INUNDACIONES -->
@@ -578,6 +604,9 @@ Promise.all([get("resumen"),get("regiones"),get("mar"),get("indices"),geo("depar
   ["ley2"].forEach(id=>{if(document.getElementById(id))leyenda(id)});
   document.querySelector('[data-v="prioridad"]').addEventListener("click",()=>setTimeout(()=>{try{prioridadVista()}catch(e){}},30));
   window.addEventListener("resize",debounce(()=>{if(visible("v-prioridad"))try{prioridadVista()}catch(e){}},150));
+  get("acertamos").then(A=>{D.A=A;AC.listo=false;seguro(acertamosVista,"acertamos")});
+  document.querySelector('[data-v="acertamos"]').addEventListener("click",()=>setTimeout(()=>seguro(acertamosVista,"acertamos"),30));
+  window.addEventListener("resize",debounce(()=>{if(visible("v-acertamos"))seguro(acertamosVista,"acertamos")},150));
 });
 
 function pestanas(){
@@ -738,6 +767,79 @@ function prioridadVista(){
   document.getElementById("p-metodo").innerHTML=`<p><b>Probabilidad:</b> modelo de machine learning por semanas (regresión logística calibrada), con datos hasta la semana del ${fechaTxt(P.semana_base)}. <b>Personas en zona inundable:</b> Censos Nacionales 2025 (INEI) cruzados con la zona de crecidas de 1 en 100 años (JRC); son personas expuestas, no afectadas. <b>Riesgo esperado:</b> probabilidad × personas; un distrito con 30 % y 10 000 personas suma 3 000 y queda por delante de uno con 60 % y 1 000 personas (600). <b>Vulnerabilidad:</b> índice relativo a estos distritos, no una evaluación oficial (EVAR/CENEPRED). <b>Colegios y salud:</b> ESCALE 2025 y RENIPRESS, ubicados en su distrito por coordenadas. <b>Plazo:</b> la prioridad usa la semana del pronóstico (1 semana), donde el modelo supera a la historia del distrito en la validación 2008-2025; a 3 y 4 semanas no la supera y por eso no se usa para priorizar.${N.rel?` <b>Esta temporada:</b> con el mar fuera del rango del entrenamiento, el nivel de cada distrito es su tercio de probabilidad (más alta, media o más baja), no las fases de 5 % y 15 %.`:""}</p>`;
 }
 function SEL_EXTRA(){try{prioridadVista()}catch(e){console.error(e)}}
+
+/* ---------- ¿ACERTAMOS? ---------- */
+const AC={temp:null, MOD:"#0d5c73", HIS:"#c2581e"};
+function acertamosVista(){const A=D.A;if(!A||!visible("v-acertamos")&&AC.listo)return;
+  const P=A.prospectivo, R=A.retrospectivo, pc=(a,b)=>b?Math.round(100*a/b)+" %":"—", f2=x=>x==null?"—":x.toFixed(3).replace(".",",");
+  // 1. prueba prospectiva
+  const regs=P.registros||[], primera=P.primera_semana_objetivo;
+  const pp=(P.por_plazo||[]).filter(x=>x.h<=2);
+  document.getElementById("ac-pros").innerHTML=`<h2>La prueba de verdad: predicciones guardadas antes de que ocurra</h2>
+    <p class="nota">Cada lunes se guardan en el repositorio las probabilidades de los 78 distritos, con fecha y la huella del código del modelo, para que nadie pueda cambiarlas después. Cuando el SINPAD publica esas semanas, se comparan aquí. Es la única prueba sin ninguna ventaja del conocimiento posterior.</p>
+    <div class="grid g4" style="margin-top:10px">
+      <div class="kpi"><div class="eti">Semanas guardadas</div><div class="cifra">${regs.length}</div><div class="det">${regs.length?`la última, con datos hasta el ${fechaTxt(regs[regs.length-1].semana_base)}`:"todavía ninguna"}</div></div>
+      <div class="kpi"><div class="eti">Predicciones guardadas</div><div class="cifra">${nf(P.predicciones||0)}</div><div class="det">78 distritos × 4 plazos por semana</div></div>
+      <div class="kpi"><div class="eti">Ya comparables</div><div class="cifra">${nf(P.evaluables||0)}</div><div class="det">${P.evaluables?"con el SINPAD publicado":"aún no hay datos del SINPAD de esas semanas"}</div></div>
+      <div class="kpi"><div class="eti">SINPAD publicado hasta</div><div class="cifra" style="font-size:24px;margin-top:10px">${P.sinpad_hasta?fechaTxt(P.sinpad_hasta):"—"}</div><div class="det">el INDECI lo publica cada seis meses${primera?`; las predicciones empiezan en la semana del ${fechaTxt(primera)}`:""}</div></div>
+    </div>`+(pp.length?`<table class="tabla" style="margin-top:12px"><tr><th>Plazo</th><th style="text-align:right">Predicciones</th><th style="text-align:right">Emergencias</th><th style="text-align:right">En los 10 primeros del modelo</th><th style="text-align:right">Según la historia</th><th style="text-align:right">PR-AUC modelo</th><th style="text-align:right">PR-AUC historia</th></tr>${pp.map(x=>`<tr><td>${x.h} semana${x.h>1?"s":""}</td><td class="n">${nf(x.n)}</td><td class="n">${nf(x.emergencias)}</td><td class="n">${nf(x.top_modelo)} (${pc(x.top_modelo,x.emergencias)})</td><td class="n">${nf(x.top_clim)} (${pc(x.top_clim,x.emergencias)})</td><td class="n">${f2(x.pr_auc_modelo)}</td><td class="n">${f2(x.pr_auc_clim)}</td></tr>`).join("")}</table>`
+      :`<p class="aviso">Primera comparación posible: cuando el INDECI publique el SINPAD del segundo semestre de 2026 (las semanas desde el ${primera?fechaTxt(primera):"—"}). La temporada de lluvias de enero a abril de 2027 se podrá evaluar a mediados de 2027. Mientras tanto, abajo está lo que el modelo habría dicho en las temporadas pasadas.</p>`);
+  // 2. retrospectivo: cifras globales
+  const T=R.total, g=R.gana_pr_auc;
+  document.getElementById("ac-nota-retro").innerHTML=`Cada año se predijo con un modelo entrenado sin ese año, semana a semana, con <b>1 semana de anticipación</b> (el plazo que usa la pestaña «Prioridad de la semana»). <b style="color:#8e2414">Es un techo, no una garantía:</b> usa la lluvia y el caudal tal como se conocen hoy, más completos que los que había cada lunes, y el modelo se ajustó mirando estos mismos años (doc 3.6). En la operación real lo esperable es igual o algo peor.`;
+  document.getElementById("ac-kpis").innerHTML=`
+    <div class="kpi"><div class="eti">Emergencias en la temporada</div><div class="cifra">${nf(T.emergencias)}</div><div class="det">semanas-distrito con registro del SINPAD, enero a abril de 2008 a 2025</div></div>
+    <div class="kpi"><div class="eti">En los 10 primeros del modelo</div><div class="cifra" style="color:${AC.MOD}">${pc(T.top_modelo,T.emergencias)}</div><div class="det">${nf(T.top_modelo)} emergencias estaban en la lista de esa semana; el máximo posible era ${pc(T.top_max,T.emergencias)}, porque en las semanas con más de 10 distritos afectados no caben todos</div></div>
+    <div class="kpi"><div class="eti">Según la historia del distrito</div><div class="cifra" style="color:${AC.HIS}">${pc(T.top_clim,T.emergencias)}</div><div class="det">${nf(T.top_clim)}; al azar serían ${pc(T.top_azar,T.emergencias)} (10 de ${R.n_distritos} distritos)</div></div>
+    <div class="kpi"><div class="eti">Años en que ordena mejor</div><div class="cifra">${g.h1[0]} <span style="font-size:18px;color:var(--ink-3)">de ${g.h1[1]}</span></div><div class="det">a 1 semana (PR-AUC); a 2 semanas, ${g.h2[0]} de ${g.h2[1]}</div></div>`;
+  // 3. año por año (pesas)
+  {const el=document.getElementById("ac-anios"), w=Math.max(300,el.parentNode.clientWidth-36), filas=R.anios, h=24+filas.length*22, m={l:44,r:16,t:22,b:26};
+    const svg=d3.select(el).attr("viewBox",`0 0 ${w} ${h}`); svg.selectAll("*").remove();
+    const vals=filas.flatMap(a=>[a.top_modelo/a.emergencias,a.top_clim/a.emergencias,a.top_azar/a.emergencias,(a.top_max||0)/a.emergencias]);
+    const x=d3.scaleLinear([0,Math.min(1,Math.max(.6,d3.max(vals)*1.08))],[m.l,w-m.r]), y=d3.scaleBand(filas.map(a=>a.anio),[m.t,h-m.b]).padding(.3);
+    svg.append("g").attr("class","rejilla").attr("transform",`translate(0,${h-m.b})`).call(d3.axisBottom(x).ticks(5).tickSize(-(h-m.t-m.b)).tickFormat(v=>Math.round(v*100)+" %")).call(g=>g.select(".domain").remove());
+    svg.append("g").attr("transform",`translate(${m.l},0)`).call(d3.axisLeft(y).tickSize(0)).call(g=>g.select(".domain").remove());
+    const fila=svg.append("g").selectAll("g").data(filas).join("g").attr("transform",a=>`translate(0,${y(a.anio)+y.bandwidth()/2})`);
+    const poca=a=>a.emergencias<50;
+    fila.append("line").attr("x1",a=>x(Math.min(a.top_modelo,a.top_clim)/a.emergencias)).attr("x2",a=>x(Math.max(a.top_modelo,a.top_clim)/a.emergencias)).attr("stroke","#c9c2b6").attr("stroke-width",2);
+    fila.append("line").attr("x1",a=>x(a.top_azar/a.emergencias)).attr("x2",a=>x(a.top_azar/a.emergencias)).attr("y1",-6).attr("y2",6).attr("stroke","#6b7680").attr("stroke-width",1.5);
+    fila.filter(a=>a.top_max).append("rect").attr("x",a=>x(a.top_max/a.emergencias)-4).attr("y",-4).attr("width",8).attr("height",8).attr("fill","none").attr("stroke","#6b7680").attr("stroke-dasharray","2 1.5");
+    [["top_clim",AC.HIS],["top_modelo",AC.MOD]].forEach(([k,c])=>fila.append("circle").attr("cx",a=>x(a[k]/a.emergencias)).attr("r",5.5)
+      .attr("fill",a=>poca(a)?"#fff":c).attr("stroke",c).attr("stroke-width",2));
+    fila.append("rect").attr("x",m.l).attr("y",-y.bandwidth()/2).attr("width",w-m.l-m.r).attr("height",y.bandwidth()).attr("fill","transparent")
+      .on("mousemove",(ev,a)=>mostrar(ev,`<b>${a.anio}</b> · ${nf(a.emergencias)} emergencias de enero a abril<br>En los 10 primeros del modelo: <b>${nf(a.top_modelo)}</b> (${pc(a.top_modelo,a.emergencias)})<br>Según la historia del distrito: ${nf(a.top_clim)} (${pc(a.top_clim,a.emergencias)})<br>Al azar: ${pc(a.top_azar,a.emergencias)}<br>Máximo posible con 10 por semana: ${pc(a.top_max,a.emergencias)}`)).on("mouseleave",ocultar);
+    document.getElementById("ac-ley-anios").innerHTML=`<span><i style="background:${AC.MOD};border-radius:50%"></i>Modelo</span><span><i style="background:${AC.HIS};border-radius:50%"></i>Historia del distrito</span><span><i style="background:#6b7680;width:2px"></i>Al azar</span><span><i style="background:none;border:1.5px dashed #6b7680;width:9px;height:9px"></i>Máximo posible</span><span><i style="background:#fff;border:2px solid ${AC.MOD};border-radius:50%"></i>Menos de 50 emergencias</span>`;}
+  // 4. semana a semana
+  const temps=Object.keys(R.temporadas); if(!AC.temp||!temps.includes(AC.temp))AC.temp=temps.includes("2023")?"2023":temps[temps.length-1];
+  document.getElementById("ac-temps").innerHTML=temps.map(t=>`<button class="btn ${t===AC.temp?"":"sec"}" data-t="${t}">${t}</button>`).join("");
+  document.querySelectorAll("#ac-temps button").forEach(b=>b.onclick=()=>{AC.temp=b.dataset.t;acertamosVista()});
+  {const S=R.temporadas[AC.temp], el=document.getElementById("ac-sem"), w=Math.max(300,el.parentNode.clientWidth-36), h=260, m={l:34,r:10,t:12,b:40};
+    const tot=d3.sum(S,s=>s.emergencias), mod=d3.sum(S,s=>s.modelo), his=d3.sum(S,s=>s.clim);
+    document.getElementById("ac-t-temp").textContent=`Semana a semana · temporada ${AC.temp}: ${nf(mod)} de ${nf(tot)} emergencias en los 10 primeros (historia: ${nf(his)})`;
+    const svg=d3.select(el).attr("viewBox",`0 0 ${w} ${h}`); svg.selectAll("*").remove();
+    const x=d3.scaleBand(S.map(s=>s.semana),[m.l,w-m.r]).padding(.18), y=d3.scaleLinear([0,Math.max(4,d3.max(S,s=>s.emergencias))],[h-m.b,m.t]).nice();
+    svg.append("g").attr("class","rejilla").attr("transform",`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(w-m.l-m.r)).tickFormat(d3.format("d"))).call(g=>g.select(".domain").remove());
+    const M=["ene","feb","mar","abr","may"];
+    svg.append("g").attr("transform",`translate(0,${h-m.b})`).call(d3.axisBottom(x).tickValues(S.filter((s,i)=>i%2===0).map(s=>s.semana)).tickFormat(s=>`${+s.slice(8)} ${M[+s.slice(5,7)-1]}`)).call(g=>g.selectAll("line,path").attr("stroke","#c9c2b6"));
+    svg.append("text").attr("transform",`translate(10,${(h-m.b)/2}) rotate(-90)`).attr("text-anchor","middle").text("Distritos con emergencia");
+    const b=svg.append("g").selectAll("g").data(S).join("g").attr("transform",s=>`translate(${x(s.semana)},0)`);
+    b.append("rect").attr("y",s=>y(s.emergencias)).attr("height",s=>y(0)-y(s.emergencias)).attr("width",x.bandwidth()).attr("fill","#e0dbd2");
+    b.append("rect").attr("y",s=>y(s.modelo)).attr("height",s=>y(0)-y(s.modelo)).attr("width",x.bandwidth()).attr("fill",AC.MOD);
+    if(y.domain()[1]>R.top){svg.append("line").attr("x1",m.l).attr("x2",w-m.r).attr("y1",y(R.top)).attr("y2",y(R.top)).attr("stroke","#6b7680").attr("stroke-dasharray","4 3");
+      svg.append("text").attr("x",m.l+4).attr("y",y(R.top)-4).text(`tope de una lista de ${R.top}`);}
+    b.filter(s=>s.emergencias>0).append("path").attr("d",d3.symbol(d3.symbolDiamond,46)).attr("transform",s=>`translate(${x.bandwidth()/2},${y(s.clim)})`).attr("fill",AC.HIS).attr("stroke","#fff");
+    b.append("rect").attr("y",m.t).attr("height",h-m.t-m.b).attr("width",x.bandwidth()).attr("fill","transparent")
+      .on("mousemove",(ev,s)=>mostrar(ev,`<b>Semana del ${fechaTxt(s.semana)}</b><br>Distritos con emergencia: <b>${s.emergencias}</b><br>En los 10 primeros del modelo: <b>${s.modelo}</b><br>Según la historia del distrito: ${s.clim}`)).on("mouseleave",ocultar);
+    document.getElementById("ac-ley-sem").innerHTML=`<span><i style="background:#e0dbd2"></i>Con emergencia</span><span><i style="background:${AC.MOD}"></i>En los 10 primeros del modelo</span><span><i style="background:${AC.HIS};transform:rotate(45deg);width:9px;height:9px"></i>En los 10 primeros según la historia</span>`;}
+  // 5. tabla PR-AUC
+  const cel=(o)=>{if(!o||o.modelo==null)return`<td class="n">—</td><td class="n">—</td>`;const gan=o.modelo>o.clim;
+    return `<td class="n" style="${gan?"background:#e3f1e6;font-weight:700":""}">${f2(o.modelo)}</td><td class="n">${f2(o.clim)}</td>`};
+  document.getElementById("ac-tabla").innerHTML=`<table class="tabla"><tr><th rowspan="2">Año</th><th rowspan="2" style="text-align:right">Semanas con emergencia</th><th colspan="2" style="text-align:center">1 semana</th><th colspan="2" style="text-align:center">2 semanas</th></tr>
+    <tr><th style="text-align:right">Modelo</th><th style="text-align:right">Historia</th><th style="text-align:right">Modelo</th><th style="text-align:right">Historia</th></tr>`+
+    R.anios.slice().reverse().map(a=>`<tr><td>${a.anio}</td><td class="n">${a.h1?(100*a.h1.tasa).toFixed(1).replace(".",",")+" %":"—"}</td>${cel(a.h1)}${cel(a.h2)}</tr>`).join("")+`</table>`;
+  document.getElementById("ac-metodo").innerHTML=`<p><b>Modelo:</b> el mismo que publica el tablero (regresión logística calibrada por semanas). <b>Emergencia:</b> al menos un registro del SINPAD (INDECI) por inundación o lluvia intensa en el distrito esa semana; hay sub-registro, sobre todo en distritos pequeños. <b>Historia del distrito:</b> qué parte de las semanas de ese mes tuvo emergencia en el distrito, mezclada con la de toda la región (la referencia que un modelo debe superar para aportar algo). <b>Al azar:</b> elegir 10 distritos sin mirar nada (10 de ${R.n_distritos}). <b>Por qué 10:</b> es una lista corta que un equipo puede atender en una semana; con otro número cambian las cifras, no la comparación. <b>Plazos de 3 y 4 semanas:</b> no se muestran porque ahí el modelo no supera a la historia del distrito (doc 2.2). Generado el ${A.generado_utc} UTC con <code>src/acertamos.py</code>.</p>`;
+  AC.listo=true;
+}
 
 /* ---------- ¿SE PARECE A 2017? ---------- */
 function comparacionVista(){
@@ -961,6 +1063,7 @@ function resumenVista(){
     ["satelite","Antes y después","Fotos reales del satélite de 2017, 2023 y de estos días."],
     ["prioridad","Prioridad de la semana","Dónde actuar primero: distritos ordenados por probabilidad, personas en riesgo y vulnerabilidad, con colegios y salud."],
     ["alerta","Aviso y probabilidad","Aviso de lluvia de los próximos 3 días y probabilidad de emergencia por distrito, con su validación."],
+    ["acertamos","¿Acertamos?","Lo que predijo el modelo frente a lo que pasó: la prueba de 2027 y las temporadas de 2008 a 2025."],
     ["zonas","Lluvia y ríos","Cuánto llovió y cómo van los ríos en cada provincia."],
     ["mar","El mar y El Niño","La temperatura del mar, que es donde empieza El Niño."],
     ["metodo","Método y fuentes","De dónde sale cada cifra y sus límites."]];

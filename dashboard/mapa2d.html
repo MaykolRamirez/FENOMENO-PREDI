@@ -50,6 +50,8 @@ tr[data-ub]:hover{background:color-mix(in srgb,var(--acento) 10%,transparent)}
 .comparador td{font-size:12.5px}
 .vacio{color:var(--tx2);font-style:italic}
 .sr{position:absolute;left:-9999px}
+.grupo{background:none;border:0}
+.grupo span{display:flex;align-items:center;justify-content:center;border-radius:50%;border:2.5px solid;font:700 11.5px/1 system-ui,sans-serif;box-shadow:0 1px 4px #0006;white-space:nowrap;cursor:pointer}
 @media (max-width:900px){.cuerpo{grid-template-columns:1fr}#mapa{height:58vh;min-height:320px}.kpi .n{font-size:19px}}
 </style>
 </head>
@@ -105,7 +107,7 @@ tr[data-ub]:hover{background:color-mix(in srgb,var(--acento) 10%,transparent)}
       <div style="font-size:12.5px;color:var(--tx2);margin:6px 0 2px">Más detalle (conviene acercarse):</div>
       <label><input type="checkbox" id="k-col"> Colegios a ≤ 1 km</label>
       <label><input type="checkbox" id="k-sal"> Salud a ≤ 1 km</label>
-      <label><input type="checkbox" id="k-edif"> Edificaciones dentro (muestra)</label>
+      <label><input type="checkbox" id="k-edif"> Edificaciones dentro (densidad; de muy cerca, una muestra)</label>
       <label><input type="checkbox" id="k-eve"> Inundaciones reportadas (noticias), se vean o no en el radar</label>
       <label>Mostrar locales: <select id="k-anillo"><option value="acum_1km">dentro y hasta 1 km</option><option value="acum_500m">dentro y hasta 500 m</option><option value="dentro">solo dentro</option></select></label>
       <div class="ley" id="leyenda" style="margin-top:8px"></div>
@@ -198,6 +200,7 @@ async function inicio(){
   // mapa
   mapa=L.map("mapa",{preferCanvas:true,zoomSnap:.5}).setView([-4.9,-80.5],8);
   L.control.scale({imperial:false,position:"bottomleft"}).addTo(mapa);
+  mapa.on("zoomend",()=>{if(D.IN&&S.esc)dibujarPuntos()});        // agrupar o separar los puntos según el zoom
   ponerBase("osm");
   grp.dist=L.geoJSON(DIST,{style:()=>({color:"#33424d",weight:1,fill:true,fillOpacity:0,opacity:.7}),
     onEachFeature:(f,l)=>{l.bindTooltip(()=>{const p=f.properties,d=$("#k-pri").checked&&D.PRI&&D.PRI.m[p.ubigeo];
@@ -274,29 +277,69 @@ async function dibujarCapa(){
       return {stroke:false,fillColor:v>.5?"#7a0177":v>.2?"#c51b8a":v>.05?"#f768a1":v>0?"#fbb4b9":"#ffffff",fillOpacity:v>0?.55:0}}}).addTo(mapa);
     grp.pob.bringToBack(); if(base)base.bringToBack();
   }
+  dibujarPuntos();
+  leyenda(e);
+}
+
+/* ---------- Puntos agrupados ----------
+   Con el mapa alejado, los puntos cercanos (en pantalla) se juntan en una burbuja con su número; al acercarse
+   (zoom ZOOM_DETALLE o más) se ven uno por uno. Así 2 636 colegios no tapan Tumbes y Piura. Se recalcula al hacer zoom. */
+const ZOOM_DETALLE=12, ZOOM_EDIF=14;
+const CLASE_COL={dentro:"#b3261e",anillo_0_500m:"#e8710a",anillo_500m_1km:"#f2c200"};
+const CLASE_TXT={dentro:"dentro",anillo_0_500m:"a 0–500 m",anillo_500m_1km:"a 500 m–1 km"};
+function agrupar(items,pos,celda){
+  const z=mapa.getZoom(), g=new Map();
+  for(const it of items){const [la,lo]=pos(it),p=mapa.project([la,lo],z),k=Math.floor(p.x/celda)+"_"+Math.floor(p.y/celda);
+    let c=g.get(k); if(!c){c={n:0,la:0,lo:0,items:[]};g.set(k,c)} c.n++;c.la+=la;c.lo+=lo;c.items.push(it)}
+  return [...g.values()].map(c=>({...c,lat:c.la/c.n,lon:c.lo/c.n}));
+}
+const corto=n=>n>=1e4?Math.round(n/1e3)+" mil":n>=1e3?(n/1e3).toFixed(1).replace(".",",")+" mil":String(n);
+function burbuja(c,fondo,borde,texto,etiqueta){
+  const s=Math.round(24+Math.min(26,Math.sqrt(c.n)*2.6)), oscuro=/^#(f2c200|ffd|fe|ff[c-f])/i.test(fondo);
+  return L.marker([c.lat,c.lon],{keyboard:true,title:texto.replace(/<[^>]+>/g,""),alt:texto.replace(/<[^>]+>/g,""),
+      icon:L.divIcon({className:"grupo",iconSize:[s,s],html:`<span style="width:${s}px;height:${s}px;background:${fondo};border-color:${borde};color:${oscuro?"#14212b":"#fff"}">${etiqueta||corto(c.n)}</span>`})})
+    .bindTooltip(texto+"<br><small>Clic para acercar</small>").on("click",()=>mapa.flyTo([c.lat,c.lon],Math.max(mapa.getZoom()+2,Math.min(ZOOM_DETALLE,mapa.getZoom()+3)),{duration:.6}));
+}
+function dibujarPuntos(){
+  ["col","sal","edif","eve"].forEach(n=>{if(grp[n]){mapa.removeLayer(grp[n]);grp[n]=null}});
+  const e=D.IN.eventos[S.esc], lejos=mapa.getZoom()<ZOOM_DETALLE;
   const anillo=$("#k-anillo").value, ok=c=>anillo==="dentro"?c==="dentro":anillo==="acum_500m"?(c==="dentro"||c==="anillo_0_500m"):c!=="fuera";
-  const COLOR={dentro:"#b3261e",anillo_0_500m:"#e8710a",anillo_500m_1km:"#f2c200"};
-  const puntos=(lista,forma)=>L.layerGroup((lista||[]).filter(x=>ok(x.clase)).map(x=>L.circleMarker([x.lat,x.lon],{radius:forma==="sal"?6:5,weight:2,color:forma==="sal"?"#7a0019":"#1d1d1d",fillColor:COLOR[x.clase],fillOpacity:.95})
-      .bindPopup(`<b>${esc(x.nombre)}</b><br>${esc(x.tipo||x.nivel||"")} ${x.distrito?"· "+esc(x.distrito):""}<br>${esc(x.estado)}${x.dist_m>0?" ("+nf(x.dist_m)+" m)":""}`)));
-  if($("#k-col").checked)grp.col=puntos(e.colegios_lista,"col").addTo(mapa);
-  if($("#k-sal").checked)grp.sal=puntos(e.salud_lista,"sal").addTo(mapa);
+  const uno=(x,forma)=>L.circleMarker([x.lat,x.lon],{radius:forma==="sal"?6:5,weight:2,color:forma==="sal"?"#7a0019":"#1d1d1d",fillColor:CLASE_COL[x.clase],fillOpacity:.95})
+      .bindPopup(`<b>${esc(x.nombre)}</b><br>${esc(x.tipo||x.nivel||"")} ${x.distrito?"· "+esc(x.distrito):""}<br>${esc(x.estado)}${x.dist_m>0?" ("+nf(x.dist_m)+" m)":""}`);
+  const locales=(lista,forma)=>{const xs=(lista||[]).filter(x=>ok(x.clase)), nom=forma==="sal"?["establecimiento de salud","establecimientos de salud"]:["colegio","colegios"];
+    if(!lejos)return L.layerGroup(xs.map(x=>uno(x,forma)));
+    return L.layerGroup(agrupar(xs,x=>[x.lat,x.lon],56).map(c=>{
+      if(c.n===1)return uno(c.items[0],forma);
+      const k={};c.items.forEach(x=>k[x.clase]=(k[x.clase]||0)+1);
+      const peor=["dentro","anillo_0_500m","anillo_500m_1km"].find(x=>k[x]);       // el color dice el caso más grave del grupo
+      return burbuja(c,CLASE_COL[peor],forma==="sal"?"#7a0019":"#1d1d1d",`<b>${nf(c.n)} ${nom[1]}</b>: `+Object.keys(CLASE_TXT).filter(x=>k[x]).map(x=>`${nf(k[x])} ${CLASE_TXT[x]}`).join(", "),
+        forma==="sal"?"✚ "+corto(c.n):null)}))};
+  if($("#k-col").checked)grp.col=locales(e.colegios_lista,"col").addTo(mapa);
+  if($("#k-sal").checked)grp.sal=locales(e.salud_lista,"sal").addTo(mapa);
   if($("#k-edif").checked&&e.edificaciones_puntos){
-    const r=L.canvas({padding:.3});
-    grp.edif=L.layerGroup(e.edificaciones_puntos.slice(0,15000).map(p=>L.circleMarker([p[1],p[0]],{renderer:r,radius:1.6,stroke:false,fillColor:"#ff7a45",fillOpacity:.8,interactive:false}))).addTo(mapa);
+    const pts=e.edificaciones_puntos, r=L.canvas({padding:.3}), fac=(e.edificaciones||pts.length)/pts.length;
+    if(mapa.getZoom()<ZOOM_EDIF){
+      // densidad: celdas de 22 px; el número se escala desde la muestra al total de edificaciones del escenario
+      const cs=agrupar(pts,p=>[p[1],p[0]],22), mx=Math.max(...cs.map(c=>c.n));
+      grp.edif=L.layerGroup(cs.map(c=>{const v=Math.sqrt(c.n/mx);
+        return L.circleMarker([c.lat,c.lon],{renderer:r,radius:3+9*v,stroke:false,fillColor:v>.6?"#b30000":v>.3?"#e34a33":"#fc8d59",fillOpacity:.75})
+          .bindTooltip(`≈ ${nf(Math.round(c.n*fac/10)*10||c.n)} edificaciones en la mancha${fac>1.01?` (estimado desde una muestra de ${nf(pts.length)} de ${nf(e.edificaciones)})`:""}`)}));
+    }else grp.edif=L.layerGroup(pts.map(p=>L.circleMarker([p[1],p[0]],{renderer:r,radius:1.8,stroke:false,fillColor:"#ff7a45",fillOpacity:.85,interactive:false})));
+    grp.edif.addTo(mapa);
   }
   if($("#k-eve").checked&&D.EVR){
     // Todas las inundaciones reportadas en Tumbes y Piura (src/noticias.py), aunque el radar no las vea.
     const evs=e.tipo==="radar"&&e.periodo?D.EVR.eventos.filter(x=>x.fecha_fin>=e.periodo[0]&&x.fecha<=e.periodo[1]):D.EVR.eventos;
     const f=x=>x?x.split("-").reverse().join("/"):"";
-    grp.eve=L.layerGroup(evs.map(x=>{const r=x.radar||{};
+    const una=x=>{const r=x.radar||{};
       const arts=(x.articulos||[]).slice(0,6).map(a=>`<li><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.titulo)}</a> <small>${esc(a.medio)} · ${f(a.fecha)}</small></li>`).join("");
       return L.circleMarker([x.lat,x.lon],{radius:7+Math.min(5,(x.articulos||[]).length),weight:2.5,color:"#ffffff",fillColor:COL_VD[r.veredicto]||"#9aa5ad",fillOpacity:.95})
         .bindTooltip(`${esc(x.lugar)} · ${f(x.fecha)} · radar: ${esc(r.veredicto)}`)
         .bindPopup(`<b>${esc(x.lugar)}</b> <small>${esc(x.distrito)}, ${esc(x.provincia)} · ${x.altura_m} m</small><br>${f(x.fecha)} · ${esc(x.tipo)} · <i>${esc(x.origen)}</i><br>
-          <b>Radar: ${esc(r.veredicto)}.</b> ${esc(r.explicacion)}<br><small>Ubicación: ${esc(x.precision)}</small><ul style="margin:6px 0 0;padding-left:18px">${arts}</ul>`,{maxWidth:340})}));
-    grp.eve.addTo(mapa);
+          <b>Radar: ${esc(r.veredicto)}.</b> ${esc(r.explicacion)}<br><small>Ubicación: ${esc(x.precision)}</small><ul style="margin:6px 0 0;padding-left:18px">${arts}</ul>`,{maxWidth:340})};
+    grp.eve=L.layerGroup(!lejos?evs.map(una):agrupar(evs,x=>[x.lat,x.lon],44).map(c=>c.n===1?una(c.items[0]):
+      burbuja(c,"#14212b","#ffffff",`<b>${c.n} inundaciones reportadas</b>: `+[...new Set(c.items.map(x=>x.lugar))].slice(0,5).map(esc).join(", ")+(c.n>5?"…":"")))).addTo(mapa);
   }
-  leyenda(e);
 }
 function leyenda(e){
   let h="";
@@ -305,6 +348,7 @@ function leyenda(e){
       `<div style="color:var(--tx2);margin-bottom:6px">${R.rel?`Tercios de probabilidad: el mar está ${nf(R.mar,1)} °C sobre lo normal y el modelo aprendió hasta ${nf(R.max,1)} °C, así que vale el orden, no el valor exacto.`:"Alerta: 15 % o más · atención: 5 % o más."} Para saber dónde actuar primero, la probabilidad se cruza con cuánta gente vive en la zona inundable: ver <a href="index.html#prioridad">Prioridad de la semana</a>.</div>`;}
   h+=e.tipo==="peligro"?`<div><b>Profundidad (JRC)</b></div>`+[["< 0,5 m",1],["0,5–1,5 m",2],["1,5–3 m",3],["> 3 m",4]].map(([t,c])=>`<div><i style="background:${COL_PEL[c]}"></i>${t}</div>`).join("")
     :`<div><i style="background:#00a6d6"></i>Agua nueva detectada por radar (mínimo)</div>`;
+  if($("#k-col").checked||$("#k-sal").checked||$("#k-eve").checked)h+=`<div style="margin-top:4px;color:var(--tx2)">Con el mapa alejado, los puntos cercanos se juntan en una burbuja con su número (✚ = salud); su color es el caso más grave del grupo. Clic en la burbuja para acercar.</div>`;
   if($("#k-col").checked||$("#k-sal").checked)h+=`<div style="margin-top:4px"><b>Locales (distancia al borde de la mancha)</b></div><div><i style="background:#b3261e"></i>dentro</div><div><i style="background:#e8710a"></i>0–500 m</div><div><i style="background:#f2c200"></i>500 m–1 km</div><div>Borde oscuro: colegio · borde granate y más grande: salud</div>`;
   if($("#k-eve").checked)h+=`<div style="margin-top:4px"><b>Inundaciones reportadas (noticias)</b></div>`+Object.entries({"detectado":"el radar la vio","no detectado":"el radar no la vio","fuera de alcance":"sierra, calles o quebradas: el radar no puede verla"}).map(([k,t])=>`<div><i style="background:${COL_VD[k]};border-radius:50%"></i>${t}</div>`).join("");
   if($("#k-pob").checked)h+=`<div style="margin-top:4px"><b>Población expuesta (relativa al máximo distrital)</b></div><div><i style="background:#fbb4b9"></i>&gt; 0</div><div><i style="background:#f768a1"></i>&gt; 5 %</div><div><i style="background:#c51b8a"></i>&gt; 20 %</div><div><i style="background:#7a0177"></i>&gt; 50 %</div>`;

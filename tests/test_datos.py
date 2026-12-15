@@ -32,6 +32,22 @@ def test_puntos_edificaciones_aparte(inund):
             assert len(pts) == e["edificaciones_puntos_n"] and all(-82 < x < -78 and -7 < y < -3 for x, y in pts), k
 
 
+def test_bloques_3d_coherentes(inund):
+    """Los contornos 3D coinciden con el índice y con el conteo de edificaciones dentro de la zona de 1 en 100 años."""
+    carpeta = DD / "bloques"
+    if not (carpeta / "indice.json").exists():
+        pytest.skip("bloques 3D aún no generados")
+    indice = json.load(open(carpeta / "indice.json", encoding="utf-8"))
+    dentro = 0
+    for u, d in indice.items():
+        j = json.load(open(carpeta / f"{u}.json", encoding="utf-8"))
+        assert j["n"] == d["n"] == len(j["b"]), u
+        assert all(r[0] in (0, 1, 2) and len(r) >= 9 and len(r) % 2 == 1 for r in j["b"]), u
+        dentro += sum(r[0] == 0 for r in j["b"])
+    ref = inund["eventos"]["rp100"]["edificaciones"]
+    assert abs(dentro - ref) / ref < 0.01, (dentro, ref)
+
+
 def test_area_estudio_cubre_los_distritos():
     """El contorno que encierra los mapas tiene la misma área que la suma de los 78 distritos."""
     import sys

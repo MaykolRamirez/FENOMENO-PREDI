@@ -135,6 +135,11 @@ table.tabla td.n{text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:900px){#i-mapa .i-capas{max-width:min(290px,calc(100vw - 64px))}}
 @media (max-width:700px){#i-mapa .i-ir{top:54px;left:12px;right:12px;flex-wrap:wrap}#i-mapa .i-ir button{white-space:nowrap;padding:5px 9px;font-size:12px}#i-mapa .i-capas{top:128px}}
 .i-ir{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:6px}
+/* Pantalla completa del mapa 3D (con reserva para iPhone, que no permite pantalla completa de un elemento) */
+.b-pc{position:absolute;right:12px;bottom:12px;z-index:4;display:flex;align-items:center;gap:6px;background:rgba(11,22,32,.88);color:#eef3f5;border:1px solid #2a3d4c;border-radius:8px;padding:7px 11px;font:600 13px/1 inherit;cursor:pointer}
+.b-pc:hover,.b-pc:focus-visible{background:#163247;border-color:#7fb4e0}
+.z-mapa:fullscreen{height:100vh;min-height:0}
+.z-mapa.pc-falsa{position:fixed;inset:0;z-index:9999;height:100dvh;min-height:0}
 .i-ir button{background:rgba(11,22,32,.85);border:1px solid #2a3d4c;color:#e8eef2;font:700 12.5px "Public Sans";padding:6px 11px;border-radius:999px;cursor:pointer}
 .i-big{font-family:Archivo;font-size:30px;font-weight:800;font-stretch:86%;line-height:1}
 .i-lista{font-size:12.5px;max-height:220px;overflow-y:auto;border:1px solid #1f3140;border-radius:8px}
@@ -390,6 +395,7 @@ body[data-vista=satelite] #selector,body[data-vista=mar] #selector,body[data-vis
         <label><input type="checkbox" data-c="eve"> <span style="color:#ff2d55">◆</span> Inundaciones reportadas (noticias)</label>
         <label><input type="checkbox" data-c="dis"> <span>▢</span> Solo límites de distritos</label>
       </details>
+      <button type="button" class="b-pc" id="i-pc" aria-pressed="false" title="Ver el mapa en pantalla completa (Esc para salir)">⛶ <span>Pantalla completa</span></button>
     </div>
     <div class="z-panel">
       <div class="eti">Evento</div>
@@ -1377,6 +1383,20 @@ function censoVista(){
   ${radarCenso(V)}`;
   el.hidden=false;
 }
+// Botón de pantalla completa para un mapa. Donde el navegador no la permite para un elemento (iPhone), lo agranda a toda la ventana.
+function pantallaCompleta(caja,boton){
+  if(!caja||!boton||boton.dataset.listo)return; boton.dataset.listo=1;
+  const txt=boton.querySelector("span"), nativa=!!(caja.requestFullscreen||caja.webkitRequestFullscreen);
+  const activa=()=>document.fullscreenElement===caja||document.webkitFullscreenElement===caja||caja.classList.contains("pc-falsa");
+  const pintar=()=>{const a=activa();boton.setAttribute("aria-pressed",a);boton.title=a?"Salir de pantalla completa (Esc)":"Ver el mapa en pantalla completa (Esc para salir)";if(txt)txt.textContent=a?"Salir":"Pantalla completa";window.dispatchEvent(new Event("resize"))};
+  boton.onclick=()=>{
+    if(activa()){if(caja.classList.contains("pc-falsa"))caja.classList.remove("pc-falsa");else(document.exitFullscreen||document.webkitExitFullscreen).call(document);pintar();return}
+    if(nativa){const p=(caja.requestFullscreen||caja.webkitRequestFullscreen).call(caja);if(p&&p.catch)p.catch(()=>{caja.classList.add("pc-falsa");pintar()})}
+    else{caja.classList.add("pc-falsa");pintar()}
+  };
+  document.addEventListener("fullscreenchange",pintar);document.addEventListener("webkitfullscreenchange",pintar);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&caja.classList.contains("pc-falsa")){caja.classList.remove("pc-falsa");pintar()}});
+}
 function inundacionesVista(){
   const IN=D.IN; const el=document.getElementById("i-mapa");
   if(!hayWebGL()){el.innerHTML=SIN_GPU;return}
@@ -1388,6 +1408,7 @@ function inundacionesVista(){
   document.querySelectorAll("#i-eventos button").forEach(b=>b.onclick=()=>{I3.ev=b.dataset.e;document.querySelectorAll("#i-eventos button").forEach(x=>x.setAttribute("aria-pressed",x===b));panelInund();capasInund()});
   document.querySelectorAll("#i-modos button").forEach(b=>b.onclick=()=>{I3.modo=b.dataset.m;document.querySelectorAll("#i-modos button").forEach(x=>x.setAttribute("aria-pressed",x===b));capasInund()});
   document.querySelectorAll("#i-capas input").forEach(c=>c.onchange=()=>{I3.capas[c.dataset.c]=c.checked;capasInund();if(c.dataset.c==="bloq")actualizarBloques()});
+  pantallaCompleta(el,document.getElementById("i-pc"));
   const volar=v=>I3.deck.setProps({initialViewState:{...VISTAS[v],transitionDuration:1600,transitionInterpolator:new deck.FlyToInterpolator()}});
   document.querySelectorAll(".i-ir button").forEach(b=>b.onclick=()=>volar(b.dataset.ir));
   I3.volarA=(lon,lat)=>I3.deck.setProps({initialViewState:{longitude:lon,latitude:lat,zoom:14,pitch:60,bearing:20,transitionDuration:1500,transitionInterpolator:new deck.FlyToInterpolator()}});

@@ -25,6 +25,9 @@ button{cursor:pointer}
 button.prim{background:var(--acento);color:#fff;border-color:var(--acento)}
 .cuerpo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr);gap:12px;padding:0 16px 16px}
 #mapa{height:72vh;min-height:420px;border:1px solid var(--borde);border-radius:10px}
+#mapa:fullscreen{height:100vh;min-height:0;border:0;border-radius:0}
+#mapa.pc-falsa{position:fixed!important;inset:0;z-index:9999;height:100dvh;min-height:0;border:0;border-radius:0}
+#mapa .b-pc{font-size:17px;line-height:30px;font-weight:700;text-decoration:none}
 .lado{display:flex;flex-direction:column;gap:12px;min-width:0}
 .caja{background:var(--panel);border:1px solid var(--borde);border-radius:10px;padding:12px}
 .caja h2{font-size:15px;margin:0 0 8px}
@@ -205,6 +208,21 @@ async function inicio(){
   const LIM=L.latLngBounds([-7.1,-82.3],[-2.6,-78.3]);
   mapa=L.map("mapa",{preferCanvas:true,zoomSnap:.5,minZoom:7,maxBounds:LIM,maxBoundsViscosity:1}).setView([-4.9,-80.5],8);
   L.control.scale({imperial:false,position:"bottomleft"}).addTo(mapa);
+  // Pantalla completa (debajo de + y −). En iPhone, que no la permite para un elemento, el mapa ocupa toda la ventana.
+  const PC=L.Control.extend({options:{position:"topleft"},onAdd(){
+    const caja=$("#mapa"), d=L.DomUtil.create("div","leaflet-bar"), b=L.DomUtil.create("a","b-pc",d);
+    b.href="#";b.setAttribute("role","button");b.textContent="⛶";
+    L.DomEvent.disableClickPropagation(d);
+    const activa=()=>document.fullscreenElement===caja||document.webkitFullscreenElement===caja||caja.classList.contains("pc-falsa");
+    const pintar=()=>{const a=activa();b.title=a?"Salir de pantalla completa (Esc)":"Pantalla completa (Esc para salir)";b.setAttribute("aria-label",b.title);b.setAttribute("aria-pressed",a);setTimeout(()=>mapa.invalidateSize(),60)};
+    b.onclick=e=>{e.preventDefault();
+      if(activa()){if(caja.classList.contains("pc-falsa"))caja.classList.remove("pc-falsa");else(document.exitFullscreen||document.webkitExitFullscreen).call(document);pintar();return}
+      const req=caja.requestFullscreen||caja.webkitRequestFullscreen;
+      if(req){const p=req.call(caja);if(p&&p.catch)p.catch(()=>{caja.classList.add("pc-falsa");pintar()})}else{caja.classList.add("pc-falsa");pintar()}};
+    document.addEventListener("fullscreenchange",pintar);document.addEventListener("webkitfullscreenchange",pintar);
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&caja.classList.contains("pc-falsa")){caja.classList.remove("pc-falsa");pintar()}});
+    pintar();return d}});
+  new PC().addTo(mapa);
   if(AREA&&AREA.features.length){
     // fuera de Tumbes y Piura, el mapa se oscurece; el contorno del área de estudio queda marcado
     const hueco=AREA.features[0].geometry.coordinates[0].map(([x,y])=>[y,x]);

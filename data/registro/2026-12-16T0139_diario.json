@@ -1,0 +1,108 @@
+{
+ "perfil": "diario",
+ "inicio": "2026-12-16T01:39-05:00",
+ "fin": "2026-12-16T01:46-05:00",
+ "pasos": [
+  {
+   "paso": "descargar_mar.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 404.3,
+   "salida_final": [
+    "Último día disponible: 2026-12-14. Faltan 1 de los últimos 20 días.",
+    "  coastwatch.p ncdcOisst21NrtAgg_LonPM180 -> HTTP 404: 'Error {\\n    code=404;\\n    message=\"Not Found: Currently unknown datasetID=ncdcOisst21NrtAgg_LonPM180\";\\n}\\n'",
+    "  upwell.pfeg. ncdcOisst21NrtAgg_LonPM180 -> HTTP 404: 'Error {\\n    code=404;\\n    message=\"Not Found: Currently unknown datasetID=ncdcOisst21NrtAgg_LonPM180\";\\n}\\n'",
+    "  coastwatch.p ncdcOisst21Agg_LonPM180 -> HTTP 404: 'Error {\\n    code=404;\\n    message=\"Not Found: Currently unknown datasetID=ncdcOisst21Agg_LonPM180\";\\n}\\n'",
+    "  upwell.pfeg. ncdcOisst21Agg_LonPM180 -> HTTP 404: 'Error {\\n    code=404;\\n    message=\"Not Found: Currently unknown datasetID=ncdcOisst21Agg_LonPM180\";\\n}\\n'",
+    "Histórico: 61 días guardados."
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "descargar_indicadores.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 2.0,
+   "salida_final": [
+    "noaa_semanal: 2363 filas",
+    "  icen: 921 filas"
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "descargar_zonas.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 3.0,
+   "salida_final": [
+    "Lluvia: 1036 filas",
+    "Caudal: 756 filas",
+    "  normal de caudal para 27 de 27 ríos",
+    "  normal de lluvia con 30 de 30 años"
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "construir.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 0.8,
+   "salida_final": [
+    "Histórico del mar: 61 días",
+    "  indices.json: 28 KB",
+    "  regiones.json: 21 KB",
+    "  mar.json: 134 KB",
+    "  resumen.json: 0 KB",
+    "  zonas.json: 50 KB"
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "aviso_lluvia.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 1.4,
+   "salida_final": [
+    "aviso: {'extremo': 20, 'fuerte': 42, 'normal': 16} · solo lluvia: {'extremo': 20, 'fuerte': 37, 'normal': 21} · motivo: {'lluvia': 43, 'caudal': 5, 'lluvia y caudal': 14} · caudal: ok {'Chira': ('normal', 1118.4, 1387.7), 'Piura': ('fuerte', 695.6, 305.9), 'Tumbes': ('normal', 538.5, 764.2)}"
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "noticias.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 1.9,
+   "salida_final": [
+    "RSS: 153 titulares",
+    "50 eventos (13 verificados); radar: {'detectado': 8, 'no detectado': 6, 'fuera de alcance': 19, 'sin pasada': 0, 'sin radar': 17}"
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "metadatos.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 0.2,
+   "salida_final": [
+    "  vigente        mar                último dato 2026-12-13",
+    "  vigente        nino12             último dato 2026-12-09",
+    "  rezagado       icen               último dato 2026-09",
+    "  estimado       lluvia             último dato 2026-12-15",
+    "  estimado       caudal             último dato 2026-12-15",
+    "  estimado       indice_provincial  último dato 2026-12-15",
+    "  vigente        vulnerabilidad     último dato 2019-12-31",
+    "Resumen: {'vigente': 9, 'rezagado': 1, 'no disponible': 0, 'estimado': 6}"
+   ],
+   "error_final": []
+  }
+ ],
+ "ok": true,
+ "fallidos": []
+}

@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-15T05:54-05:00",
- "hoy": "2026-12-15",
+ "generado": "2026-12-16T01:46-05:00",
+ "hoy": "2026-12-16",
  "fuentes": {
   "noticias": "Google Noticias (RSS), últimos 14 días, titulares con palabras de inundación y «Piura» o «Tumbes»; acumulados en data/eventos/noticias_registro.csv",
   "verificados": "data/eventos/catalogo_verificado.csv (revisión manual del equipo)",
@@ -9,12 +9,12 @@
  "aviso": "Los eventos de noticias son reportes de prensa ubicados automáticamente por el nombre del lugar: no están verificados ni equivalen a cifras oficiales (INDECI/COEN).",
  "resumen_radar": {
   "detectado": 8,
-  "no detectado": 8,
-  "fuera de alcance": 18,
+  "no detectado": 6,
+  "fuera de alcance": 19,
   "sin pasada": 0,
-  "sin radar": 15
+  "sin radar": 17
  },
- "n": 49,
+ "n": 50,
  "eventos": [
   {
    "id": "n-2026-12-13-sapillica",
@@ -41,9 +41,11 @@
     }
    ],
    "radar": {
-    "capa": null,
-    "veredicto": "sin radar",
-    "explicacion": "No hay una capa de radar calculada para esa fecha."
+    "capa": "Últimos 24 días",
+    "km2_a_3km": 0.0,
+    "pasadas_desde_la_noticia": [],
+    "veredicto": "fuera de alcance",
+    "explicacion": "Está a 1433 m de altura. El detector solo trabaja debajo de 250 m: en la sierra la sombra del relieve se confunde con agua y los ríos son más angostos que un píxel."
    }
   },
   {
@@ -73,7 +75,10 @@
    "radar": {
     "capa": "Últimos 24 días",
     "km2_a_3km": 0.0,
-    "pasadas_desde_la_noticia": [],
+    "pasadas_desde_la_noticia": [
+     "2026-12-11",
+     "2026-12-12"
+    ],
     "veredicto": "fuera de alcance",
     "explicacion": "Calles inundadas por lluvia: el radar no ve el agua entre casas y edificios."
    }
@@ -93,8 +98,14 @@
    "altura_m": 60,
    "precision": "lugar nombrado en la noticia",
    "tipo": "lluvia urbana",
-   "titulo": "Lluvias torrenciales inundan calles de Piura, Sullana y Catacaos",
+   "titulo": "Sullana vive una catástrofe tras intensas lluvias: mercado de Bellavista termina bajo el agua y se activan varias quebradas",
    "articulos": [
+    {
+     "titulo": "Sullana vive una catástrofe tras intensas lluvias: mercado de Bellavista termina bajo el agua y se activan varias quebradas",
+     "medio": "Infobae",
+     "fecha": "2026-12-10",
+     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOaTc4MnUteG5oNi0tU3JnTzgtR0FKbl82VmxEYnVUcVhwdUFwMVppcVowN0tWbHpZQWNCREVMVmdLaHlQX1ZtVnRSekQydkgyel9KUk1PQl9jWmFZT0hQT2czaHRFazlHRkxQLTZvdlJBRFEtb2VLUHBFWmJWbkNSN3pMUVZwZEpvOS1zbEo2Vmk4RTVmWlA2Y2NPdWlna20weDd0RkxLc3Nyem5TV0F6UnNMbEF4OEdZeU9MRlJEeG9FYXh2bzVtTk0zTktkOWU4OElqd1FhTmJaem9UbUpybTZKTldxWU1vWm1ZTzZTaW5qZXJwUmfSAZACQVVfeXFMT1JrRDV2RE00dkl6eTRfRW9RcDhDWjhVZlV6czBtUEY1ZVZuVkJZNWlTYjJlTWhuRzYwamU3bmc5bmxENnZGWWZfQTJpVGNYUmN0Ymh4RTlMNjFiQlB3Z0Uxbzh1a1VJYUs2MUhFYkVXeVZiekFwbU1Sem9TaE1XTmZtbmZ4UE9yVktuZWIwSGd5dWhycW5YWS15czNUMkRRdFNiVklRTFlYYzVldXRka1NrVG5GZjdiT2F2bGhOUUYyRm1pZ0RXbkIxZ2ZTVnpLYmJIQ3o4VmlqNUlFcGhUaVNBVzFPVTduNm9ScTJxVTJncEZtUU9fRlVlYWZkRXFxaEMxYTdXUXYtZ0pobTQ0NjA?oc=5"
+    },
     {
      "titulo": "Inundaciones severas en Sullana, Piura por intensas lluvias",
      "medio": "Infobae",
@@ -117,7 +128,10 @@
    "radar": {
     "capa": "Últimos 24 días",
     "km2_a_3km": 0.0,
-    "pasadas_desde_la_noticia": [],
+    "pasadas_desde_la_noticia": [
+     "2026-12-11",
+     "2026-12-12"
+    ],
     "veredicto": "fuera de alcance",
     "explicacion": "Calles inundadas por lluvia: el radar no ve el agua entre casas y edificios."
    }
@@ -155,9 +169,47 @@
    "radar": {
     "capa": "Últimos 24 días",
     "km2_a_3km": 0.0,
-    "pasadas_desde_la_noticia": [],
+    "pasadas_desde_la_noticia": [
+     "2026-12-11",
+     "2026-12-12"
+    ],
     "veredicto": "fuera de alcance",
     "explicacion": "Calles inundadas por lluvia: el radar no ve el agua entre casas y edificios."
+   }
+  },
+  {
+   "id": "n-2026-12-10-bellavista",
+   "origen": "noticias (automático)",
+   "fecha": "2026-12-10",
+   "fecha_fin": "2026-12-10",
+   "lugar": "Bellavista",
+   "ubigeo": "200602",
+   "distrito": "Bellavista",
+   "provincia": "Sullana",
+   "departamento": "Piura",
+   "lat": -4.8894,
+   "lon": -80.6744,
+   "altura_m": 63,
+   "precision": "lugar nombrado en la noticia",
+   "tipo": "activación de quebrada",
+   "titulo": "Sullana vive una catástrofe tras intensas lluvias: mercado de Bellavista termina bajo el agua y se activan varias quebradas",
+   "articulos": [
+    {
+     "titulo": "Sullana vive una catástrofe tras intensas lluvias: mercado de Bellavista termina bajo el agua y se activan varias quebradas",
+     "medio": "Infobae",
+     "fecha": "2026-12-10",
+     "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOaTc4MnUteG5oNi0tU3JnTzgtR0FKbl82VmxEYnVUcVhwdUFwMVppcVowN0tWbHpZQWNCREVMVmdLaHlQX1ZtVnRSekQydkgyel9KUk1PQl9jWmFZT0hQT2czaHRFazlHRkxQLTZvdlJBRFEtb2VLUHBFWmJWbkNSN3pMUVZwZEpvOS1zbEo2Vmk4RTVmWlA2Y2NPdWlna20weDd0RkxLc3Nyem5TV0F6UnNMbEF4OEdZeU9MRlJEeG9FYXh2bzVtTk0zTktkOWU4OElqd1FhTmJaem9UbUpybTZKTldxWU1vWm1ZTzZTaW5qZXJwUmfSAZACQVVfeXFMT1JrRDV2RE00dkl6eTRfRW9RcDhDWjhVZlV6czBtUEY1ZVZuVkJZNWlTYjJlTWhuRzYwamU3bmc5bmxENnZGWWZfQTJpVGNYUmN0Ymh4RTlMNjFiQlB3Z0Uxbzh1a1VJYUs2MUhFYkVXeVZiekFwbU1Sem9TaE1XTmZtbmZ4UE9yVktuZWIwSGd5dWhycW5YWS15czNUMkRRdFNiVklRTFlYYzVldXRka1NrVG5GZjdiT2F2bGhOUUYyRm1pZ0RXbkIxZ2ZTVnpLYmJIQ3o4VmlqNUlFcGhUaVNBVzFPVTduNm9ScTJxVTJncEZtUU9fRlVlYWZkRXFxaEMxYTdXUXYtZ0pobTQ0NjA?oc=5"
+    }
+   ],
+   "radar": {
+    "capa": "Últimos 24 días",
+    "km2_a_3km": 0.0,
+    "pasadas_desde_la_noticia": [
+     "2026-12-11",
+     "2026-12-12"
+    ],
+    "veredicto": "fuera de alcance",
+    "explicacion": "Quebrada activada: el agua corre por un cauce de pocos metros y dura horas; el radar (píxel de ~55 m, una pasada cada pocos días) no alcanza a verla."
    }
   },
   {
@@ -213,7 +265,9 @@
     "km2_a_3km": 0.0,
     "pasadas_desde_la_noticia": [
      "2026-12-08",
-     "2026-12-09"
+     "2026-12-09",
+     "2026-12-11",
+     "2026-12-12"
     ],
     "veredicto": "fuera de alcance",
     "explicacion": "Está a 2722 m de altura. El detector solo trabaja debajo de 250 m: en la sierra la sombra del relieve se confunde con agua y los ríos son más angostos que un píxel."
@@ -250,7 +304,9 @@
      "2026-12-05",
      "2026-12-06",
      "2026-12-08",
-     "2026-12-09"
+     "2026-12-09",
+     "2026-12-11",
+     "2026-12-12"
     ],
     "veredicto": "no detectado",
     "explicacion": "El radar no encontró agua abierta nueva cerca: la inundación pudo ser breve, angosta o dentro del poblado."
@@ -299,7 +355,9 @@
      "2026-12-05",
      "2026-12-06",
      "2026-12-08",
-     "2026-12-09"
+     "2026-12-09",
+     "2026-12-11",
+     "2026-12-12"
     ],
     "veredicto": "fuera de alcance",
     "explicacion": "Está a 332 m de altura. El detector solo trabaja debajo de 250 m: en la sierra la sombra del relieve se confunde con agua y los ríos son más angostos que un píxel."
@@ -337,7 +395,9 @@
      "2026-12-05",
      "2026-12-06",
      "2026-12-08",
-     "2026-12-09"
+     "2026-12-09",
+     "2026-12-11",
+     "2026-12-12"
     ],
     "veredicto": "no detectado",
     "explicacion": "El radar no encontró agua abierta nueva cerca: la inundación pudo ser breve, angosta o dentro del poblado."
@@ -369,7 +429,7 @@
    ],
    "radar": {
     "capa": "Últimos 24 días",
-    "km2_a_3km": 0.48,
+    "km2_a_3km": 0.52,
     "pasadas_desde_la_noticia": [
      "2026-11-29",
      "2026-11-30",
@@ -377,10 +437,12 @@
      "2026-12-05",
      "2026-12-06",
      "2026-12-08",
-     "2026-12-09"
+     "2026-12-09",
+     "2026-12-11",
+     "2026-12-12"
     ],
     "veredicto": "detectado",
-    "explicacion": "El radar marcó 0.48 km² de agua nueva a menos de 3 km (puede no ser exactamente el punto de la noticia)."
+    "explicacion": "El radar marcó 0.52 km² de agua nueva a menos de 3 km (puede no ser exactamente el punto de la noticia)."
    }
   },
   {
@@ -433,7 +495,7 @@
    ],
    "radar": {
     "capa": "Últimos 24 días",
-    "km2_a_3km": 0.06,
+    "km2_a_3km": 0.07,
     "pasadas_desde_la_noticia": [
      "2026-11-27",
      "2026-11-29",
@@ -442,10 +504,12 @@
      "2026-12-05",
      "2026-12-06",
      "2026-12-08",
-     "2026-12-09"
+     "2026-12-09",
+     "2026-12-11",
+     "2026-12-12"
     ],
     "veredicto": "detectado",
-    "explicacion": "El radar marcó 0.06 km² de agua nueva a menos de 3 km (puede no ser exactamente el punto de la noticia)."
+    "explicacion": "El radar marcó 0.07 km² de agua nueva a menos de 3 km (puede no ser exactamente el punto de la noticia)."
    }
   },
   {
@@ -490,7 +554,9 @@
      "2026-12-05",
      "2026-12-06",
      "2026-12-08",
-     "2026-12-09"
+     "2026-12-09",
+     "2026-12-11",
+     "2026-12-12"
     ],
     "veredicto": "fuera de alcance",
     "explicacion": "Está a 2722 m de altura. El detector solo trabaja debajo de 250 m: en la sierra la sombra del relieve se confunde con agua y los ríos son más angostos que un píxel."
@@ -568,7 +634,9 @@
      "2026-12-05",
      "2026-12-06",
      "2026-12-08",
-     "2026-12-09"
+     "2026-12-09",
+     "2026-12-11",
+     "2026-12-12"
     ],
     "veredicto": "fuera de alcance",
     "explicacion": "Calles inundadas por lluvia: el radar no ve el agua entre casas y edificios."
@@ -610,7 +678,9 @@
      "2026-12-05",
      "2026-12-06",
      "2026-12-08",
-     "2026-12-09"
+     "2026-12-09",
+     "2026-12-11",
+     "2026-12-12"
     ],
     "veredicto": "fuera de alcance",
     "explicacion": "Calles inundadas por lluvia: el radar no ve el agua entre casas y edificios."
@@ -653,7 +723,9 @@
      "2026-12-05",
      "2026-12-06",
      "2026-12-08",
-     "2026-12-09"
+     "2026-12-09",
+     "2026-12-11",
+     "2026-12-12"
     ],
     "veredicto": "fuera de alcance",
     "explicacion": "Está a 1183 m de altura. El detector solo trabaja debajo de 250 m: en la sierra la sombra del relieve se confunde con agua y los ríos son más angostos que un píxel."
@@ -709,7 +781,9 @@
      "2026-12-05",
      "2026-12-06",
      "2026-12-08",
-     "2026-12-09"
+     "2026-12-09",
+     "2026-12-11",
+     "2026-12-12"
     ],
     "veredicto": "fuera de alcance",
     "explicacion": "Calles inundadas por lluvia: el radar no ve el agua entre casas y edificios."
@@ -837,7 +911,7 @@
    ],
    "radar": {
     "capa": "Últimos 24 días",
-    "km2_a_3km": 0.06,
+    "km2_a_3km": 0.2,
     "pasadas_desde_la_noticia": [
      "2026-11-23",
      "2026-11-24",
@@ -849,10 +923,12 @@
      "2026-12-05",
      "2026-12-06",
      "2026-12-08",
-     "2026-12-09"
+     "2026-12-09",
+     "2026-12-11",
+     "2026-12-12"
     ],
     "veredicto": "detectado",
-    "explicacion": "El radar marcó 0.06 km² de agua nueva a menos de 3 km (puede no ser exactamente el punto de la noticia)."
+    "explicacion": "El radar marcó 0.20 km² de agua nueva a menos de 3 km (puede no ser exactamente el punto de la noticia)."
    }
   },
   {
@@ -941,7 +1017,9 @@
      "2026-12-05",
      "2026-12-06",
      "2026-12-08",
-     "2026-12-09"
+     "2026-12-09",
+     "2026-12-11",
+     "2026-12-12"
     ],
     "veredicto": "fuera de alcance",
     "explicacion": "Calles inundadas por lluvia: el radar no ve el agua entre casas y edificios."
@@ -986,7 +1064,9 @@
      "2026-12-05",
      "2026-12-06",
      "2026-12-08",
-     "2026-12-09"
+     "2026-12-09",
+     "2026-12-11",
+     "2026-12-12"
     ],
     "veredicto": "no detectado",
     "explicacion": "El radar no encontró agua abierta nueva cerca: la inundación pudo ser breve, angosta o dentro del poblado."
@@ -1018,7 +1098,7 @@
    ],
    "radar": {
     "capa": "Últimos 24 días",
-    "km2_a_3km": 0.06,
+    "km2_a_3km": 0.07,
     "pasadas_desde_la_noticia": [
      "2026-11-21",
      "2026-11-23",
@@ -1031,10 +1111,12 @@
      "2026-12-05",
      "2026-12-06",
      "2026-12-08",
-     "2026-12-09"
+     "2026-12-09",
+     "2026-12-11",
+     "2026-12-12"
     ],
     "veredicto": "detectado",
-    "explicacion": "El radar marcó 0.06 km² de agua nueva a menos de 3 km (puede no ser exactamente el punto de la noticia)."
+    "explicacion": "El radar marcó 0.07 km² de agua nueva a menos de 3 km (puede no ser exactamente el punto de la noticia)."
    }
   },
   {
@@ -1068,24 +1150,9 @@
     }
    ],
    "radar": {
-    "capa": "Últimos 24 días",
-    "km2_a_3km": 0.0,
-    "pasadas_desde_la_noticia": [
-     "2026-11-21",
-     "2026-11-23",
-     "2026-11-24",
-     "2026-11-26",
-     "2026-11-27",
-     "2026-11-29",
-     "2026-11-30",
-     "2026-12-03",
-     "2026-12-05",
-     "2026-12-06",
-     "2026-12-08",
-     "2026-12-09"
-    ],
-    "veredicto": "no detectado",
-    "explicacion": "El radar no encontró agua abierta nueva cerca: la inundación pudo ser breve, angosta o dentro del poblado."
+    "capa": null,
+    "veredicto": "sin radar",
+    "explicacion": "No hay una capa de radar calculada para esa fecha."
    }
   },
   {
@@ -1113,24 +1180,9 @@
     }
    ],
    "radar": {
-    "capa": "Últimos 24 días",
-    "km2_a_3km": 0.0,
-    "pasadas_desde_la_noticia": [
-     "2026-11-21",
-     "2026-11-23",
-     "2026-11-24",
-     "2026-11-26",
-     "2026-11-27",
-     "2026-11-29",
-     "2026-11-30",
-     "2026-12-03",
-     "2026-12-05",
-     "2026-12-06",
-     "2026-12-08",
-     "2026-12-09"
-    ],
-    "veredicto": "no detectado",
-    "explicacion": "El radar no encontró agua abierta nueva cerca: la inundación pudo ser breve, angosta o dentro del poblado."
+    "capa": null,
+    "veredicto": "sin radar",
+    "explicacion": "No hay una capa de radar calculada para esa fecha."
    }
   },
   {
@@ -1158,33 +1210,16 @@
     }
    ],
    "radar": {
-    "capa": "Últimos 24 días",
-    "km2_a_3km": 0.0,
-    "pasadas_desde_la_noticia": [
-     "2026-11-17",
-     "2026-11-18",
-     "2026-11-21",
-     "2026-11-23",
-     "2026-11-24",
-     "2026-11-26",
-     "2026-11-27",
-     "2026-11-29",
-     "2026-11-30",
-     "2026-12-03",
-     "2026-12-05",
-     "2026-12-06",
-     "2026-12-08",
-     "2026-12-09"
-    ],
-    "veredicto": "fuera de alcance",
-    "explicacion": "Calles inundadas por lluvia: el radar no ve el agua entre casas y edificios."
+    "capa": null,
+    "veredicto": "sin radar",
+    "explicacion": "No hay una capa de radar calculada para esa fecha."
    }
   },
   {
    "id": "n-2026-11-16-piura",
    "origen": "noticias (automático)",
    "fecha": "2026-11-16",
-   "fecha_fin": "2026-12-14",
+   "fecha_fin": "2026-12-15",
    "lugar": "Piura",
    "ubigeo": "200101",
    "distrito": "Piura",
@@ -2368,12 +2403,6 @@
      "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQbmx6Smttc2RnNXgzRloxZzZZcmdHdzdIX21nWEp0b0x3T0pkZWFNYWlqaGdNLVBhNEZXem5JdC12TDlRaHVfRjcwSWZFOFpGWXJISEpPR2NtX3dPNHh5czlSazF3RTdaWnhvV2N3SHd1S3VWd1c0SHRWV0hsYVIwdkMwMjk5T2VVWXRBVGhrVl9PR0dIZmVpcEdMdFk0TWpPMzhxRVUyREJoTS1nRENoWWp2VFhZZEpQY2xkYW00LTBxMEpnN0gxLWtiZEZtSXhDTEVLbThJNUZsNmF3bTVB0gH6AUFVX3lxTE9mR3U1WWE4ZGtLQ1o0MFNhWDFLUTZ4X0o1NjZDTmdLcnItTmZQUXgyU0haYTVBbEV4a244dUhDMzRhVDVFbE4wQ3IxMGRBczZwaFRSek5BcVpLWF93QXRzbnhXSzNEeVhSX0NwTEFSMHY5dUJYcWcwS2w1NDlUNEx4MGJUUG9HM0ZLSkNDMDBzMVBucGd1eWtjTzJ5b1V3T19ySnNRXzYxVXl1MG5uLXcxVDBtQndXX1FTd1dJR2owc2JxSEFmQUxScHF3Unl4Nk1Ea1lCWGVxR01uc0VFWjQxWlFPUUwxOXZ3am93bGkwcjZZd1RzTnFVNVE?oc=5"
     },
     {
-     "titulo": "¿Por qué Piura no logra evacuar las tormentas intensas y las cuencas ciegas agravan las inundaciones por precipitaciones?",
-     "medio": "Infobae",
-     "fecha": "2026-12-02",
-     "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQTlhUenItWkVKbGtBYTNJY2lWSjdaQnAxejhYcWp3Vjc3cE9zNXhRaENjOE9kRi1DQ09KT2JGNFdqUndZUjQ4T3d4aHFOVi1fdHVFM2RKdmFpR3VGY3Q4ZUljMlBvSGs0RTRhOVN5SURnSDZnTG82VmgzTF9DdVd2dS0wWjgzMndETmJPTEFWOHYxY0w1aXBfa0hCeGUtS1Y2SjVwVmtYdE41T0hSVndZZF96NW1oanpFemtsZlYyYmozTGtlZFZDdEtmZnd1UnJfTWNVR1RteHdNYndjLUIyZnNfT0hqWUpkeFFSOXViZ01fUdIBjAJBVV95cUxOZkN4ODRHLThsWUxIX0hHU0tLTy1FVnU3WXZMM2RBc0taZTEwRm56dTBnY1hXNnlJSkI1V0JkOGE1YTZzNFViQ3Bua01leXFMZll6UVgtelNWOGRDUWdhTzZSLU84LWlIRVF6ZU9Ma3NRUGpMdWNIcEZSY2dxdUNYQ0lwVWJUU2F2eXpUeThQVTVhb0J5WEJzc250bFIwVWFNakVOXzJDRVNHQXd3cXRKNm5ZcFhtaXJ2cWhXU0NsSFBGOEZONEFEci1hT0lXVEFSNExEWEtQajFIWFg4QkRaVjdSZVVwVEtZSHExOEltNWJ6eWRQNzZqa2hMdHE1ckd1ZGRaRzZFSTFBNkp4?oc=5"
-    },
-    {
      "titulo": "Ministro Belaúnde en exclusiva desde Piura: “Sistemas de drenaje no funcionaron a su máxima capacidad durante inundaciones”",
      "medio": "El Comercio Perú",
      "fecha": "2026-12-02",
@@ -2384,6 +2413,12 @@
      "medio": "El Peruano",
      "fecha": "2026-12-02",
      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQU1FDZ3oyQktVMDcwdm5WNWRraW94V1Biam1EMzZHeTdENEJ1R1diSGpWUTNkclhVcE5BUzNVRnd6Y29hNUFZNlZfWFZ5VGNwY1htS1UyVmxZSDBveHRodkstbnZGZmpfMUhteTZjUmp5dG11a0FjZ0NiSVB1elFGb0J5bzMzZkQzWWF0REt4TE5JNy03ZXRGUFI4ZGFZTHNMUW9peVBERHVfTHpGbWpCUHBJQzhCTVI0RVVoWjRKT3ZoNHBQV0U4?oc=5"
+    },
+    {
+     "titulo": "¿Por qué Piura no logra evacuar las tormentas intensas y las cuencas ciegas agravan las inundaciones por precipitaciones?",
+     "medio": "Infobae",
+     "fecha": "2026-12-02",
+     "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQTlhUenItWkVKbGtBYTNJY2lWSjdaQnAxejhYcWp3Vjc3cE9zNXhRaENjOE9kRi1DQ09KT2JGNFdqUndZUjQ4T3d4aHFOVi1fdHVFM2RKdmFpR3VGY3Q4ZUljMlBvSGs0RTRhOVN5SURnSDZnTG82VmgzTF9DdVd2dS0wWjgzMndETmJPTEFWOHYxY0w1aXBfa0hCeGUtS1Y2SjVwVmtYdE41T0hSVndZZF96NW1oanpFemtsZlYyYmozTGtlZFZDdEtmZnd1UnJfTWNVR1RteHdNYndjLUIyZnNfT0hqWUpkeFFSOXViZ01fUdIBjAJBVV95cUxOZkN4ODRHLThsWUxIX0hHU0tLTy1FVnU3WXZMM2RBc0taZTEwRm56dTBnY1hXNnlJSkI1V0JkOGE1YTZzNFViQ3Bua01leXFMZll6UVgtelNWOGRDUWdhTzZSLU84LWlIRVF6ZU9Ma3NRUGpMdWNIcEZSY2dxdUNYQ0lwVWJUU2F2eXpUeThQVTVhb0J5WEJzc250bFIwVWFNakVOXzJDRVNHQXd3cXRKNm5ZcFhtaXJ2cWhXU0NsSFBGOEZONEFEci1hT0lXVEFSNExEWEtQajFIWFg4QkRaVjdSZVVwVEtZSHExOEltNWJ6eWRQNzZqa2hMdHE1ckd1ZGRaRzZFSTFBNkp4?oc=5"
     },
     {
      "titulo": "Diputada de Ahora Nación cuestiona al fujimorismo por las inundaciones en Piura",
@@ -2878,16 +2913,16 @@
      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORkN5NkJISE1jak4yVjBsbVh2ZVNiNWgzNmptM3ZpNlNMZTVmVklyMkRsVXo4SF9RYXN0U3liWElWcDlxNzJ3dkpQbzZVWHhGTzdRM2NDZWgzY254ODNXbnMybDBCQ0ZYeWhrcEt5VGcxUzl1US1qejVYdFRVcHVheWJaV3pKa3lCUGhkdTdpNUJLU0xvck5od0g4OA?oc=5"
     },
     {
-     "titulo": "Vecinos de El Chilcal vuelven a perder sus pertenencias por aniegos tras intensa lluvia en Piura",
-     "medio": "RPP Noticias",
-     "fecha": "2026-12-10",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNczRTaWppVXpQMGRCSUpRR19mTVBmSm9VbC03UXFKajRGT3NNTDRFcHN1d3hESGQtWkxESVY0WTFhNE5lSUVMSGZJWEk5bEZhZ2RLOE5ZT1hBN2RPZ1cxdnRKWmtTdmpRYVd1SmFQNjVmbTd5LTNQeVJJZUFELVlTdjVTcU4wYzVhTFVDRnJZbHJkQUI0RHpPQTVHaTNhWFpwU3dDQjVkekp4ZlJLNXc?oc=5"
-    },
-    {
      "titulo": "Torrencial lluvia sorprende a Piura y deja calles inundadas desde la tarde",
      "medio": "Cosmos Televisión",
      "fecha": "2026-12-10",
      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNnU4ZDBPU3RQODBGSUhnUTZmZEotOENuUllXajZwM0EtSkhmTlFhRUlUeDNIZTlQZkpYTTVsNFNNYndsTmZlcW5iNi1WU0FxY19KdTFlRzNFM0RfSVhFWlJsN3BfVmM1WXZ4TWVOY0VaWjR6bDNsRG5uR1dKRFpqQ1VsMExrS2VMTUtfZEtreEFRTHlTbnp4bENPWG10MEhI?oc=5"
+    },
+    {
+     "titulo": "Vecinos de El Chilcal vuelven a perder sus pertenencias por aniegos tras intensa lluvia en Piura",
+     "medio": "RPP Noticias",
+     "fecha": "2026-12-10",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNczRTaWppVXpQMGRCSUpRR19mTVBmSm9VbC03UXFKajRGT3NNTDRFcHN1d3hESGQtWkxESVY0WTFhNE5lSUVMSGZJWEk5bEZhZ2RLOE5ZT1hBN2RPZ1cxdnRKWmtTdmpRYVd1SmFQNjVmbTd5LTNQeVJJZUFELVlTdjVTcU4wYzVhTFVDRnJZbHJkQUI0RHpPQTVHaTNhWFpwU3dDQjVkekp4ZlJLNXc?oc=5"
     },
     {
      "titulo": "Piura: militares son desplegados para atender zonas afectadas por inundaciones",
@@ -2956,12 +2991,6 @@
      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNTXlVb3VIZVlaVGZlbDZqWi13c0x2Z1FSZ0tiQll1MGlpSVJLd3ZVa3FjczhjR052UVZySU9OSG01eDg5X1BkZ1JMckE5cW9YZGF2cXNQbnFzQW1vdUVMaVB0RldNQnhQVzFPbGU4XzJuR25lRno5Z3RnSmtXc2k5NzNlWi1tMWdLWFF1dXQ3UzR0TURienpDWW9rcktyUk9sMjIzajV3UDZXd9IBrwFBVV95cUxOSjF0aXJuWEVXNXc5ZFN0ZjFoUWFsazVRTDNPWTF5d25GcTdCY2lFN3BMRlZ5dWI0RHc3UTBIUFJoUmZNanVxcjVQdXotVkFQa1YwUkt4YUxrdE5hLWFKVXdqTUtYLU1tb3gwcElwNlRkcGdXVGdoQ3JsMzBReGx5UDE3SVR6X29vcTJYMkllN1lKVGoxaHlaWHROX211ZnZFcnNBdHI5V2JQbTJwdlRB?oc=5"
     },
     {
-     "titulo": "Reportera de TV se quiebra en vivo por graves inundaciones en Piura: “Ha sido la peor lluvia que hemos soportado”",
-     "medio": "Infobae",
-     "fecha": "2026-12-11",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNc0sxZHlOMlRMRHgxcDlkNjN1d25FYTJ6VjRpUEp3c3hjZGx6b3ZQb2ZCaEhvNWVmWUVYZW1CekdSVmhjZ3EyUmRaQUsxY2pkTXA4NTJkRmJ2cFh3U1h3RHgtcW1HTXBWM0YxQWRDYUY1RzNyeVZQaXpRa3FjUzVMWUxwamR2ZzBaNndVUEZ3Z1ZWSGNBcGVWcU9Rc21iWnB3T3BpSEhOT1NDUVlCU281WWl4dXQ0dl9EZUdXZDVKRkVQYUNYSTBNbXlOcE9MSjZ20gHrAUFVX3lxTE03RkxvMS1OV0gtTC1tT3BXV2p2V3UtYzZjRGdXZ21LV1A5Qm8yaVRLNWdHRXZJSkVJUGJOTW9acUt2Yk5XcGc3UFpQVURsMGdvdTFHdDdWR0I5THVtb3AwMXRVMHdHLVR1LTFCMElCTWl4eC1TbDlHVHozY0NubVI5X2ZTRHNuWC1EdVd2YVlkNFJxQk9mWDJtOFJpN1ZqNGRzQng5Wjk2WG5hbGpELUVuRFM5TVc5aF9MR2dPQ1lZUmJZWGI2MG5hV25fZzQyWEQ3eXBtRDlsNzRHZUVtUHM0VTlXb0w4LXRaZzQ?oc=5"
-    },
-    {
      "titulo": "Piura: intensas lluvias inundan calles y dejan viviendas bajo el agua en diversas urbanizaciones",
      "medio": "RPP Noticias",
      "fecha": "2026-12-11",
@@ -2972,6 +3001,12 @@
      "medio": "Diario Correo",
      "fecha": "2026-12-11",
      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQQ0YzWlExeDFmQlFxZWlIQzdhX0dpWV9kUWZVVGtsNXVBZlMwOEpOZkNpb3JtRk54QUNzX3huczd6Q3pKd3VrSm5wQ0dKWFlFUC1HX0pvU2czY21CZDlhVnExeVViRG8wYmVqN0VoTmpjSDQ4TmVGeldwcG5wY19SWnNWbXFra0d3SWtTZndsTGF0NFFkNUJvdEFqeFRmSUVCZTl3QUhxUdIBuwFBVV95cUxPVi10QnhidGVWcjNkNGp2emVLR01fLXVEc0h6UGNUZTZBTG02WVR1czY1dW8yalgzZ01oZS1QVlZVV3NudjJGZ18xZlRMbE8yVjRBZ3ZLb096WDJEMkppUEdzVmQycmZqbE01TlpfOXpJcW14bnAwN196ak92YTFqQzR1eFJMSlVoZGZINWRHT3BMaHRaRFpsUGJGUVl4OTIyLThSY0xpamhBSk10TmZVd2lzLWNMancwREFz?oc=5"
+    },
+    {
+     "titulo": "Reportera de TV se quiebra en vivo por graves inundaciones en Piura: “Ha sido la peor lluvia que hemos soportado”",
+     "medio": "Infobae",
+     "fecha": "2026-12-11",
+     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNc0sxZHlOMlRMRHgxcDlkNjN1d25FYTJ6VjRpUEp3c3hjZGx6b3ZQb2ZCaEhvNWVmWUVYZW1CekdSVmhjZ3EyUmRaQUsxY2pkTXA4NTJkRmJ2cFh3U1h3RHgtcW1HTXBWM0YxQWRDYUY1RzNyeVZQaXpRa3FjUzVMWUxwamR2ZzBaNndVUEZ3Z1ZWSGNBcGVWcU9Rc21iWnB3T3BpSEhOT1NDUVlCU281WWl4dXQ0dl9EZUdXZDVKRkVQYUNYSTBNbXlOcE9MSjZ20gHrAUFVX3lxTE03RkxvMS1OV0gtTC1tT3BXV2p2V3UtYzZjRGdXZ21LV1A5Qm8yaVRLNWdHRXZJSkVJUGJOTW9acUt2Yk5XcGc3UFpQVURsMGdvdTFHdDdWR0I5THVtb3AwMXRVMHdHLVR1LTFCMElCTWl4eC1TbDlHVHozY0NubVI5X2ZTRHNuWC1EdVd2YVlkNFJxQk9mWDJtOFJpN1ZqNGRzQng5Wjk2WG5hbGpELUVuRFM5TVc5aF9MR2dPQ1lZUmJZWGI2MG5hV25fZzQyWEQ3eXBtRDlsNzRHZUVtUHM0VTlXb0w4LXRaZzQ?oc=5"
     },
     {
      "titulo": "Piura: Ejército despliega equipos de rescate tras huaico que afectó al caserío Pampa Verde",
@@ -2998,22 +3033,16 @@
      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPX1pTSUJ5ajFFOWhvV2NlUGlnRXZTVmphTDNEOW5IXzhQOGZEYUxWNFdKYXo3NUlPZTluWnV2Vm1fdHNudl8tQnlnS0wzRG13VkJpb1I4aEpST0dDRXpieWpfcUN5WXhvVzNrYWFfSFppWGNOSjVIcFVmMlJhcGpiVkhhQ1pqd2tpbkVjZVRWdmhBZHFFUk1Xd1g0c1c2eXdYcnpsSF91ZHBtSG0wNno5U3RiVXhxanhmR1F2SGZaSERYd0hsaWVZWDVQVXFtTVJC0gHrAUFVX3lxTE9vcWEyTjlvcW1BamxaN1A2QVkxV3lhNUFleVRzYlNsYUliY3RzT25jUTEyWVZrd1JQMWZGSF9VZVpVRjRzWUpKQ29HOXp0aWE3NFB3NFJraEJxU2RHRUo4dWh3b2NfaHpiZlQ3bUFwN0tpTlppWnJDMjhCVVNCYnJ0WmFZS3hDWi1sWDVQZjRGMGk4NmtOeUNMOGd3V3JFOGhjZ3o4dk5oLVV6RHZrRzBwRUt0QU5GZjY2NWUxQjRVT3hnYnhDQmNlb0JOYzRSbENrY0tGY3E0V0FSTXVqSktiMVgtbGdVWm1zcFE?oc=5"
     },
     {
+     "titulo": "Inundaciones en Perú: habitantes de Piura denuncian abandono estatal",
+     "medio": "teleSUR",
+     "fecha": "2026-12-11",
+     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQSmVQaDUwbHJ5bXlTTkNDbDB6b1NJV0RhcVRhbmlJaG5EQ1VUMU5reFRSZ3M5czdHZDhzTjBOVGlWTjlqQTNlNVlsTnMxS2ljOTJvX01KR3U2eW1pOGNrV2tmMTNHYTdFYmdEeUNlTXdJQU5wNmlFcDR2d0FDTFpiWGFQTDM?oc=5"
+    },
+    {
      "titulo": "Karla Schaefer propone crear una autoridad autónoma para enfrentar inundaciones en Piura",
      "medio": "Infobae",
      "fecha": "2026-12-11",
      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOMng2NERUNVM5c3hXTlI5ck9ZVmY0WDJHRmlLb0YzY2Q2TEd6eUtPdWQxZmJ4b0NqcG1sSVN0WjVMOTFGd1ktUW9fclZBMUxZUjZKcUUtNnFfMjE3ZUkxYjFkWEZPNVpRNTFmSktWS1VCLW1EaEsybldiOFQyN0xiejFGbkNtZzFuWnc5YmxOUnJKaFVsVWdxNElMME9LaWtmRGxpeWJBR0tMOWZoanhfaS1mTzFIbXdrbGo5bTIwYzBWVXRpY0FJUFhIdjVIdjlYZ3lB?oc=5"
-    },
-    {
-     "titulo": "Lluvias e inundaciones afectan Piura y causan conmoción durante reporte en vivo de América Noticias",
-     "medio": "Infobae",
-     "fecha": "2026-12-11",
-     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQYnczeU1WOWNDY0dLQXIzQ2lNc2NBQVFjSmdma1I0bDc3M05FT3FYRGwwbTdjNU9MQ3VvX2tVWmhNTWNHZ1Y1Q0pUVTlpNlFrbGdEc19GR1FxYXZGcnFfaENwdTl6RTBKTlJEaW5HNmk0Y3pqTVJENmJBYV9UUENHM3o1djJlU0xjQzhXR3BTUUt1YU5URlF3S3J6YnpuSUR2YjFGcU5USFpOVWRPVk9JNm45RGF6NDkzV2ZjNWJRbnpCVzlSZ0VpSHlqN3M3UUh0c0VtQXhYaU95RHRp?oc=5"
-    },
-    {
-     "titulo": "Piura soportó nueve horas de lluvia y reportan nuevas viviendas colapsadas",
-     "medio": "Canal N",
-     "fecha": "2026-12-11",
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMlBCRTlVejJYLXRYR0k3RnI2R3p1RUZobmUxZ2cxU01wMDR1WGRGQnRVZkJWcVdxU2RmSkFZcTJybWVEN0xnQ1VXSEhJNmM3c0pQUlVNRzNXRjIwdmwwa3NJQmo5RU1rajVhcmdnMlYzTjJQUzdwWFhlNXdFZlE5eGRXZlAyWk9xUGFicmdiLTk3S0pZaVdSemZuR0JrYV9xUHdhZF9DV0xOUDFVVUpLMS16MWZXczg0QXlhNkpwLU0?oc=5"
     },
     {
      "titulo": "Lluvias en Piura: Ministro Vinelli llegó a la región con maquinarias y motobombas para evacuar el agua que dejó zonas bajo dos metros de inundación",
@@ -3022,22 +3051,34 @@
      "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOcVZHNUFBZHhKZ3lFN1I2UVQxT0NqRGJ6OE5DT3pVQkx5UThNejlEdWVreHZINWpGczlDN2JQWnpPVDM3WnhGZEpDdjEwcmZtSG43VDRLcnhLVlk3STdrUHZoN01sbXRRdTJoRkFKREhkLW5heV8taDl1X1M5YVNfdHZWN0dfV2dPZHhsMWxpOVlfWE9LX1pDaTVVbm0xNllHSmY1bWJfcjBNQXlVSENOZGxQRkcxUEVMZnhSOFVVblVMUWhTLVljR1MwcENmMXZVUm5tZHJMdW82djg0ZmprUEVyX2g3RC05NTRKQWpFRFVESkRtVlltVzF5UmdZY2xBNE04MFVzLXlEd2tBRm0tSmZoX0dMZ9IBsAJBVV95cUxNeVRLNm82b0ZHLVlMS0hYcnY0Q21veExTLVplVGN6VGVxT3U2dzA5T3NHMHAzc0V4TEQtTWQySTMtUEtpMXJ0S1Qxc1FjMFJFekRMRlRpUk1xZlpkR1locUtQWUM1YzI3SHBlck1iVUJOU1dDWEtTUWRuVEpzSll5dnZQMWh6UW4ySl9UeHRQcmhpS01nYUt5VHdaQ2xZNkgwOVhmY0w2d2l5dy1wYlhZbFJMc0ZLR1VOd1RCZjZZb2xYMlhIblRlM0M0bG9ZelZmaFBmVkVid2lIUHA0RFdPeUh1ZUprREF3cUQxOURWMkljaXFRMGt6eDhBalBTN2xCTkJVVEVlOW8wUGdlaDhzQktfempFc0JNdEVvSG1DeFhOYl85UGlnYkZIeFFtS20w?oc=5"
     },
     {
-     "titulo": "Piura soporta lluvias extremas durante diez horas: calles y viviendas quedaron inundadas",
-     "medio": "tvperu.gob.pe",
+     "titulo": "Piura soportó nueve horas de lluvia y reportan nuevas viviendas colapsadas",
+     "medio": "Canal N",
      "fecha": "2026-12-11",
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOY0F6U0E4QmF1U095UlFPdEFzaFp0MUtWVEZPQTItX1JNN1pyd052b3BNYkdnRWtQLUJNMFZaMF9aTFlQUEMxRWpOZnRKQjhma2JwOXJUOVJ3TzhiVlVsbWZFblJkOTV1bnd1cDZ6SExVRjZDUWhyZU9rUERNcUpoem1RTEdhVHV0MjB6YXk0Zy03NWoxakRDbzFCY0VVY3U5YzdJb2FXcHRFRDUtNTB1MHMtN2FKRnlfX1d0amNDTzU?oc=5"
-    },
-    {
-     "titulo": "Piura amanece bajo el agua tras una noche de lluvias torrenciales: inundaciones alcanzan los dos metros y familias abandonan sus viviendas",
-     "medio": "Infobae",
-     "fecha": "2026-12-11",
-     "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPYnZfMno0YmZwOXJtdFVudEhBNFBFOGZhOWhJYzVaa3dUOUNmUUFzN0N2VWRCeUFHcFNXZkttelpIZjJJbHNOLUc1TFdaNF9XbUZFczUtb253ZDBVYkVpYmtfV0VJVF9MYkx5N3VIaHJwWGNHTVBabXR2d0NINU5YZkNQaTF3NUNDS29RQmltMkkxSWJNZ1o4amxjWThadGpoQjB0TWFPcVZWM21GQXB6MS1NU01PRmt5cjdsQUVxYTgyYkxJaGV2ekVycGtuelpqdFhRVWhUalFTT2U1X1JJcUNRdlpxZEw2SURJV1RDQ0NId3NJdi1uWWplcG5zTmlCNDJTQjEtTUVEUdIBpAJBVV95cUxNc2lNY0llb29ETDBGVFFQQnZpa1dIQ1VGb1p2cWVvdjFrTFBMaTRmUFB3d0VIZDRSWFlVamE2WjFIMERPYnFJRGZDZUROdnRXU09ha0FtUjU3TEJCNFJuUkxqclBhd0hVbkJFTGQyd1JOUGVIdHA1T0tmc1NNNUpyWFFSVXZxbXc1VGdWeXliSkR3ZTlDNlZPX0MyNWJNb05oN3BrajlrTk9yc3BXTzNDU0JwcWc2TG02UEtsVWFSX2tIY2dlRnh5REFOR0ZsNmpQMVI5ZVpRcFJIN3FUQnM2NGdMemg0RnVnNTIzUnBFQnQzMlZnLTVoMXUySjB6NlVqQWtaQ2VaSmJOcHQ3UjBkc1Ziczh2eTdkU1pxZDI5YjlPcjR2?oc=5"
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMlBCRTlVejJYLXRYR0k3RnI2R3p1RUZobmUxZ2cxU01wMDR1WGRGQnRVZkJWcVdxU2RmSkFZcTJybWVEN0xnQ1VXSEhJNmM3c0pQUlVNRzNXRjIwdmwwa3NJQmo5RU1rajVhcmdnMlYzTjJQUzdwWFhlNXdFZlE5eGRXZlAyWk9xUGFicmdiLTk3S0pZaVdSemZuR0JrYV9xUHdhZF9DV0xOUDFVVUpLMS16MWZXczg0QXlhNkpwLU0?oc=5"
     },
     {
      "titulo": "Piura soporta una de las tormentas más intensas y deja viviendas inundadas",
      "medio": "Diario Correo",
      "fecha": "2026-12-11",
      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPYk13bXozOV9USzA5MTI0N0NEQXRLNG10cEpfdzdlMHJlVlRCQmwyX3h0aW9YUmdMUDhhVnZPVzl1dnN5aHBnZ1RiT3JvbWZqLXBHUFAxZ2VwR2J4SVlGQ3FvUkNBY3laSHozbkY5b2dQLTQ3VXNpbnFtZkRYdmJ6eGNpWVNDWmN3NmNVVi1FTXpma0FhZExBTmRRUkc5bE9rQndZTlRZTzFSU0xNM2FMZ1NPUnNLRzZib0pPZm130gHSAUFVX3lxTFBCYkc5VmhoWVBnMndSeFZKa040MDltOFJCcnc2azl2czFRMUlEY3MyaGpQUG4tN3FMNjdHREs2WXJfdGN5emxaSWNvYVFReEY0d2RoMzFlbm95MDJQRnJkV1JRZWFsSC1UR3ZaRk1lQ3hLbEE2SXAwWGJUTnlFd1ZISTcydmtFRWVyTWY0MVVTa0tubHl2NW5lNmU3REMtdXRHVzdkcDlLNXpsdlVGb0FjSHRLS2RJeXR6a3NmQkhQY2RoNS1nb09KVzZtbS1Ic3k1dw?oc=5"
+    },
+    {
+     "titulo": "Piura soporta lluvias extremas durante diez horas: calles y viviendas quedaron inundadas",
+     "medio": "tvperu.gob.pe",
+     "fecha": "2026-12-11",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOY0F6U0E4QmF1U095UlFPdEFzaFp0MUtWVEZPQTItX1JNN1pyd052b3BNYkdnRWtQLUJNMFZaMF9aTFlQUEMxRWpOZnRKQjhma2JwOXJUOVJ3TzhiVlVsbWZFblJkOTV1bnd1cDZ6SExVRjZDUWhyZU9rUERNcUpoem1RTEdhVHV0MjB6YXk0Zy03NWoxakRDbzFCY0VVY3U5YzdJb2FXcHRFRDUtNTB1MHMtN2FKRnlfX1d0amNDTzU?oc=5"
+    },
+    {
+     "titulo": "Lluvias e inundaciones afectan Piura y causan conmoción durante reporte en vivo de América Noticias",
+     "medio": "Infobae",
+     "fecha": "2026-12-11",
+     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQYnczeU1WOWNDY0dLQXIzQ2lNc2NBQVFjSmdma1I0bDc3M05FT3FYRGwwbTdjNU9MQ3VvX2tVWmhNTWNHZ1Y1Q0pUVTlpNlFrbGdEc19GR1FxYXZGcnFfaENwdTl6RTBKTlJEaW5HNmk0Y3pqTVJENmJBYV9UUENHM3o1djJlU0xjQzhXR3BTUUt1YU5URlF3S3J6YnpuSUR2YjFGcU5USFpOVWRPVk9JNm45RGF6NDkzV2ZjNWJRbnpCVzlSZ0VpSHlqN3M3UUh0c0VtQXhYaU95RHRp?oc=5"
+    },
+    {
+     "titulo": "Piura amanece bajo el agua tras una noche de lluvias torrenciales: inundaciones alcanzan los dos metros y familias abandonan sus viviendas",
+     "medio": "Infobae",
+     "fecha": "2026-12-11",
+     "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPYnZfMno0YmZwOXJtdFVudEhBNFBFOGZhOWhJYzVaa3dUOUNmUUFzN0N2VWRCeUFHcFNXZkttelpIZjJJbHNOLUc1TFdaNF9XbUZFczUtb253ZDBVYkVpYmtfV0VJVF9MYkx5N3VIaHJwWGNHTVBabXR2d0NINU5YZkNQaTF3NUNDS29RQmltMkkxSWJNZ1o4amxjWThadGpoQjB0TWFPcVZWM21GQXB6MS1NU01PRmt5cjdsQUVxYTgyYkxJaGV2ekVycGtuelpqdFhRVWhUalFTT2U1X1JJcUNRdlpxZEw2SURJV1RDQ0NId3NJdi1uWWplcG5zTmlCNDJTQjEtTUVEUdIBpAJBVV95cUxNc2lNY0llb29ETDBGVFFQQnZpa1dIQ1VGb1p2cWVvdjFrTFBMaTRmUFB3d0VIZDRSWFlVamE2WjFIMERPYnFJRGZDZUROdnRXU09ha0FtUjU3TEJCNFJuUkxqclBhd0hVbkJFTGQyd1JOUGVIdHA1T0tmc1NNNUpyWFFSVXZxbXc1VGdWeXliSkR3ZTlDNlZPX0MyNWJNb05oN3BrajlrTk9yc3BXTzNDU0JwcWc2TG02UEtsVWFSX2tIY2dlRnh5REFOR0ZsNmpQMVI5ZVpRcFJIN3FUQnM2NGdMemg0RnVnNTIzUnBFQnQzMlZnLTVoMXUySjB6NlVqQWtaQ2VaSmJOcHQ3UjBkc1Ziczh2eTdkU1pxZDI5YjlPcjR2?oc=5"
     },
     {
      "titulo": "Lluvias vuelven a inundar viviendas en Piura y vecinos reportan fallas en motobombas",
@@ -3082,16 +3123,22 @@
      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPX1pTSUJ5ajFFOWhvV2NlUGlnRXZTVmphTDNEOW5IXzhQOGZEYUxWNFdKYXo3NUlPZTluWnV2Vm1fdHNudl8tQnlnS0wzRG13VkJpb1I4aEpST0dDRXpieWpfcUN5WXhvVzNrYWFfSFppWGNOSjVIcFVmMlJhcGpiVkhhQ1pqd2tpbkVjZVRWdmhBZHFFUk1Xd1g0c1c2eXdYcnpsSF91ZHBtSG0wNno5U3RiVXhxanhmR1F2SGZaSERYd0hsaWVZWDVQVXFtTVJC0gHrAUFVX3lxTE9vcWEyTjlvcW1BamxaN1A2QVkxV3lhNUFleVRzYlNsYUliY3RzT25jUTEyWVZrd1JQMWZGSF9VZVpVRjRzWUpKQ29HOXp0aWE3NFB3NFJraEJxU2RHRUo4dWh3b2NfaHpiZlQ3bUFwN0tpTlppWnJDMjhCVVNCYnJ0WmFZS3hDWi1sWDVQZjRGMGk4NmtOeUNMOGd3V3JFOGhjZ3o4dk5oLVV6RHZrRzBwRUt0QU5GZjY2NWUxQjRVT3hnYnhDQmNlb0JOYzRSbENrY0tGY3E0V0FSTXVqSktiMVgtbGdVWm1zcFE?oc=5"
     },
     {
+     "titulo": "Piura: vecinos de Los Polvorines reiteran pedido de ayuda tras inundaciones por intensas lluvias [VIDEO]",
+     "medio": "RPP Noticias",
+     "fecha": "2026-12-13",
+     "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxObWVTQ2FLSVpCRnpmWUs3WXo2bFlJTmswTkZvOUcyVGx5OEY2RktaekV2UkNleUYzTHZWaGhrWm9XS1ZqYTk4aDNsRVBtcnhldUlndC1oN1BrN1NwU3FtdkhiQnVDTGs1OEdUcU9KTUNhT242N3ltNWczSGJwZ0Nnc2tzWWlYLTByYndGNWFLX29aaVBjSWdZazNScnhrVzBPVWc0R3RNUU9kSzd6cmpMUTNBZ0RGOFJnOEowLTB0bFVXUVFpeU1tazExWW1nNlVTRVVSczRGMVVud3UxVkNMUW9ZVmFLREtmT1B2TGJsc0VrRjFMVzRaaUdWY2h1YzRYSC1Xb1FQWXA?oc=5"
+    },
+    {
      "titulo": "Piura: Moradores del A.H Tacalá protestan por inundaciones y piden ayuda",
      "medio": "Diario Correo",
      "fecha": "2026-12-13",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONXNid2MwWXZXeG0tOGxHcWNoNDVjOFduUy1uQXY4ZTVPWXNGQlhHcjBuQlFRX0p4YUNLM3Y4SC03dFhMRnVMZTJUVHM0Mk1qYnpJVjVRd0lUV2ZYcklzR1dyWXdVMTQ1dUlLR3JZOWNRaU1sc3BEbzF4UC0tS18wWWRoUV9uNjYwOTNEaWttUmg1WFUyc2taRmhLVWdYSXhlWnNKbGdaSlk1eW1hSUpuV3BDYzlkNFRo0gHMAUFVX3lxTFA1SnJyQXkxM0VpazBKVHZHMVBKbEtxRUpBWlVIeGcySVRLYUdla085M3VGazU2cmFPVmZrT1lQdElGZ08yLXo5Zkl6LTRrc2tHdlF1ZGxQcjB4N1RIVzV2TjAwVEZIdnpjV1ZRNEltN2VvWnlJOWZOdnc2dmhaZjNYLXFiZ1ZmbVpqMFBxZHpkTmRkYnN2Uk04LUU2S25UUERON29vZ2s4a0N5Rmx4TEFGOXNSNW9DelJ0OXZna2YtdklYM2lxWkJCYjhhZQ?oc=5"
     },
     {
-     "titulo": "Piura: vecinos de Los Polvorines reiteran pedido de ayuda tras inundaciones por intensas lluvias [VIDEO]",
-     "medio": "RPP Noticias",
-     "fecha": "2026-12-13",
-     "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxObWVTQ2FLSVpCRnpmWUs3WXo2bFlJTmswTkZvOUcyVGx5OEY2RktaekV2UkNleUYzTHZWaGhrWm9XS1ZqYTk4aDNsRVBtcnhldUlndC1oN1BrN1NwU3FtdkhiQnVDTGs1OEdUcU9KTUNhT242N3ltNWczSGJwZ0Nnc2tzWWlYLTByYndGNWFLX29aaVBjSWdZazNScnhrVzBPVWc0R3RNUU9kSzd6cmpMUTNBZ0RGOFJnOEowLTB0bFVXUVFpeU1tazExWW1nNlVTRVVSczRGMVVud3UxVkNMUW9ZVmFLREtmT1B2TGJsc0VrRjFMVzRaaUdWY2h1YzRYSC1Xb1FQWXA?oc=5"
+     "titulo": "Piura: Familias siguen afectadas por inundaciones",
+     "medio": "América TV",
+     "fecha": "2026-12-14",
+     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQOGRFYlhEMzRuQVJXUXhFX3hrX2t5X1BkaEpYZmVlVk8tN1I2cVZ0dk9QbEVjR0Q5cnI1TG5YUU9HRndoR29vRnZDeW15TDJ5MmVHUURBUWNTNEgyZTJPUDJLUTg4bXFFNk9VcEdDMVdvT0R4TlpMTGg5bW9FSFFfU1Q4X1l6cEJNVUdzcWU1ME50VGkyVEpPN3oxeVdOVTdIUzZhZ3pDZGtveUFmM0lOWHNn0gG3AUFVX3lxTE1pcTFfU05JMFAzWFNjTFljMjkyMGFJd2lSVGxzSXZTYkhEeXNFdE9Uc2EyWXhVbGhSNDE5X3l5VXJsQUtkSno4aDlNQ3lPZWRUY0RLbjdZZGwyT1dadVdqNmstRkdxaWRyRkVfaU16WW9WSlJOX0Nyc01nbzkzMUl3MFRRZk5Cb0MyQXJNNTRqRFRKUUI1RmFuZjl5c0ZOdk5JMkNGbHhyMXlIWm9oQUxrMXU1WUVRTQ?oc=5"
     },
     {
      "titulo": "Piura: Sectores de Los Polvorines continúan inundados tras lluvias del viernes",
@@ -3100,10 +3147,16 @@
      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNaGlyZjBIcU81ZTZrcE5xSDJ5eG9tYmNiTnBUNFlmTzlqU0pmaEg3RVlwRVNleXFTRFI4bmRhVU1ZMXJqSm9McElsUUFNdmx1aTQ5UVVlakx0Z011alpZbkJOU2N6SnY2Y0lLU095eVJkV2FhQjBMNldKcDhtM09TU1hfVnFoRlZmeGE2OVhUMTk0cHIzekFra2VPYThualU?oc=5"
     },
     {
-     "titulo": "Piura: Familias siguen afectadas por inundaciones",
-     "medio": "América TV",
+     "titulo": "Lluvias en Piura: rescatan cuerpo de adulta mayor tras huaico y familias sufren inundaciones",
+     "medio": "ATV.pe",
      "fecha": "2026-12-14",
-     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQOGRFYlhEMzRuQVJXUXhFX3hrX2t5X1BkaEpYZmVlVk8tN1I2cVZ0dk9QbEVjR0Q5cnI1TG5YUU9HRndoR29vRnZDeW15TDJ5MmVHUURBUWNTNEgyZTJPUDJLUTg4bXFFNk9VcEdDMVdvT0R4TlpMTGg5bW9FSFFfU1Q4X1l6cEJNVUdzcWU1ME50VGkyVEpPN3oxeVdOVTdIUzZhZ3pDZGtveUFmM0lOWHNn0gG3AUFVX3lxTE1pcTFfU05JMFAzWFNjTFljMjkyMGFJd2lSVGxzSXZTYkhEeXNFdE9Uc2EyWXhVbGhSNDE5X3l5VXJsQUtkSno4aDlNQ3lPZWRUY0RLbjdZZGwyT1dadVdqNmstRkdxaWRyRkVfaU16WW9WSlJOX0Nyc01nbzkzMUl3MFRRZk5Cb0MyQXJNNTRqRFRKUUI1RmFuZjl5c0ZOdk5JMkNGbHhyMXlIWm9oQUxrMXU1WUVRTQ?oc=5"
+     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9wUjFhQjV2ZERYX1FkWkEzSGFDV1BYVlRrYVQyMTFaSFYtc1cydmZVak1tWXhaZmdYNi05MFZBN3J5Z3Z5V0ZzakF1cXBsOEJtc0g5Q0JaSnV5Z01sMElSQkpicTI1a2VGVFBBWFlfVFU?oc=5"
+    },
+    {
+     "titulo": "El dengue se desborda en Piura ante escasez de agua y El Niño en su fase más crítica [FOTOS]",
+     "medio": "Norte Sostenible",
+     "fecha": "2026-12-15",
+     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNQ2VRcV8xYUtYNURzazFzYmVkRUIyYmMyMEJGUTYwM2l6UE02STYzVFI3bmxZcEpycm8yMEJWZjhLa3lGWDl2YVZNSkJvU1J1bzFCRy1qZEtMQ2p5aEh1N19ZbHQ2X3RTS1daQTRDYWV1NVBrc2d6YXBHc2gzOTZRMWJ6TGxtbGNhWmdudUxVUDhaUjBJSnlQaG1kN0ZySHB0OFAxN3FIeUloVFNrZlAxekVuY09STVpCMEVV?oc=5"
     }
    ],
    "radar": {

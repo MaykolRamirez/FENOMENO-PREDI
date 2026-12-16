@@ -8,6 +8,13 @@ on:
   workflow_run:
     workflows: ["Base para el modelo", "Inundaciones Tumbes y Piura"]
     types: [completed]
+  # también al subir cambios del paquete (así el release existe desde el primer push, sin pasos a mano)
+  push:
+    branches: [main]
+    paths:
+      - "src/paquete_qgis.py"
+      - "qgis/**"
+      - ".github/workflows/paquete_qgis.yml"
   workflow_dispatch:
 
 permissions:

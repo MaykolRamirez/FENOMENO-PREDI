@@ -77,6 +77,11 @@ def estilos() -> dict[str, QgsVectorLayer]:
     z = L["zona_inundable_100"] = capa("zona_inundable_100", "Zona inundable 1 en 100 años")
     azules = [(1, "158,202,225", "hasta 0,5 m"), (2, "66,146,198", "0,5 a 1,5 m"), (3, "33,113,181", "1,5 a 3 m"), (4, "8,48,107", "más de 3 m")]
     categorias(z, "clase", azules, lambda col: QgsFillSymbol.createSimple({"color": col + ",220", "outline_style": "no"}))
+    # cada edificación dentro de la zona de 1 en 100 años, por la profundidad del agua donde está (amarillo → vino)
+    e = L["edificaciones_profundidad"] = capa("edificaciones_profundidad", "Edificaciones según el agua (1 en 100 años)")
+    categorias(e, "clase_prof", [(1, "254,217,118", "hasta 0,5 m de agua"), (2, "253,141,60", "0,5 a 1,5 m"),
+                                 (3, "227,26,28", "1,5 a 3 m: sin lugar seco en un piso"), (4, "128,0,38", "más de 3 m")],
+               lambda c: QgsMarkerSymbol.createSimple({"name": "circle", "color": c, "outline_style": "no", "size": "1.3"}))
     z10 = L["zona_inundable_10"] = capa("zona_inundable_10", "Zona inundable 1 en 10 años")
     categorias(z10, "clase", azules, lambda col: QgsFillSymbol.createSimple({"color": col + ",220", "outline_style": "no"}))
     for n, t in [("agua_radar_2017", "Agua vista por radar: 2017"), ("agua_radar_2023", "Agua vista por radar: 2023"),
@@ -129,6 +134,8 @@ def proyecto(L: dict[str, QgsVectorLayer]) -> QgsProject:
     # de arriba (se dibuja encima) a abajo; el agua va sobre los distritos para que se siga viendo, como en el tablero
     grupos = [("Referencia", ["distrito_atlas", "departamentos", "provincias", "vias"], {"vias"}),
               ("Locales y noticias", ["salud", "colegios", "inundaciones_reportadas"], {"salud", "colegios", "inundaciones_reportadas"}),
+              # apagada al abrir: son ~150 000 puntos; se prende al acercarse a una ciudad
+              ("Edificaciones según el agua", ["edificaciones_profundidad"], {"edificaciones_profundidad"}),
               ("Zona inundable (JRC)", ["zona_inundable_100", "zona_inundable_10"], {"zona_inundable_10"}),
               ("Agua vista por radar (Sentinel-1)", ["agua_radar_reciente", "agua_radar_2023", "agua_radar_2017"],
                {"agua_radar_reciente", "agua_radar_2023", "agua_radar_2017"}),
@@ -183,13 +190,17 @@ def atlas(P: QgsProject, L: dict[str, QgsVectorLayer]) -> QgsPrintLayout:
           'Probabilidad de emergencia la semana del [% "semana" %]: [% "nivel" %] ([% "prob_pct" %] %)'
           '[% CASE WHEN "puesto_prioridad" IS NOT NULL THEN \' · puesto \' || "puesto_prioridad" || \' en la prioridad de la semana\' ELSE \'\' END %]',
           10.5, color="#33424d")
-    texto(212, 24, 78, 40,
+    texto(212, 24, 78, 48,
           'En la zona inundable de 1 en 100 años\n'
           'Superficie: [% format_number("km2_inundable_100", 1, \'es\') %] km²\n'
           'Viviendas censadas: [% format_number("viviendas_censo_100", 0, \'es\') %]\n'
           'Personas censadas: [% format_number("personas_censo_100", 0, \'es\') %]\n'
           'Edificaciones (satélite): [% format_number("edificaciones_100", 0, \'es\') %]\n'
-          'Colegios: [% format_number("colegios_dentro_100", 0) %] · Salud: [% format_number("salud_dentro_100", 0) %]', 8.5)
+          'Colegios: [% format_number("colegios_dentro_100", 0) %] · Salud: [% format_number("salud_dentro_100", 0) %]\n'
+          'Edificaciones según la profundidad del agua:\n'
+          '   hasta 0,5 m: [% format_number("edif_agua_hasta_0_5m", 0, \'es\') %]'
+          ' · 0,5 a 1,5 m: [% format_number("edif_agua_0_5_a_1_5m", 0, \'es\') %]\n'
+          '   más de 1,5 m: [% format_number("edif_agua_mas_1_5m", 0, \'es\') %] (sin lugar seco en 1 piso)', 8.5)
     ley = QgsLayoutItemLegend(lay)
     ley.setLinkedMap(m)
     ley.setLegendFilterByMapEnabled(True)      # solo lo que aparece en el mapa de cada página
@@ -206,8 +217,8 @@ def atlas(P: QgsProject, L: dict[str, QgsVectorLayer]) -> QgsPrintLayout:
     ley.setSymbolHeight(3.2)
     ley.setSymbolWidth(5.5)
     ley.setWrapString("¦")
-    ley.attemptMove(QgsLayoutPoint(212, 62, MM))
-    ley.attemptResize(QgsLayoutSize(78, 104, MM))
+    ley.attemptMove(QgsLayoutPoint(212, 72, MM))
+    ley.attemptResize(QgsLayoutSize(78, 95, MM))
     ley.setResizeToContents(False)
     # sin el mapa base en la leyenda (leyenda manual: si se sincroniza con el proyecto, el mapa base vuelve)
     if hasattr(ley, "setSyncMode"):

@@ -110,6 +110,7 @@ Si mueves uno solo, las capas aparecen con un signo de advertencia y sin datos.<
   <tr><td><code>edificaciones_100</code></td><td>Edificaciones vistas por satélite (Google Open Buildings) en esa zona. Incluye cualquier construcción, no solo viviendas.</td></tr>
   <tr><td><code>colegios_dentro_100</code>, <code>salud_dentro_100</code></td><td>Colegios y establecimientos de salud dentro de la zona (y <code>_500m_</code>: a menos de 500 m).</td></tr>
   <tr><td><code>km2_inundable_100</code></td><td>Superficie del distrito dentro de esa zona, en km².</td></tr>
+  <tr><td><code>edif_agua_hasta_0_5m</code>, <code>edif_agua_0_5_a_1_5m</code>, <code>edif_agua_1_5_a_3m</code>, <code>edif_agua_mas_3m</code></td><td>Edificaciones dentro de la zona de 1 en 100 años según la <b>profundidad del agua</b> donde están. <code>edif_agua_mas_1_5m</code> suma las dos últimas: con más de 1,5 m de agua, una casa de un piso no deja un lugar seco donde refugiarse.</td></tr>
   <tr><td>terminados en <code>_10</code></td><td>Lo mismo para una crecida de 1 en 10 años (más frecuente y más pequeña).</td></tr>
   <tr><td><code>viv_precarias_100</code>, <code>pct_ninos_mayores_100</code>, <code>pobreza_pct</code></td><td>Viviendas de material precario, % de niños menores de 5 y adultos de 65 o más, y pobreza del distrito.</td></tr>
 </table>
@@ -127,6 +128,18 @@ Si mueves uno solo, las capas aparecen con un signo de advertencia y sin datos.<
 <figcaption>La tabla de atributos: una fila por distrito y una columna por dato. Se desplaza hacia la derecha para ver el resto.</figcaption></figure>
 <div class="caja"><b>Mostrar solo algunos distritos en el mapa:</b> clic derecho en la capa → «Filtrar…» y escribe una condición, por ejemplo
 <code>"nivel_orden" = 1</code> (solo el nivel más alto). Para quitar el filtro, borra la condición.</div>
+
+<h3>¿Hasta dónde le llegaría el agua a cada casa?</h3>
+<p>No es lo mismo 20 cm de agua que 1,5 m. La capa <b>«Edificaciones según el agua (1 en 100 años)»</b> (grupo del mismo nombre, apagada al abrir)
+muestra cada edificación de la zona inundable como un punto: amarillo hasta 0,5 m, naranja de 0,5 a 1,5 m, rojo de 1,5 a 3 m y
+vino con más de 3 m. Préndela <b>después de acercarte a una ciudad</b>: son unos 150 000 puntos.</p>
+<ul>
+  <li>Para contar por distrito, usa los campos <code>edif_agua_…</code> de la tabla de distritos (también salen en cada página del Atlas).</li>
+  <li>Para ver solo las más afectadas: clic derecho en la capa → «Filtrar…» → <code>"prof_m" &gt; 1.5</code>.</li>
+</ul>
+<div class="aviso"><b>Ojo con estas cifras.</b> La profundidad es la del mapa de JRC en celdas de unos 90 m, no una medida de cada casa,
+y ese mapa <b>no considera diques ni defensas ribereñas</b>. Donde hay defensas (por ejemplo, junto al río Piura en Castilla y Piura)
+la profundidad real puede ser mucho menor. Úsalas para comparar zonas y decidir dónde mirar primero, no como el agua que tendrá cada vivienda.</div>
 
 <h2>7. Medir distancias y áreas</h2>
 <ul>

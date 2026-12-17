@@ -71,7 +71,48 @@ def niveles(P: dict) -> dict:
     return {"orden": f, "nombres": nom, "modo": modo}
 
 
-def distritos() -> gpd.GeoDataFrame:
+def clase_prof(p: float) -> int:
+    """Mismos cortes que la zona inundable de JRC (PROFUNDIDAD)."""
+    return 1 if p <= 0.5 else 2 if p <= 1.5 else 3 if p <= 3 else 4
+
+
+def edificaciones_profundidad() -> gpd.GeoDataFrame | None:
+    """Cada edificación dentro de la zona de 1 en 100 años, con la profundidad del agua en ese punto.
+
+    Sale de dashboard/data/bloques/<ubigeo>.json (src/bloques_3d.py): [clase, prof_dm, area_m2, x0, y0, dx1, dy1, ...]
+    en cienmilésimas de grado; clase 0 = dentro. El punto es el centro de los vértices del contorno. La profundidad
+    es la de la celda de JRC (~90 m) donde cae la edificación: un valor de la zona, no una medida de esa casa.
+    """
+    carpeta = DASH_DATA / "bloques"
+    if not (carpeta / "indice.json").exists():
+        return None
+    filas = []
+    for f in sorted(carpeta.glob("*.json")):
+        if f.name == "indice.json":
+            continue
+        u = f.stem
+        for b in json.loads(f.read_text(encoding="utf-8"))["b"]:
+            if b[0] != 0 or b[1] <= 0:
+                continue
+            xs, ys, x, y = [], [], 0, 0
+            for i in range(3, len(b) - 1, 2):
+                x += b[i]
+                y += b[i + 1]
+                xs.append(x)
+                ys.append(y)
+            p = b[1] / 10
+            c = clase_prof(p)
+            filas.append((u, round(p, 1), c, PROFUNDIDAD[c], b[2], sum(xs) / len(xs) / 1e5, sum(ys) / len(ys) / 1e5))
+    if not filas:
+        return None
+    df = pd.DataFrame(filas, columns=["ubigeo", "prof_m", "clase_prof", "profundidad", "area_m2", "lon", "lat"])
+    return gpd.GeoDataFrame(df.drop(columns=["lon", "lat"]), geometry=gpd.points_from_xy(df["lon"], df["lat"]), crs=SRC)
+
+
+EDIF_PROF = {1: "edif_agua_hasta_0_5m", 2: "edif_agua_0_5_a_1_5m", 3: "edif_agua_1_5_a_3m", 4: "edif_agua_mas_3m"}
+
+
+def distritos(edif: gpd.GeoDataFrame | None = None) -> gpd.GeoDataFrame:
     g = gpd.read_file(DASH_DATA / "distritos_tumbes_piura.geojson")[["ubigeo", "departamento", "provincia", "distrito", "geometry"]]
     IN, P, CEN, PR = leer("inundacion.json"), leer("prediccion_semanal.json"), leer("viviendas_censo.json"), leer("prioridades.json")
     filas = {}
@@ -96,6 +137,12 @@ def distritos() -> gpd.GeoDataFrame:
                 r["pct_ninos_mayores_100"] = d.get("pct_fragiles")
     for u, d in ((PR or {}).get("distritos") or {}).items():
         filas.setdefault(u, {})["pobreza_pct"] = d.get("pobreza_pct")
+    if edif is not None:
+        cuenta = edif.groupby(["ubigeo", "clase_prof"]).size()
+        for (u, c), n in cuenta.items():
+            filas.setdefault(u, {})[EDIF_PROF[c]] = int(n)
+        for u, r in filas.items():
+            r["edif_agua_mas_1_5m"] = r.get(EDIF_PROF[3], 0) + r.get(EDIF_PROF[4], 0)
     if P and P.get("distritos"):
         N = niveles(P)
         per = {u: (r.get("personas_censo_100") or 0) for u, r in filas.items()}
@@ -113,7 +160,7 @@ def distritos() -> gpd.GeoDataFrame:
     extra = pd.DataFrame.from_dict(filas, orient="index").rename_axis("ubigeo").reset_index()
     g = g.merge(extra, on="ubigeo", how="left")
     for c in g.columns:
-        if c.startswith(("km2", "personas", "edificaciones", "viviendas", "colegios", "salud", "viv_")):
+        if c.startswith(("km2", "personas", "edificaciones", "viviendas", "colegios", "salud", "viv_", "edif_")):
             g[c] = g[c].fillna(0)
     return g
 
@@ -170,8 +217,14 @@ def departamentos() -> gpd.GeoDataFrame:
 
 def capas() -> dict[str, gpd.GeoDataFrame | None]:
     prov = gpd.read_file(DATA / "provincias.geojson")
+    edif = edificaciones_profundidad()
+    if edif is not None:
+        nombres = gpd.read_file(DASH_DATA / "distritos_tumbes_piura.geojson")[["ubigeo", "distrito"]]
+        edif = edif.merge(nombres, on="ubigeo", how="left")[["ubigeo", "distrito", "prof_m", "clase_prof", "profundidad",
+                                                              "area_m2", "geometry"]]
     return {
-        "distritos": distritos(),
+        "distritos": distritos(edif),
+        "edificaciones_profundidad": edif,
         "zona_inundable_100": zona("capa_rp100.geojson", False),
         "zona_inundable_10": zona("capa_rp10.geojson", False),
         "agua_radar_2017": zona("capa_2017.geojson", True),
@@ -204,6 +257,12 @@ para medir áreas o distancias use UTM 17S, EPSG:32717)
 - distritos: los 78 distritos del INEI con la probabilidad de emergencia de la
   semana (prob_semana, nivel, puesto_prioridad), población y viviendas censadas en
   la zona inundable (Censos 2025), edificaciones, colegios y salud expuestos.
+  Los campos edif_agua_* cuentan las edificaciones dentro de la zona de 1 en 100 años
+  según la profundidad del agua donde están (hasta 0,5 m; 0,5 a 1,5 m; 1,5 a 3 m;
+  más de 3 m; y edif_agua_mas_1_5m, la suma de las dos últimas).
+- edificaciones_profundidad: cada una de esas edificaciones como punto, con prof_m.
+  Con más de 1,5 m de agua, una casa de un piso no deja un lugar seco donde refugiarse.
+  La profundidad es la de la zona (celdas de ~90 m de JRC), no una medida de cada casa.
 - zona_inundable_100 y zona_inundable_10: zona inundable de JRC por profundidad.
 - agua_radar_2017, agua_radar_2023, agua_radar_reciente: agua vista por Sentinel-1.
 - colegios y salud: todos los locales, con su situación frente a la zona de 1 en 100 años.

@@ -126,3 +126,7 @@ fecha,etiqueta,archivo,bytes,sha256,cambio
 2026-12-15T06:47-05:00,impacto,dashboard/data/descargas/exposicion_distritos.csv,32439,9ecbda2e466b7f7a31f9d6d49e5e5a3008495bf57d5bb15883d9530bec47c996,modificado
 2026-12-15T06:47-05:00,panel,dashboard/data/descargas/panel_distritos.csv,66800,505b47b42fdb0129e662cc559dc912682f82b77b30c83003fe939675def1b97c,igual
 2026-12-15T06:47-05:00,panel,dashboard/data/panel_distritos.json,110822,91c814a7b0cf70c58f11ae60e77dd863698726535d7a4f208fe6bde9ad7c798c,modificado
+2026-12-17T14:30-05:00,impacto,dashboard/data/inundacion.json,1424819,86da95b928d530360e19497d494c46b60c8650f6fe6470a587fde7f84fc4f245,modificado
+2026-12-17T14:30-05:00,impacto,dashboard/data/descargas/exposicion_distritos.csv,32446,140bfc691d5d62837ba26a61cc728f7f623c29ee942c417ba389333b1f34b246,modificado
+2026-12-17T14:30-05:00,panel,dashboard/data/descargas/panel_distritos.csv,66800,505b47b42fdb0129e662cc559dc912682f82b77b30c83003fe939675def1b97c,igual
+2026-12-17T14:30-05:00,panel,dashboard/data/panel_distritos.json,110822,4293e086622868af6469193b51f0873e40439fd15e0ed3a736b79f3406220d66,modificado

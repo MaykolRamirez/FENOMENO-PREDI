@@ -1,5 +1,5 @@
 {
- "calculado": "2026-12-15T06:47-05:00",
+ "calculado": "2026-12-17T14:30-05:00",
  "1_anillos_rp100": {
   "recalculado": {
    "colegios": {
@@ -47,11 +47,11 @@
     "personas_suma_departamentos": 57
    },
    "vivo": {
-    "edificaciones_total": 75,
-    "edificaciones_suma_departamentos": 75,
+    "edificaciones_total": 101,
+    "edificaciones_suma_departamentos": 101,
     "edificaciones_sin_distrito": 0,
-    "personas_total": 89,
-    "personas_suma_departamentos": 88
+    "personas_total": 142,
+    "personas_suma_departamentos": 142
    },
    "rp10": {
     "edificaciones_total": 108231,
@@ -175,47 +175,47 @@
    "fraccion_bruta_en_poligonos_distritales": 0.183
   },
   "vivo": {
-   "km2_mancha": 612.5,
-   "edificaciones": 75,
-   "personas": 89,
+   "km2_mancha": 650.0,
+   "edificaciones": 101,
+   "personas": 142,
    "qa": {
-    "km2_deteccion_bruta_caja": 1887.8,
+    "km2_deteccion_bruta_caja": 2082.5,
     "km2_agua_permanente_tierra": 99.5,
-    "km2_tras_mascara_tierra_y_limpieza": 612.5,
-    "fraccion_retenida": 0.324,
+    "km2_tras_mascara_tierra_y_limpieza": 650.0,
+    "fraccion_retenida": 0.312,
     "umbral_db": -17.0,
     "caida_db": 3.0,
     "compuesto_evento": "minimo",
     "referencia": [
      "2026-08-01",
-     "2026-11-20"
+     "2026-11-22"
     ],
     "referencia_solapa_evento": false
    },
-   "imagenes": 14,
+   "imagenes": 15,
    "primera_y_ultima_imagen": [
-    "2026-11-21",
-    "2026-12-12"
+    "2026-11-23",
+    "2026-12-17"
    ],
    "top5_distritos_por_km2": [
     {
-     "Sechura": 541.4
+     "Sechura": 574.61
     },
     {
-     "La Brea": 37.15
+     "La Brea": 38.83
     },
     {
-     "Vichayal": 18.01
+     "Vichayal": 19.27
     },
     {
-     "Colán": 5.82
+     "Colán": 6.44
     },
     {
-     "Cristo Nos Valga": 2.41
+     "Cristo Nos Valga": 2.57
     }
    ],
    "fraccion_en_sechura": 0.884,
-   "fraccion_bruta_en_poligonos_distritales": 0.327
+   "fraccion_bruta_en_poligonos_distritales": 0.315
   }
  },
  "5_poblacion": {

@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-17T13:30-05:00",
+ "generado": "2026-12-17T14:30-05:00",
  "hoy": "2026-12-17",
  "resumen_estado": {
   "vigente": 9,
@@ -179,10 +179,10 @@
    "version": "RTC (Planetary Computer)",
    "naturaleza": "observado (derivado)",
    "periodo": [
-    "2026-11-21",
-    "2026-12-15"
+    "2026-11-23",
+    "2026-12-17"
    ],
-   "dato_mas_reciente": "2026-12-12",
+   "dato_mas_reciente": "2026-12-17",
    "tolerancia_dias": 12,
    "frecuencia": "lunes y jueves",
    "metodo": "Detección de cambios VV; máscaras de agua permanente, altura > 250 m, pendiente > 5°, manchas < 5 px.",
@@ -196,7 +196,6 @@
    "estado": "vigente",
    "archivo": "capa_vivo.geojson",
    "imagenes": [
-    "2026-11-21",
     "2026-11-23",
     "2026-11-24",
     "2026-11-26",
@@ -209,10 +208,12 @@
     "2026-12-08",
     "2026-12-09",
     "2026-12-11",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-15",
+    "2026-12-17"
    ],
-   "imagenes_referencia": 66,
-   "calculado": "2026-12-15T06:47-05:00"
+   "imagenes_referencia": 67,
+   "calculado": "2026-12-17T14:29-05:00"
   },
   {
    "id": "poblacion",

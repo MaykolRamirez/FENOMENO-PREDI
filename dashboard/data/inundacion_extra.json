@@ -68,13 +68,13 @@
     "Piura": 14,
     "Tumbes": 0
    },
-   "cultivo_ha": 145,
+   "cultivo_ha": 148,
    "vias_km": {
-    "Terciaria": 9.3,
+    "Terciaria": 9.6,
     "Primaria": 4.1,
-    "Secundaria": 1.9
+    "Secundaria": 2.1
    },
-   "vias_km_total": 15.3,
+   "vias_km_total": 15.8,
    "puentes": 2,
    "puentes_nombres": [
     "Antigua Carretera Panamericana Norte"

@@ -2,16 +2,14 @@
  "evento": "vivo",
  "nombre": "Últimos 24 días",
  "periodo": [
-  "2026-11-27",
-  "2026-12-21"
+  "2026-11-30",
+  "2026-12-24"
  ],
  "referencia": [
   "2026-08-01",
-  "2026-11-26"
+  "2026-11-29"
  ],
  "imagenes_evento": [
-  "2026-11-27",
-  "2026-11-29",
   "2026-11-30",
   "2026-12-03",
   "2026-12-05",
@@ -23,7 +21,9 @@
   "2026-12-15",
   "2026-12-17",
   "2026-12-18",
-  "2026-12-20"
+  "2026-12-20",
+  "2026-12-21",
+  "2026-12-23"
  ],
  "imagenes_referencia": [
   "2026-08-01",
@@ -95,17 +95,19 @@
   "2026-11-21",
   "2026-11-23",
   "2026-11-24",
-  "2026-11-26"
+  "2026-11-26",
+  "2026-11-27",
+  "2026-11-29"
  ],
- "km2": 2166.4,
+ "km2": 3045.2,
  "resolucion_grados": 0.0005,
  "metodo": "Sentinel-1 RTC VV, detección de cambios",
  "umbral_db": -17.0,
  "umbral_modo": "fijo",
- "umbral_otsu_diagnostico": -15.390625,
+ "umbral_otsu_diagnostico": -16.015625,
  "caida_db": 3.0,
  "compuesto_evento": "minimo",
  "polarizacion": "VV",
  "agua_permanente": "JRC Global Surface Water, ocurrencia >= 75 %",
- "calculado": "2026-12-21T17:28-05:00"
+ "calculado": "2026-12-24T15:24-05:00"
 }

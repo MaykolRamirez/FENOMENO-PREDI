@@ -1,0 +1,105 @@
+{
+ "perfil": "diario",
+ "inicio": "2026-12-30T15:19-05:00",
+ "fin": "2026-12-30T15:19-05:00",
+ "pasos": [
+  {
+   "paso": "descargar_mar.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 0.9,
+   "salida_final": [
+    "Último día disponible: 2026-12-29. Faltan 2 de los últimos 20 días.",
+    "  ncdcOisst21NrtAgg_LonPM180: 2 días, 1388 celdas",
+    "Histórico: 77 días guardados."
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "descargar_indicadores.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 2.1,
+   "salida_final": [
+    "noaa_semanal: 2365 filas",
+    "  icen: 922 filas"
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "descargar_zonas.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 2.4,
+   "salida_final": [
+    "Lluvia: 1036 filas",
+    "Caudal: 756 filas",
+    "  normal de caudal para 27 de 27 ríos",
+    "  normal de lluvia con 30 de 30 años"
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "construir.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 0.6,
+   "salida_final": [
+    "Histórico del mar: 77 días",
+    "  indices.json: 28 KB",
+    "  regiones.json: 25 KB",
+    "  mar.json: 134 KB",
+    "  resumen.json: 0 KB",
+    "  zonas.json: 50 KB"
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "aviso_lluvia.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 1.6,
+   "salida_final": [
+    "aviso: {'extremo': 48, 'fuerte': 26, 'normal': 4} · solo lluvia: {'extremo': 48, 'fuerte': 26, 'normal': 4} · motivo: {'lluvia': 49, 'caudal': 0, 'lluvia y caudal': 25} · caudal: ok {'Chira': ('normal', 1123.6, 1387.7), 'Piura': ('fuerte', 848.2, 305.9), 'Tumbes': ('fuerte', 936.6, 764.2)}"
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "noticias.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 1.9,
+   "salida_final": [
+    "RSS: 153 titulares",
+    "65 eventos (13 verificados); radar: {'detectado': 7, 'no detectado': 6, 'fuera de alcance': 18, 'sin pasada': 2, 'sin radar': 32}"
+   ],
+   "error_final": []
+  },
+  {
+   "paso": "metadatos.py",
+   "codigo": 0,
+   "ok": true,
+   "parcial": false,
+   "segundos": 0.2,
+   "salida_final": [
+    "  vigente        mar                último dato 2026-12-29",
+    "  vigente        nino12             último dato 2026-12-23",
+    "  rezagado       icen               último dato 2026-10",
+    "  estimado       lluvia             último dato 2026-12-29",
+    "  estimado       caudal             último dato 2026-12-29",
+    "  estimado       indice_provincial  último dato 2026-12-29",
+    "  vigente        vulnerabilidad     último dato 2019-12-31",
+    "Resumen: {'vigente': 9, 'rezagado': 1, 'no disponible': 0, 'estimado': 6}"
+   ],
+   "error_final": []
+  }
+ ],
+ "ok": true,
+ "fallidos": []
+}

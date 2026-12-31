@@ -158,15 +158,15 @@
 2023,radar,240303,Tumbes,Zarumilla,Matapalo,0.0,0,3758,0,0,0,0,0,0,0,0,0,0
 2023,radar,240304,Tumbes,Zarumilla,Papayal,0.13,0,7100,0,52,0,0,2,2,0,0,9,9
 vivo,radar,,Sin distrito asignado,Sin distrito asignado,Sin distrito asignado,0.0,0,196577,0,0,0,0,0,0,0,0,0,0
-vivo,radar,200101,Piura,Piura,Piura,0.14,0,175283,0,105,0,0,0,0,0,1,2,3
-vivo,radar,200104,Piura,Piura,Castilla,1.33,8,185228,5,148,0,0,0,0,0,0,1,1
-vivo,radar,200105,Piura,Piura,Catacaos,0.05,0,82752,0,0,0,0,0,0,0,0,0,0
-vivo,radar,200107,Piura,Piura,Cura Mori,0.17,0,20933,0,2,0,0,0,0,0,0,0,0
-vivo,radar,200108,Piura,Piura,El Tallán,0.0,0,5588,0,0,0,0,0,0,0,0,0,0
+vivo,radar,200101,Piura,Piura,Piura,0.69,1,175283,0,262,0,0,0,0,0,3,3,6
+vivo,radar,200104,Piura,Piura,Castilla,1.97,14,185228,9,387,0,1,1,2,0,1,6,7
+vivo,radar,200105,Piura,Piura,Catacaos,0.03,0,82752,0,0,0,0,0,0,0,0,0,0
+vivo,radar,200107,Piura,Piura,Cura Mori,0.48,0,20933,0,143,0,0,0,0,0,1,0,1
+vivo,radar,200108,Piura,Piura,El Tallán,0.24,0,5588,0,0,0,0,0,0,0,0,1,1
 vivo,radar,200109,Piura,Piura,La Arena,0.0,0,44900,0,0,0,0,0,0,0,0,0,0
-vivo,radar,200110,Piura,Piura,La Unión,1.34,0,44529,0,0,0,0,0,0,0,0,0,0
+vivo,radar,200110,Piura,Piura,La Unión,1.4,0,44529,0,0,0,0,0,0,0,0,0,0
 vivo,radar,200111,Piura,Piura,Las Lomas,0.0,0,31723,0,0,0,0,0,0,0,0,0,0
-vivo,radar,200114,Piura,Piura,Tambo Grande,0.77,5,129876,1,844,0,1,1,2,0,9,11,20
+vivo,radar,200114,Piura,Piura,Tambo Grande,3.49,12,129876,2,1260,0,1,2,3,0,10,21,31
 vivo,radar,200115,Piura,Piura,Veintiséis de Octubre,0.0,0,191392,0,0,0,0,0,0,0,0,0,0
 vivo,radar,200201,Piura,Ayabaca,Ayabaca,0.0,0,36737,0,0,0,0,0,0,0,0,0,0
 vivo,radar,200202,Piura,Ayabaca,Frías,0.0,0,23458,0,0,0,0,0,0,0,0,0,0
@@ -186,10 +186,10 @@ vivo,radar,200305,Piura,Huancabamba,Lalaquiz,0.0,0,4723,0,0,0,0,0,0,0,0,0,0
 vivo,radar,200306,Piura,Huancabamba,San Miguel de El Faique,0.0,0,10089,0,0,0,0,0,0,0,0,0,0
 vivo,radar,200307,Piura,Huancabamba,Sondor,0.0,0,8300,0,0,0,0,0,0,0,0,0,0
 vivo,radar,200308,Piura,Huancabamba,Sondorillo,0.0,0,11963,0,0,0,0,0,0,0,0,0,0
-vivo,radar,200401,Piura,Morropón,Chulucanas,0.07,0,91564,0,1,0,0,0,0,0,0,0,0
+vivo,radar,200401,Piura,Morropón,Chulucanas,0.13,0,91564,0,2,0,0,0,0,0,0,0,0
 vivo,radar,200402,Piura,Morropón,Buenos Aires,0.0,0,10606,0,0,0,0,0,0,0,0,0,0
 vivo,radar,200403,Piura,Morropón,Chalaco,0.0,0,8785,0,0,0,0,0,0,0,0,0,0
-vivo,radar,200404,Piura,Morropón,La Matanza,0.11,0,15449,0,117,0,0,1,1,0,0,2,2
+vivo,radar,200404,Piura,Morropón,La Matanza,0.48,2,15449,0,321,0,0,1,1,0,0,2,2
 vivo,radar,200405,Piura,Morropón,Morropón,0.0,0,16975,0,0,0,0,0,0,0,0,0,0
 vivo,radar,200406,Piura,Morropón,Salitral,0.0,0,9680,0,0,0,0,0,0,0,0,0,0
 vivo,radar,200407,Piura,Morropón,San Juan de Bigote,0.0,0,7330,0,0,0,0,0,0,0,0,0,0
@@ -199,40 +199,40 @@ vivo,radar,200410,Piura,Morropón,Yamango,0.0,0,9743,0,0,0,0,0,0,0,0,0,0
 vivo,radar,200501,Piura,Paita,Paita,0.21,0,102785,0,120,0,0,0,0,0,0,1,1
 vivo,radar,200502,Piura,Paita,Amotape,0.04,0,2661,0,1,0,0,0,0,0,0,0,0
 vivo,radar,200503,Piura,Paita,Arenal,0.0,0,1319,0,0,0,0,0,0,0,0,0,0
-vivo,radar,200504,Piura,Paita,Colán,6.68,81,16921,76,1109,0,0,0,0,0,0,3,3
-vivo,radar,200505,Piura,Paita,La Huaca,0.19,0,14480,0,1,0,0,0,0,0,0,3,3
+vivo,radar,200504,Piura,Paita,Colán,6.7,80,16921,74,1107,0,0,0,0,0,0,3,3
+vivo,radar,200505,Piura,Paita,La Huaca,0.1,0,14480,0,1,0,0,0,0,0,0,3,3
 vivo,radar,200506,Piura,Paita,Tamarindo,0.0,0,5556,0,0,0,0,0,0,0,0,0,0
-vivo,radar,200507,Piura,Paita,Vichayal,19.39,13,6384,1,843,0,0,1,1,0,2,8,10
-vivo,radar,200601,Piura,Sullana,Sullana,0.1,0,199559,0,10,0,0,0,0,0,0,1,1
+vivo,radar,200507,Piura,Paita,Vichayal,22.09,18,6384,1,916,0,0,1,1,0,2,8,10
+vivo,radar,200601,Piura,Sullana,Sullana,0.1,0,199559,0,12,0,0,0,0,0,0,0,0
 vivo,radar,200602,Piura,Sullana,Bellavista,0.0,0,37929,0,0,0,0,0,0,0,0,0,0
 vivo,radar,200603,Piura,Sullana,Ignacio Escudero,0.25,0,22512,0,1,0,0,0,0,0,0,0,0
-vivo,radar,200604,Piura,Sullana,Lancones,0.44,0,13740,0,5,0,0,0,0,0,0,0,0
+vivo,radar,200604,Piura,Sullana,Lancones,1.65,0,13740,0,28,0,0,0,0,0,0,1,1
 vivo,radar,200605,Piura,Sullana,Marcavelica,0.04,0,33447,0,21,0,0,0,0,0,1,0,1
 vivo,radar,200606,Piura,Sullana,Miguel Checa,0.0,0,10419,0,0,0,0,0,0,0,0,0,0
-vivo,radar,200607,Piura,Sullana,Querecotillo,0.22,4,29486,0,9,0,0,0,0,0,0,2,2
+vivo,radar,200607,Piura,Sullana,Querecotillo,0.21,4,29486,0,6,0,0,0,0,0,0,2,2
 vivo,radar,200608,Piura,Sullana,Salitral,0.0,0,7794,0,0,0,0,0,0,0,0,0,0
-vivo,radar,200701,Piura,Talara,Pariñas,0.0,0,109170,0,0,0,0,0,0,0,0,0,0
+vivo,radar,200701,Piura,Talara,Pariñas,0.03,0,109170,0,0,0,0,0,0,0,0,0,0
 vivo,radar,200702,Piura,Talara,El Alto,0.0,0,9235,0,0,0,0,0,0,0,0,0,0
-vivo,radar,200703,Piura,Talara,La Brea,40.97,14,13477,11,73,0,0,1,1,0,0,3,3
+vivo,radar,200703,Piura,Talara,La Brea,47.14,20,13477,12,89,0,0,1,1,0,0,3,3
 vivo,radar,200704,Piura,Talara,Lobitos,0.0,0,1514,0,0,0,0,0,0,0,0,0,0
 vivo,radar,200705,Piura,Talara,Los Órganos,0.0,0,11954,0,0,0,0,0,0,0,0,0,0
 vivo,radar,200706,Piura,Talara,Máncora,0.0,0,14148,0,0,0,0,0,0,0,0,0,0
-vivo,radar,200801,Piura,Sechura,Sechura,677.96,20,49882,3,243,0,1,0,1,0,0,2,2
+vivo,radar,200801,Piura,Sechura,Sechura,697.65,19,49882,6,245,0,1,0,1,0,0,2,2
 vivo,radar,200802,Piura,Sechura,Bellavista de la Unión,0.0,0,5300,0,0,0,0,0,0,0,0,0,0
-vivo,radar,200803,Piura,Sechura,Bernal,0.0,0,7809,0,0,0,0,0,0,0,0,0,0
-vivo,radar,200804,Piura,Sechura,Cristo Nos Valga,2.77,0,5163,0,49,0,0,0,0,0,0,2,2
-vivo,radar,200805,Piura,Sechura,Vice,1.07,0,17923,0,1,0,0,0,0,0,0,0,0
+vivo,radar,200803,Piura,Sechura,Bernal,0.03,0,7809,0,0,0,0,0,0,0,0,1,1
+vivo,radar,200804,Piura,Sechura,Cristo Nos Valga,9.79,4,5163,7,58,0,0,0,0,0,0,2,2
+vivo,radar,200805,Piura,Sechura,Vice,1.09,0,17923,0,1,0,0,0,0,0,0,0,0
 vivo,radar,200806,Piura,Sechura,Rinconada Llicuar,0.0,0,3329,0,0,0,0,0,0,0,0,0,0
-vivo,radar,240101,Tumbes,Tumbes,Tumbes,0.78,0,117421,0,493,0,0,1,1,0,7,46,53
-vivo,radar,240102,Tumbes,Tumbes,Corrales,0.28,0,26233,0,43,0,0,0,0,0,0,8,8
+vivo,radar,240101,Tumbes,Tumbes,Tumbes,0.9,1,117421,0,1161,0,0,2,2,0,20,49,69
+vivo,radar,240102,Tumbes,Tumbes,Corrales,0.0,0,26233,0,0,0,0,0,0,0,0,0,0
 vivo,radar,240103,Tumbes,Tumbes,La Cruz,0.0,0,10693,0,0,0,0,0,0,0,0,0,0
-vivo,radar,240104,Tumbes,Tumbes,Pampas de Hospital,0.0,0,7817,0,0,0,0,0,0,0,0,0,0
-vivo,radar,240105,Tumbes,Tumbes,San Jacinto,0.31,1,9460,0,94,0,0,1,1,0,1,17,18
-vivo,radar,240106,Tumbes,Tumbes,San Juan de la Virgen,0.0,0,5016,0,0,0,0,0,0,0,0,0,0
+vivo,radar,240104,Tumbes,Tumbes,Pampas de Hospital,0.06,0,7817,0,55,0,0,0,0,0,0,5,5
+vivo,radar,240105,Tumbes,Tumbes,San Jacinto,0.25,1,9460,0,94,0,0,1,1,0,1,17,18
+vivo,radar,240106,Tumbes,Tumbes,San Juan de la Virgen,0.0,0,5016,0,0,0,0,0,0,0,0,2,2
 vivo,radar,240201,Tumbes,Contralmirante Villar,Zorritos,0.0,0,13432,0,0,0,0,0,0,0,0,0,0
 vivo,radar,240202,Tumbes,Contralmirante Villar,Casitas,0.0,0,2778,0,0,0,0,0,0,0,0,0,0
-vivo,radar,240203,Tumbes,Contralmirante Villar,Canoas de Punta Sal,0.09,0,7196,0,2,0,0,0,0,0,0,0,0
-vivo,radar,240301,Tumbes,Zarumilla,Zarumilla,0.31,0,25783,0,23,0,0,0,0,0,0,2,2
+vivo,radar,240203,Tumbes,Contralmirante Villar,Canoas de Punta Sal,0.08,0,7196,0,2,0,0,0,0,0,0,0,0
+vivo,radar,240301,Tumbes,Zarumilla,Zarumilla,0.28,0,25783,0,20,0,0,0,0,0,0,2,2
 vivo,radar,240302,Tumbes,Zarumilla,Aguas Verdes,0.0,0,19373,0,0,0,0,0,0,0,0,0,0
 vivo,radar,240303,Tumbes,Zarumilla,Matapalo,0.0,0,3758,0,0,0,0,0,0,0,0,0,0
 vivo,radar,240304,Tumbes,Zarumilla,Papayal,0.0,0,7100,0,0,0,0,0,0,0,0,0,0

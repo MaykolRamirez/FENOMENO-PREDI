@@ -1,5 +1,5 @@
 {
- "calculado": "2026-12-28T19:07-05:00",
+ "calculado": "2026-12-31T16:09-05:00",
  "1_anillos_rp100": {
   "recalculado": {
    "colegios": {
@@ -47,11 +47,11 @@
     "personas_suma_departamentos": 57
    },
    "vivo": {
-    "edificaciones_total": 97,
-    "edificaciones_suma_departamentos": 97,
+    "edificaciones_total": 111,
+    "edificaciones_suma_departamentos": 111,
     "edificaciones_sin_distrito": 0,
-    "personas_total": 147,
-    "personas_suma_departamentos": 146
+    "personas_total": 177,
+    "personas_suma_departamentos": 176
    },
    "rp10": {
     "edificaciones_total": 108231,
@@ -175,14 +175,14 @@
    "fraccion_bruta_en_poligonos_distritales": 0.183
   },
   "vivo": {
-   "km2_mancha": 756.1,
-   "edificaciones": 97,
-   "personas": 147,
+   "km2_mancha": 797.6,
+   "edificaciones": 111,
+   "personas": 177,
    "qa": {
-    "km2_deteccion_bruta_caja": 3045.2,
+    "km2_deteccion_bruta_caja": 2616.7,
     "km2_agua_permanente_tierra": 99.5,
-    "km2_tras_mascara_tierra_y_limpieza": 756.1,
-    "fraccion_retenida": 0.248,
+    "km2_tras_mascara_tierra_y_limpieza": 797.6,
+    "fraccion_retenida": 0.305,
     "umbral_db": -17.0,
     "caida_db": 3.0,
     "compuesto_evento": "minimo",
@@ -194,28 +194,28 @@
    },
    "imagenes": 14,
    "primera_y_ultima_imagen": [
-    "2026-12-05",
-    "2026-12-27"
+    "2026-12-08",
+    "2026-12-30"
    ],
    "top5_distritos_por_km2": [
     {
-     "Sechura": 677.96
+     "Sechura": 697.65
     },
     {
-     "La Brea": 40.97
+     "La Brea": 47.14
     },
     {
-     "Vichayal": 19.39
+     "Vichayal": 22.09
     },
     {
-     "Colán": 6.68
+     "Cristo Nos Valga": 9.79
     },
     {
-     "Cristo Nos Valga": 2.77
+     "Colán": 6.7
     }
    ],
-   "fraccion_en_sechura": 0.897,
-   "fraccion_bruta_en_poligonos_distritales": 0.25
+   "fraccion_en_sechura": 0.875,
+   "fraccion_bruta_en_poligonos_distritales": 0.307
   }
  },
  "5_poblacion": {
